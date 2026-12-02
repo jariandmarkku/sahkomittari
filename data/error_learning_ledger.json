@@ -9800,185 +9800,305 @@
       "predicted": 9.605,
       "actual": 6.352,
       "error": -3.253
-    }
-  ],
-  "pendingPredictions": {
-    "1796166000000": {
+    },
+    {
       "epochMs": 1796166000000,
       "dateKey": "2026-12-02",
       "hour": 1,
-      "predicted": 9.362
+      "isFreeDay": false,
+      "windMw": 3229,
+      "tempC": 4.9,
+      "predicted": 9.362,
+      "actual": 5.99,
+      "error": -3.372
     },
-    "1796169600000": {
+    {
       "epochMs": 1796169600000,
       "dateKey": "2026-12-02",
       "hour": 2,
-      "predicted": 7.693
+      "isFreeDay": false,
+      "windMw": 3280,
+      "tempC": 4.8,
+      "predicted": 7.693,
+      "actual": 5.018,
+      "error": -2.675
     },
-    "1796173200000": {
+    {
       "epochMs": 1796173200000,
       "dateKey": "2026-12-02",
       "hour": 3,
-      "predicted": 5.914
+      "isFreeDay": false,
+      "windMw": 4268,
+      "tempC": 4.8,
+      "predicted": 5.914,
+      "actual": 3.991,
+      "error": -1.923
     },
-    "1796176800000": {
+    {
       "epochMs": 1796176800000,
       "dateKey": "2026-12-02",
       "hour": 4,
-      "predicted": 4.964
+      "isFreeDay": false,
+      "windMw": 4815,
+      "tempC": 4.9,
+      "predicted": 4.964,
+      "actual": 3.758,
+      "error": -1.206
     },
-    "1796180400000": {
+    {
       "epochMs": 1796180400000,
       "dateKey": "2026-12-02",
       "hour": 5,
-      "predicted": 3.582
+      "isFreeDay": false,
+      "windMw": 5726,
+      "tempC": 5.0,
+      "predicted": 3.582,
+      "actual": 3.138,
+      "error": -0.444
     },
-    "1796184000000": {
+    {
       "epochMs": 1796184000000,
       "dateKey": "2026-12-02",
       "hour": 6,
-      "predicted": 3.627
+      "isFreeDay": false,
+      "windMw": 6500,
+      "tempC": 5.2,
+      "predicted": 3.627,
+      "actual": 3.554,
+      "error": -0.073
     },
-    "1796187600000": {
+    {
       "epochMs": 1796187600000,
       "dateKey": "2026-12-02",
       "hour": 7,
-      "predicted": 4.122
+      "isFreeDay": false,
+      "windMw": 7205,
+      "tempC": 5.3,
+      "predicted": 4.122,
+      "actual": 3.389,
+      "error": -0.733
     },
-    "1796191200000": {
+    {
       "epochMs": 1796191200000,
       "dateKey": "2026-12-02",
       "hour": 8,
-      "predicted": 4.68
+      "isFreeDay": false,
+      "windMw": 7356,
+      "tempC": 5.4,
+      "predicted": 4.68,
+      "actual": 2.944,
+      "error": -1.736
     },
-    "1796194800000": {
+    {
       "epochMs": 1796194800000,
       "dateKey": "2026-12-02",
       "hour": 9,
-      "predicted": 4.809
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.4,
+      "predicted": 4.809,
+      "actual": 2.736,
+      "error": -2.073
     },
-    "1796198400000": {
+    {
       "epochMs": 1796198400000,
       "dateKey": "2026-12-02",
       "hour": 10,
-      "predicted": 4.545
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.4,
+      "predicted": 4.545,
+      "actual": 2.532,
+      "error": -2.013
     },
-    "1796202000000": {
+    {
       "epochMs": 1796202000000,
       "dateKey": "2026-12-02",
       "hour": 11,
-      "predicted": 3.665
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.4,
+      "predicted": 3.665,
+      "actual": 2.532,
+      "error": -1.133
     },
-    "1796205600000": {
+    {
       "epochMs": 1796205600000,
       "dateKey": "2026-12-02",
       "hour": 12,
-      "predicted": 3.487
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.6,
+      "predicted": 3.487,
+      "actual": 2.664,
+      "error": -0.823
     },
-    "1796209200000": {
+    {
       "epochMs": 1796209200000,
       "dateKey": "2026-12-02",
       "hour": 13,
-      "predicted": 3.355
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.5,
+      "predicted": 3.355,
+      "actual": 2.808,
+      "error": -0.547
     },
-    "1796212800000": {
+    {
       "epochMs": 1796212800000,
       "dateKey": "2026-12-02",
       "hour": 14,
-      "predicted": 3.152
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.6,
+      "predicted": 3.152,
+      "actual": 3.018,
+      "error": -0.134
     },
-    "1796216400000": {
+    {
       "epochMs": 1796216400000,
       "dateKey": "2026-12-02",
       "hour": 15,
-      "predicted": 3.378
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.7,
+      "predicted": 3.378,
+      "actual": 2.976,
+      "error": -0.402
     },
-    "1796220000000": {
+    {
       "epochMs": 1796220000000,
       "dateKey": "2026-12-02",
       "hour": 16,
-      "predicted": 4.35
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.8,
+      "predicted": 4.35,
+      "actual": 2.821,
+      "error": -1.529
     },
-    "1796223600000": {
+    {
       "epochMs": 1796223600000,
       "dateKey": "2026-12-02",
       "hour": 17,
-      "predicted": 5.346
+      "isFreeDay": false,
+      "windMw": 7605,
+      "tempC": 5.7,
+      "predicted": 5.346,
+      "actual": 2.734,
+      "error": -2.612
     },
-    "1796227200000": {
+    {
       "epochMs": 1796227200000,
       "dateKey": "2026-12-02",
       "hour": 18,
-      "predicted": 6.284
+      "isFreeDay": false,
+      "windMw": 6685,
+      "tempC": 5.5,
+      "predicted": 6.284,
+      "actual": 2.628,
+      "error": -3.656
     },
-    "1796230800000": {
+    {
       "epochMs": 1796230800000,
       "dateKey": "2026-12-02",
       "hour": 19,
-      "predicted": 6.828
+      "isFreeDay": false,
+      "windMw": 5592,
+      "tempC": 5.4,
+      "predicted": 6.828,
+      "actual": 2.964,
+      "error": -3.864
     },
-    "1796234400000": {
+    {
       "epochMs": 1796234400000,
       "dateKey": "2026-12-02",
       "hour": 20,
-      "predicted": 6.233
+      "isFreeDay": false,
+      "windMw": 4328,
+      "tempC": 5.5,
+      "predicted": 6.233,
+      "actual": 2.657,
+      "error": -3.576
     },
-    "1796238000000": {
+    {
       "epochMs": 1796238000000,
       "dateKey": "2026-12-02",
       "hour": 21,
-      "predicted": 5.895
+      "isFreeDay": false,
+      "windMw": 3202,
+      "tempC": 5.4,
+      "predicted": 5.895,
+      "actual": 2.474,
+      "error": -3.421
     },
-    "1796241600000": {
+    {
       "epochMs": 1796241600000,
       "dateKey": "2026-12-02",
       "hour": 22,
-      "predicted": 6.669
+      "isFreeDay": false,
+      "windMw": 2494,
+      "tempC": 5.4,
+      "predicted": 6.669,
+      "actual": 3.766,
+      "error": -2.903
     },
-    "1796245200000": {
+    {
       "epochMs": 1796245200000,
       "dateKey": "2026-12-02",
       "hour": 23,
-      "predicted": 6.612
+      "isFreeDay": false,
+      "windMw": 2335,
+      "tempC": 5.3,
+      "predicted": 6.612,
+      "actual": 3.219,
+      "error": -3.393
     },
-    "1796248800000": {
+    {
       "epochMs": 1796248800000,
       "dateKey": "2026-12-03",
       "hour": 0,
-      "predicted": 5.349
-    },
+      "isFreeDay": false,
+      "windMw": 2259,
+      "tempC": 5.2,
+      "predicted": 5.349,
+      "actual": 4.45,
+      "error": -0.899
+    }
+  ],
+  "pendingPredictions": {
     "1796252400000": {
       "epochMs": 1796252400000,
       "dateKey": "2026-12-03",
       "hour": 1,
-      "predicted": 5.696
+      "predicted": 4.371
     }
   },
   "weekdayResidualEma": [
-    2.352,
-    -0.152,
-    -0.225,
-    0.169,
-    0.253,
-    0.323,
-    0.421,
-    0.158,
-    0.566,
-    1.83,
-    1.361,
-    2.05,
-    1.812,
-    2.386,
-    2.159,
-    2.394,
-    2.537,
-    1.927,
-    1.133,
-    1.062,
-    0.395,
-    0.649,
-    0.92,
-    1.936
+    1.897,
+    -0.603,
+    -0.568,
+    -0.124,
+    0.049,
+    0.216,
+    0.351,
+    0.033,
+    0.244,
+    1.284,
+    0.889,
+    1.605,
+    1.443,
+    1.975,
+    1.838,
+    2.002,
+    1.968,
+    1.292,
+    0.463,
+    0.372,
+    -0.161,
+    0.079,
+    0.385,
+    1.19
   ],
   "weekendResidualEma": [
     1.443,
@@ -10007,14 +10127,14 @@
     1.549
   ],
   "regimeResidualEma": {
-    "3_2": 3.682,
-    "4_2": 2.539,
+    "3_2": 1.315,
+    "4_2": -0.334,
     "2_3": -0.471,
     "1_3": 0.01,
     "3_3": 0.407,
     "4_3": 0.296,
-    "2_2": -0.601,
-    "1_2": -2.994,
+    "2_2": -1.145,
+    "1_2": -2.812,
     "0_2": 7.056,
     "0_3": -0.682,
     "0_1": -3.062,
