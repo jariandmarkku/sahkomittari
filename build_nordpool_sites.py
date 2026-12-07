@@ -788,11 +788,14 @@ GET https://spotpuls.app/api/v1/grid-tariffs?address=Keskustie+1,+35300+Orivesi&
                             <img src="/api/v1/badge/FI.svg" alt="Spotpuls FI live badge" width="256" height="28" style="border:1px solid #111210;">
                             <img src="/api/v1/badge/DE-LU.svg" alt="Spotpuls DE-LU live badge" width="256" height="28" style="border:1px solid #111210;">
                         </div>
+                        <pre class="api-pre-block">&lt;a href="https://spotpuls.app/" target="_blank" rel="noopener"&gt;&lt;img src="https://spotpuls.app/api/v1/badge/FI.svg" alt="Spotpuls FI live electricity price" width="256" height="28"&gt;&lt;/a&gt;</pre>
                         <pre class="api-pre-block">&lt;iframe src="https://spotpuls.app/api/v1/widget/FI?theme=light" width="100%" height="198" style="border:0;max-width:460px;" loading="lazy"&gt;&lt;/iframe&gt;</pre>
                     </div>
                 </div>
             </div>
         </section>
+
+{render_adomatic_own_banner()}
 
         <section class="panel-box" id="integrations">
             <div class="panel-head">
@@ -911,7 +914,6 @@ print(df.head())
                 </div>
             </div>
         </section>
-{render_adomatic_own_banner()}
     </main>
 
     <footer class="site-footer">

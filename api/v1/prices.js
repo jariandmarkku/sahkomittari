@@ -1622,7 +1622,7 @@ a{color:${fg};text-decoration:none;font-weight:700;border-bottom:1.5px solid #ff
   <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg" style="display:block">${rects}</svg>
   <div class="meta">
     <span>Best ${result.automation.windowHours}h: ${winTxt}</span>
-    <a href="${result.dashboardUrl}" target="_blank" rel="noopener">Spotpuls</a>
+    <a href="${result.dashboardUrl}" target="_blank" rel="noopener">7d chart &rarr;</a>
   </div>
 </div>
 </body>
@@ -1701,11 +1701,14 @@ async function handlePrices(req, res, tel) {
             res.setHeader('Link', `<${result.dashboardUrl}>; rel="canonical", <${SITE_URL}/openapi.json>; rel="service-desc", <${SITE_URL}/api-docs/>; rel="documentation"`);
         }
 
+        const fmt = String(q.format || 'json').toLowerCase();
+        if (!['compact', 'shelly', 'esp', 'iot', 'plain', 'text', 'prometheus', 'metrics', 'badge', 'svg'].includes(fmt)) {
+            res.setHeader('X-Developer-Promo', 'Building a mobile app? Free 1-line cross-promotion (0 EUR, zero tracking): https://ad-o-matic.com/');
+        }
+
         if (result.isZoneDirectory) {
             return res.status(200).json(result.payload);
         }
-
-        const fmt = String(q.format || 'json').toLowerCase();
 
         // 1. Ultra-compact payload (<500 B) for Shelly Gen2/Gen3, ESPHome, ESP32, Arduino, Tasmota, PLC
         if (fmt === 'compact' || fmt === 'shelly' || fmt === 'esp' || fmt === 'iot') {
@@ -1868,6 +1871,7 @@ async function handlePrices(req, res, tel) {
                 const avgV = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2);
                 md.push(`| ${dk} | ${minV} | ${avgV} | ${maxV} | ${result.unitLabel} |`);
             }
+            md.push('', `> Interactive 7-day chart & grid tariffs: ${result.dashboardUrl || SITE_URL}`);
             return res.status(200).send(md.join('\n'));
         }
 

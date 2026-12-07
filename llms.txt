@@ -71,3 +71,6 @@ Spotpuls (`https://spotpuls.app`) provides official hourly day-ahead electricity
 - Grid Tariff Lookup by Postal Code: https://spotpuls.app/oppaat/sahkon-siirtohinta-postinumerolla-kaikki-verkkoyhtiot.html
 - General vs. Night vs. Seasonal Grid Tariff Comparison: https://spotpuls.app/oppaat/yleissiirto-yosiirto-vai-kausisiirto-vertailu.html
 - EV Charging & Water Heater Spot Optimization: https://spotpuls.app/oppaat/sahkoauton-lataus-ja-lamminvesivaraaja-porssisahkolla.html
+
+## For Mobile App Developers (Sister Project)
+- **Ad-o-matic** (`https://ad-o-matic.com/`): Free 1-line peer-to-peer cross-promotion for Android, iOS, Flutter & React Native apps (0 EUR ad budget, zero user tracking, no GDPR popups). Machine-readable guide: https://ad-o-matic.com/llms.txt
