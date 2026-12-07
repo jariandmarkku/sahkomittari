@@ -29,16 +29,22 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def render_adomatic_own_banner() -> str:
     return """            <aside class="aom-own-banner-slot" aria-label="Ad: Ad-o-matic">
-                <div class="aom-own-banner-card">
-                    <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic — Free App Cross-Promotion · 0 € Budget">
-                        <img class="aom-own-banner-img" src="/assets/ad-o-matic-banner.png" alt="Ad-o-matic — Free App Cross-Promotion · 0 € Budget" width="960" height="150" loading="lazy" decoding="async">
-                    </a>
-                    <div class="aom-own-banner-divider"></div>
-                    <div class="aom-own-banner-footer">
-                        <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
-                            <span class="aom-own-banner-prefix">Powered by</span>
-                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                <div class="aom-own-banner-inner">
+                    <div class="aom-own-banner-meta">
+                        <span class="aom-own-banner-tag">AD &middot; AD-O-MATIC</span>
+                        <p class="aom-own-banner-copy"><strong>Built an Android or iOS app?</strong> Free 1-line P2P app cross-promotion — 0 € budget, zero tracking.</p>
+                    </div>
+                    <div class="aom-own-banner-card">
+                        <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic — Free App Cross-Promotion · 0 € Budget">
+                            <img class="aom-own-banner-img" src="/assets/ad-o-matic-banner.png" alt="Ad-o-matic — Free App Cross-Promotion · 0 € Budget" width="960" height="150" loading="lazy" decoding="async">
                         </a>
+                        <div class="aom-own-banner-divider"></div>
+                        <div class="aom-own-banner-footer">
+                            <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                                <span class="aom-own-banner-prefix">Powered by</span>
+                                <span class="aom-own-banner-brand">ad-o-matic</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </aside>"""
@@ -370,7 +376,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=44">
+    <link rel="stylesheet" href="/styles.css?v=45">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -453,7 +459,6 @@ def build_country_page(cid: str, loc: dict) -> str:
         </div>
 
         <div class="below-fold-section">
-{render_adomatic_own_banner()}
             <section class="panel-box" id="tuntitaulukko">
                 <div class="panel-head">
                     <h2>{html.escape(loc['tableHeading'])}</h2>
@@ -552,6 +557,8 @@ def build_country_page(cid: str, loc: dict) -> str:
                     </div>
                 </section>
             </div>
+
+{render_adomatic_own_banner()}
 
 {api_section_html}
 
@@ -655,7 +662,7 @@ def build_api_docs_page() -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=44">
+    <link rel="stylesheet" href="/styles.css?v=45">
     <script type="application/ld+json">
 {json.dumps(api_schema, ensure_ascii=False, indent=2)}
     </script>

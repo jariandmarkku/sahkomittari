@@ -1991,24 +1991,63 @@ a:hover {
     transition: opacity 0.15s ease;
 }
 
-/* Ad-o-matic oma mainosbanneri (staattinen, ei mainosverkkoa / ei skriptejä) */
+/* Ad-o-matic oma mainosbanneri (staattinen, istuu Spotpulsin paneelilinjaan) */
 .aom-own-banner-slot {
-    max-width: 520px;
-    width: 100%;
-    margin: 0 auto 14px;
+    background: var(--panel);
+    border: var(--border-heavy);
+    box-shadow: 5px 5px 0px var(--ink);
+    padding: 12px 16px;
+    margin-bottom: 28px;
+}
+
+.aom-own-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+}
+
+.aom-own-banner-meta {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.aom-own-banner-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--signal-yellow);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+}
+
+.aom-own-banner-copy {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+}
+
+.aom-own-banner-copy strong {
+    color: var(--ink);
 }
 
 .aom-own-banner-card {
+    flex: 0 1 440px;
+    width: 100%;
+    max-width: 440px;
     background: #14171c;
-    border: 1px solid #2a2f3a;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    border: 2px solid var(--ink);
     overflow: hidden;
-    transition: border-color 0.15s ease, filter 0.15s ease;
+    transition: filter 0.15s ease;
 }
 
 .aom-own-banner-card:hover {
-    border-color: #475569;
-    filter: brightness(1.04);
+    filter: brightness(1.05);
 }
 
 .aom-own-banner-link {
@@ -2070,4 +2109,26 @@ a:hover {
     font-size: 9px;
     font-weight: 500;
     color: #a7aeb8;
+}
+
+@media (max-width: 900px) {
+    .aom-own-banner-slot {
+        box-shadow: 3px 3px 0px var(--ink);
+        padding: 10px 12px;
+        margin-bottom: 18px;
+    }
+
+    main.container > .aom-own-banner-slot {
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+
+    .aom-own-banner-inner {
+        gap: 10px;
+    }
+
+    .aom-own-banner-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
 }
