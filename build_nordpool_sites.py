@@ -627,7 +627,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <script src="/dso_data.js"></script>
     <script src="/ml_weights.js"></script>
     <script src="/nordpool_models.js"></script>
-    <script src="/app.js?v=45"></script>
+    <script src="/app.js?v=46"></script>
 </body>
 </html>
 """

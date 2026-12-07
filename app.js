@@ -2768,7 +2768,7 @@
         const yAxisBottom = padT + plotH;
         const colW = plotW / n;
 
-        let svg = `<svg class="responsive-price-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg" style="display:block; width:100%; height:${H}px; font-family:'IBM Plex Mono', monospace;">`;
+        let svg = `<svg class="responsive-price-svg" translate="no" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg" style="display:block; width:100%; height:${H}px; font-family:'IBM Plex Mono', monospace;">`;
         svg += `
             <defs>
                 <pattern id="forecastHatchCheap" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
@@ -2965,8 +2965,8 @@
                 : '';
             tabsHtml += `
                 <button type="button" class="day-tab ${state.selectedDayIndex === d.index ? 'active' : ''}" data-day-idx="${d.index}">
-                    <span class="day-tab-name">${d.shortLabel}</span>
-                    <span class="day-tab-price">${priceLabel}</span>
+                    <span class="day-tab-name" translate="no">${d.shortLabel}</span>
+                    <span class="day-tab-price" translate="no">${priceLabel}</span>
                     <span class="day-tab-meta">${metaLabel}</span>
                     ${pubTabHtml}
                 </button>
@@ -2974,8 +2974,8 @@
         }
         tabsHtml += `
             <button type="button" class="day-tab ${state.selectedDayIndex === -1 ? 'active' : ''}" data-day-idx="-1">
-                <span class="day-tab-name">7 d</span>
-                <span class="day-tab-price">168 h</span>
+                <span class="day-tab-name" translate="no">7 d</span>
+                <span class="day-tab-price" translate="no">168 h</span>
                 <span class="day-tab-meta">${RANGE_LABEL}</span>
             </button>
         `;
@@ -3040,6 +3040,7 @@
         }
 
         const allWeekItems = state.daysList.flatMap(d => d.items.map(it => ({ slot: it, br: calculateHourBreakdown(it) })));
+        chartContainer.setAttribute('translate', 'no');
         chartContainer.innerHTML = buildSvgChart(activeItems, isWeekView, allWeekItems);
 
         // Täytetään kaavion alapuolella oleva koosterivi: Kuluvan tunnin hinta, Päivän halvin hinta ja Päivän kallein hinta
@@ -3083,17 +3084,17 @@
             summaryStripEl.innerHTML = `
                 <div class="summary-metric-col">
                     <span class="summary-metric-kicker">${lblNow} (${state.activeZone})</span>
-                    <div class="summary-metric-value">${formatNum(currentBr.spotCents, 2)} <span style="font-size:15px;">${UNIT_LABEL}</span></div>
+                    <div class="summary-metric-value" translate="no">${formatNum(currentBr.spotCents, 2)} <span style="font-size:15px;">${UNIT_LABEL}</span></div>
                     <span class="summary-metric-sub">${curWindow}${curPredSub}</span>
                 </div>
                 <div class="summary-metric-col">
                     <span class="summary-metric-kicker">${lblMin} (${minObj.slot.dayShort || ''})</span>
-                    <div class="summary-metric-value" style="color:#008a36;">${minValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
+                    <div class="summary-metric-value" translate="no" style="color:#008a36;">${minValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
                     <span class="summary-metric-sub">${minDayPrefix}${lblAt}${String(minH).padStart(2, '0')}:00–${String((minH + 1) % 24).padStart(2, '0')}:00${minRangeSub}</span>
                 </div>
                 <div class="summary-metric-col">
                     <span class="summary-metric-kicker">${lblMax} (${maxObj.slot.dayShort || ''})</span>
-                    <div class="summary-metric-value" style="color:#d92b00;">${maxValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
+                    <div class="summary-metric-value" translate="no" style="color:#d92b00;">${maxValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
                     <span class="summary-metric-sub">${maxDayPrefix}${lblAt}${String(maxH).padStart(2, '0')}:00–${String((maxH + 1) % 24).padStart(2, '0')}:00${maxRangeSub}</span>
                 </div>
             `;
@@ -3108,8 +3109,9 @@
             if (isMobileViewport()) {
                 readoutEl.classList.toggle('is-pinned', Boolean(isPinned));
                 readoutEl.dataset.pinnedEpoch = isPinned ? String(xObj.slot.epochMs) : '';
+                const resetAriaLbl = COUNTRY_ID === 'fi' ? 'Palauta kuluva tunti' : 'Reset to current hour';
                 const resetBtnHtml = isPinned
-                    ? `<button type="button" class="readout-m-reset" aria-label="Palauta kuluva tunti">×</button>`
+                    ? `<button type="button" class="readout-m-reset" aria-label="${resetAriaLbl}">×</button>`
                     : '';
                 if (xObj.slot.isForecast) {
                     const pubShort = getPricePublishTimeText(xObj.slot.dateKey, true);
@@ -4310,11 +4312,29 @@
             if (!controlsEl || document.getElementById('open-app-widget-modal-btn')) return;
 
             const isFi = COUNTRY_ID === 'fi';
+            const APP_WIDGET_BTN_LABELS = {
+                fi: 'Sovellus & Widget',
+                it: 'App e Widget',
+                es: 'App y Widget',
+                pt: 'App e Widget',
+                pl: 'Aplikacja i Widget',
+                cz: 'Aplikace a Widget',
+                sk: 'Aplikácia a Widget',
+                hu: 'App és Widget',
+                ro: 'Aplicație & Widget',
+                bg: 'Приложение и уиджет',
+                hr: 'Aplikacija i Widget',
+                si: 'Aplikacija in Widget',
+                gr: 'Εφαρμογή & Widget',
+                ee: 'Äpp & Vidin',
+                lv: 'Lietotne un logrīks',
+                lt: 'Programėlė ir valdiklis'
+            };
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.id = 'open-app-widget-modal-btn';
             btn.className = 'header-select';
-            btn.textContent = isFi ? 'Sovellus & Widget' : 'App & Widget';
+            btn.textContent = APP_WIDGET_BTN_LABELS[String(COUNTRY_ID || 'fi').toLowerCase()] || 'App & Widget';
             btn.style.cssText = 'cursor:pointer; border-color:#ffd000; color:#ffd000; font-weight:700; white-space:nowrap;';
             controlsEl.appendChild(btn);
 
@@ -4343,11 +4363,11 @@ t.font = Font.boldMonospacedSystemFont(11); t.textColor = new Color("#ffd000");
 w.addSpacer(8);
 const row = w.addStack();
 const s1 = row.addStack(); s1.layoutVertically();
-s1.addText("NYT " + p(d.curHr) + ":00").textColor = new Color("#a5a89e");
+s1.addText("${isFi ? 'NYT ' : 'NOW '}" + p(d.curHr) + ":00").textColor = new Color("#a5a89e");
 const v1 = s1.addText(f(d.now)); v1.font = Font.boldMonospacedSystemFont(22); v1.textColor = c(d.lvl);
 row.addSpacer();
 const s2 = row.addStack(); s2.layoutVertically();
-s2.addText("SEUR. " + p(d.nextHr) + ":00").textColor = new Color("#a5a89e");
+s2.addText("${isFi ? 'SEUR. ' : 'NEXT '}" + p(d.nextHr) + ":00").textColor = new Color("#a5a89e");
 const v2 = s2.addText(f(d.next)); v2.font = Font.boldMonospacedSystemFont(22); v2.textColor = c(d.nextLvl);
 w.addSpacer(6);
 const ft = w.addText(d.u + " · 24h " + f(d.min24) + "–" + f(d.max24));
