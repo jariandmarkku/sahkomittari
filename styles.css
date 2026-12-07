@@ -1990,3 +1990,84 @@ a:hover {
     opacity: 0.6;
     transition: opacity 0.15s ease;
 }
+
+/* Ad-o-matic oma mainosbanneri (staattinen, ei mainosverkkoa / ei skriptejä) */
+.aom-own-banner-slot {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto 14px;
+}
+
+.aom-own-banner-card {
+    background: #14171c;
+    border: 1px solid #2a2f3a;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+    transition: border-color 0.15s ease, filter 0.15s ease;
+}
+
+.aom-own-banner-card:hover {
+    border-color: #475569;
+    filter: brightness(1.04);
+}
+
+.aom-own-banner-link {
+    display: block;
+    line-height: 0;
+    text-decoration: none;
+    background: transparent;
+}
+
+.aom-own-banner-card a,
+.aom-own-banner-card a:hover {
+    background: transparent;
+    text-decoration: none;
+}
+
+.aom-own-banner-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 150;
+    object-fit: cover;
+    border: none;
+}
+
+.aom-own-banner-divider {
+    height: 1px;
+    margin: 0 8px;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.aom-own-banner-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 8px 4px;
+    line-height: 1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.aom-own-banner-brand-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    color: #a7aeb8;
+    letter-spacing: 0.1px;
+}
+
+.aom-own-banner-brand-link:hover {
+    color: #e2e8f0;
+}
+
+.aom-own-banner-prefix {
+    font-size: 7.5px;
+    font-weight: 400;
+    color: #8b929c;
+}
+
+.aom-own-banner-brand {
+    font-size: 9px;
+    font-weight: 500;
+    color: #a7aeb8;
+}

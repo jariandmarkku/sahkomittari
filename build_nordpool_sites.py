@@ -27,6 +27,23 @@ from global_markets_config import (
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
+def render_adomatic_own_banner() -> str:
+    return """            <aside class="aom-own-banner-slot" aria-label="Ad: Ad-o-matic">
+                <div class="aom-own-banner-card">
+                    <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic — Free App Cross-Promotion · 0 € Budget">
+                        <img class="aom-own-banner-img" src="/assets/ad-o-matic-banner.png" alt="Ad-o-matic — Free App Cross-Promotion · 0 € Budget" width="960" height="150" loading="lazy" decoding="async">
+                    </a>
+                    <div class="aom-own-banner-divider"></div>
+                    <div class="aom-own-banner-footer">
+                        <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                            <span class="aom-own-banner-prefix">Powered by</span>
+                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>"""
+
+
 def build_localized_faqs(cid: str, loc: dict, z_code: str, exchange_name: str, pub_time: str, tz_name: str, zones_str: str, vat_pct: str):
     unit = loc["unit"]
     api_url = f"https://spotpuls.app/api/v1/prices?zone={z_code}&vat=1"
@@ -353,7 +370,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=43">
+    <link rel="stylesheet" href="/styles.css?v=44">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -436,6 +453,7 @@ def build_country_page(cid: str, loc: dict) -> str:
         </div>
 
         <div class="below-fold-section">
+{render_adomatic_own_banner()}
             <section class="panel-box" id="tuntitaulukko">
                 <div class="panel-head">
                     <h2>{html.escape(loc['tableHeading'])}</h2>
@@ -637,7 +655,7 @@ def build_api_docs_page() -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=43">
+    <link rel="stylesheet" href="/styles.css?v=44">
     <script type="application/ld+json">
 {json.dumps(api_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -856,6 +874,7 @@ print(df.head())
                 </div>
             </div>
         </section>
+{render_adomatic_own_banner()}
     </main>
 
     <footer class="site-footer">

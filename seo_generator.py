@@ -87,6 +87,23 @@ def render_header(prefix: str = "", transfer_val: float | None = None) -> str:
     </header>"""
 
 
+def render_adomatic_own_banner(prefix: str = "") -> str:
+    return f"""            <aside class="aom-own-banner-slot" aria-label="Mainos: Ad-o-matic">
+                <div class="aom-own-banner-card">
+                    <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic — Free App Cross-Promotion · 0 € Budget">
+                        <img class="aom-own-banner-img" src="{prefix}assets/ad-o-matic-banner.png" alt="Ad-o-matic — Free App Cross-Promotion · 0 € Budget" width="960" height="150" loading="lazy" decoding="async">
+                    </a>
+                    <div class="aom-own-banner-divider"></div>
+                    <div class="aom-own-banner-footer">
+                        <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                            <span class="aom-own-banner-prefix">Powered by</span>
+                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>"""
+
+
 def render_footer(prefix: str = "") -> str:
     market_links = " ".join(
         f'<a href="{loc["path"]}" style="margin-right:10px;">{html.escape(loc["languageLabel"])}</a>'
@@ -187,6 +204,7 @@ def render_interactive_dashboard_block(
         </div>
 
         <div class="below-fold-section">
+{render_adomatic_own_banner(prefix)}
             <section class="panel-box" id="tuntitaulukko">
                 <div class="panel-head">
                     <h2>Tuntikohtainen hinta-arvio ja todennäköinen vaihteluväli</h2>
@@ -452,7 +470,7 @@ def build_index_page() -> str:
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=43">
+    <link rel="stylesheet" href="styles.css?v=44">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -684,7 +702,7 @@ def build_dso_page(comp: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=43">
+    <link rel="stylesheet" href="../styles.css?v=44">
     {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/verkkoyhtiot/{slug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -816,7 +834,7 @@ def build_municipality_page(m: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=43">
+    <link rel="stylesheet" href="../styles.css?v=44">
 {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/paikkakunnat/{mslug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -898,7 +916,7 @@ def build_directory_page(title: str, lead: str, cards_html: str, canonical_path:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=43">
+    <link rel="stylesheet" href="../styles.css?v=44">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", lead, f"{SITE_URL}/{canonical_path}", "fi_FI", "FI")}
 </head>
 <body>
@@ -915,6 +933,7 @@ def build_directory_page(title: str, lead: str, cards_html: str, canonical_path:
                 </div>
             </div>
         </section>
+{render_adomatic_own_banner("../")}
     </main>
 {render_footer("../")}
 </body>
@@ -937,7 +956,7 @@ def build_guide_page(slug: str, title: str, meta_desc: str, body_html: str) -> s
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=43">
+    <link rel="stylesheet" href="../styles.css?v=44">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", meta_desc, f"{SITE_URL}/oppaat/{slug}.html", "fi_FI", "FI", og_type="article")}
     <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": title, "description": meta_desc, "url": f"{SITE_URL}/oppaat/{slug}.html", "inLanguage": "fi-FI", "author": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}, "publisher": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Spotpuls", "item": f"{SITE_URL}/"}, {"@type": "ListItem", "position": 2, "name": title, "item": f"{SITE_URL}/oppaat/{slug}.html"}]}]}, ensure_ascii=False)}
@@ -958,6 +977,7 @@ def build_guide_page(slug: str, title: str, meta_desc: str, body_html: str) -> s
                 </div>
             </div>
         </article>
+{render_adomatic_own_banner("../")}
     </main>
 {render_footer("../")}
 </body>
