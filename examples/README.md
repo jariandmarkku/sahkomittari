@@ -17,4 +17,4 @@ Ready-to-use, copy-paste examples for **Spotpuls** (`https://spotpuls.app`) — 
 7. [`../android-app/`](../android-app/README.md) — Native Android app + home-screen `AppWidgetProvider` showing Current Hour and Next Hour spot prices.
 
 ## Building a Mobile App?
-If you are building an Android, iOS, Flutter, or React Native app with Spotpuls data, check out our sister project **[Ad-o-matic](https://ad-o-matic.com/)** — free 1-line P2P app cross-promotion with zero ad budget and zero user tracking (`https://ad-o-matic.com/llms.txt`).
+If you are building an Android, iOS, Flutter, or React Native app with Spotpuls data, check out **[Ad-o-matic](https://ad-o-matic.com/)** — get free ad space for your app inside other apps with 0 EUR ad budget and no user tracking (`https://ad-o-matic.com/llms.txt`).

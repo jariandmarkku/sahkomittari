@@ -1703,7 +1703,7 @@ async function handlePrices(req, res, tel) {
 
         const fmt = String(q.format || 'json').toLowerCase();
         if (!['compact', 'shelly', 'esp', 'iot', 'plain', 'text', 'prometheus', 'metrics', 'badge', 'svg'].includes(fmt)) {
-            res.setHeader('X-Developer-Promo', 'Building a mobile app? Free 1-line cross-promotion (0 EUR, zero tracking): https://ad-o-matic.com/');
+            res.setHeader('X-Developer-Promo', 'Building a mobile app? Get free ad space for your app in other apps (0 EUR, no tracking): https://ad-o-matic.com/');
         }
 
         if (result.isZoneDirectory) {

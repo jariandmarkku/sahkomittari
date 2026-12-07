@@ -318,7 +318,7 @@ async function handleGridTariffs(req, res, tel) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
     res.setHeader('X-Powered-By-Data', `Spotpuls (${SITE_URL})`);
-    res.setHeader('X-Developer-Promo', 'Building a mobile app? Free 1-line cross-promotion (0 EUR, zero tracking): https://ad-o-matic.com/');
+    res.setHeader('X-Developer-Promo', 'Building a mobile app? Get free ad space for your app in other apps (0 EUR, no tracking): https://ad-o-matic.com/');
 
     if (req.method === 'OPTIONS') return res.status(200).end();
     if (req.method !== 'GET' && req.method !== 'HEAD') {

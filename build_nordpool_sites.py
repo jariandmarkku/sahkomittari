@@ -32,7 +32,7 @@ def render_adomatic_own_banner() -> str:
                 <div class="aom-own-banner-inner">
                     <div class="aom-own-banner-meta">
                         <span class="aom-own-banner-tag">AD &middot; AD-O-MATIC</span>
-                        <p class="aom-own-banner-copy"><strong>Built an Android or iOS app?</strong> Free 1-line P2P app cross-promotion — 0 € budget, zero tracking.</p>
+                        <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps — 0 € ad budget, zero tracking.</p>
                     </div>
                     <div class="aom-own-banner-card">
                         <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic — Free App Cross-Promotion · 0 € Budget">

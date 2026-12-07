@@ -92,7 +92,7 @@ def render_adomatic_own_banner(prefix: str = "") -> str:
                 <div class="aom-own-banner-inner">
                     <div class="aom-own-banner-meta">
                         <span class="aom-own-banner-tag">MAINOS &middot; AD-O-MATIC</span>
-                        <p class="aom-own-banner-copy"><strong>Rakensitko Android- tai iOS-sovelluksen?</strong> Ilmainen 1 koodirivin ristiinmainonta ilman mainosbudjettia tai seurantaa.</p>
+                        <p class="aom-own-banner-copy"><strong>Teitkö mobiilisovelluksen?</strong> Saat ilmaista mainostilaa sovelluksellesi muissa sovelluksissa — 0 € budjetti, ei käyttäjäseurantaa.</p>
                     </div>
                     <div class="aom-own-banner-card">
                         <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic — Free App Cross-Promotion · 0 € Budget">
