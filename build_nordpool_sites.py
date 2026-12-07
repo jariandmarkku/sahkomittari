@@ -354,7 +354,37 @@ def build_country_page(cid: str, loc: dict) -> str:
         "en": "European Electricity Spot Prices Today & 7-Day Hourly Forecast (40 Zones) | Spotpuls",
     }
     page_title = CUSTOM_TITLES.get(cid, f"{loc['brandSubtitle']} — {loc['countryName']} | Spotpuls")
-    seo_ai_tags = render_seo_ai_head_tags(page_title, loc["transferLead"], canonical_url, loc["lang"], z_code)
+    CUSTOM_DESCRIPTIONS = {
+        "bg": "IBEX цени на тока ден напред по часове за днес и утре (България). Вижте най-евтините часове, графика в реално време, 7-дневна прогноза и безплатен API.",
+        "pt": "Preço da eletricidade hoje e amanhã hora a hora no mercado OMIE Spot (Portugal). Veja as horas mais baratas, previsão de 7 dias, gráfico interativo e API gratuita.",
+        "es": "Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, calculadora de consumo y API gratuita.",
+        "ro": "Preț PZU OPCOM azi și mâine pe ore pentru energia electrică din România. Vezi cele mai ieftine ore, prognoza pe 7 zile, graficul live și API gratuit.",
+        "nl": "Actuele stroomprijzen per uur vandaag en morgen in Nederland (EPEX Spot). Bekijk de goedkoopste uren, 7-daagse voorspelling en gratis API voor domotica.",
+        "be": "Actuele stroomprijs België vandaag en morgen per uur (Belpex / EPEX Spot). Vind de goedkoopste uren om te laden, 7-daagse verwachting en gratis API.",
+        "de": "Aktueller Strompreis heute und morgen stundengenau (EPEX Spot Deutschland). Günstigste Stunden für Wallbox & Wärmepumpe, 7-Tage-Prognose und kostenlose API.",
+        "at": "Strompreis Österreich heute und morgen im Stundenverlauf (EPEX Spot AT). Günstigste Ladestunden, 7-Tage-Stromprognose und kostenlose Automations-API.",
+        "ch": "Aktueller Schweizer Börsenstrompreis heute und morgen pro Stunde (EPEX Spot CH). Günstigste Stunden, 7-Tage-Prognose und kostenlose REST-API.",
+        "hr": "CROPEX cijena struje danas i sutra po satima u Hrvatskoj. Pogledajte najjeftinije sate za punjenje, 7-dnevnu prognozu cijene električne energije i besplatan API.",
+        "si": "Cena elektrike danes in jutri po urah na borzi BSP SouthPool (Slovenija). Preverite najcenejše ure, 7-dnevno napoved, omrežnino in brezplačen API.",
+        "sk": "Spotové ceny elektriny dnes a zajtra po hodinách (OKTE Slovensko). Pozrite si najlacnejšie hodiny, 7-dňovú predikciu cien a bezplatné API.",
+        "cz": "Spotová cena elektřiny dnes a zítra po hodinách (OTE ČR). Zjistěte nejlevnější hodiny pro nabíjení a bojler, 7denní predikci a otevřené API.",
+        "pl": "Cena prądu dziś i jutro godzina po godzinie (TGE RDN Polska). Sprawdź najtańsze godziny, 7-dniową prognozę cen energii oraz darmowe API.",
+        "hu": "HUPX DAM órás áramárak ma és holnap (Magyarország). Nézd meg a legolcsóbb órákat, a 7 napos előrejelzést, a töltésoptimalizálót és az ingyenes API-t.",
+        "dk": "Elpriser time for time i dag og i morgen (DK1 & DK2 Danmark). Find de billigste timer til elbil og varmepumpe, 7 dages elprognose og gratis API.",
+        "se": "Dagens elpris timme för timme idag och imorgon (SE1–SE4 Sverige). Hitta billigaste timmarna, 7 dygns spotprisprognos och kostnadsfritt API.",
+        "no": "Strømpris time for time i dag og i morgen i Norge (NO1–NO5). Se billigste timer for elbillading, 7-dagers strømprognose og gratis API.",
+        "lv": "Elektrības biržas cena pa stundām šodien un rīt (Nord Pool Latvija). Apskati lētākās stundas, 7 dienu cenu prognozi un bezmaksas API.",
+        "ee": "Elektri börsihind täna ja homme tundide kaupa (Nord Pool Eesti). Vaata odavaimaid tunde, 7 päeva hinnaprognoosi ja tasuta API-t.",
+        "lt": "Elektros kaina biržoje šiandien ir rytoj kas valandą (Nord Pool Lietuva). Sužinok pigiausias valandas, 7 dienų prognozę ir nemokamą API.",
+        "gb": "Live UK electricity spot prices today and tomorrow per kWh (GB). Track the cheapest off-peak hours, 7-day forecast, EV charging calculator and free API.",
+        "ie": "Live Ireland electricity spot prices today and tomorrow hourly (SEMOpx / IE-SEM). Find cheapest charging hours, 7-day forecast and free REST API.",
+        "fr": "Prix de l'électricité spot aujourd'hui et demain heure par heure (EPEX Spot France). Heures les moins chères, prévision 7 jours et API gratuite.",
+        "it": "Prezzo zonale orario dell'energia elettrica oggi e domani in Italia (GME / PUN). Ore più convenienti per ogni zona, previsione 7 giorni e API gratuita.",
+        "gr": "Τιμή ρεύματος kWh σήμερα και αύριο ανά ώρα στο Χρηματιστήριο Ενέργειας (HEnEx). Δείτε τις φθηνότερες ώρες, 7ήμερη πρόβλεψη και δωρεάν API.",
+        "en": "Live European day-ahead electricity spot prices today & tomorrow across 40 bidding zones. Check cheapest hours, 7-day AI forecast and free zero-key REST API.",
+    }
+    page_desc = CUSTOM_DESCRIPTIONS.get(cid, loc["transferLead"])
+    seo_ai_tags = render_seo_ai_head_tags(page_title, page_desc, canonical_url, loc["lang"], z_code)
 
     market_links = " ".join(
         f'<a href="{m["path"]}" style="margin-right:10px;">{html.escape(m["languageLabel"])}</a>'
@@ -367,7 +397,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(page_title)}</title>
-    <meta name="description" content="{html.escape(loc['transferLead'])}">
+    <meta name="description" content="{html.escape(page_desc)}">
     <meta name="geo.region" content="{loc['geoRegion']}">
     <meta name="content-language" content="{loc['lang']}">
     <link rel="canonical" href="{canonical_url}" />

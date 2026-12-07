@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotpuls API Admin — Käyttötilastot (Local Tunnel)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        :root {
+            --chassis: #e3e4de;
+            --panel: #f6f7f3;
+            --panel-muted: #ebece6;
+            --ink: #111210;
+            --ink-secondary: #383a34;
+            --ink-muted: #686b62;
+            --signal-orange: #ff3b00;
+            --signal-blue: #0038ff;
+            --signal-green: #009e3d;
+            --signal-yellow: #ffd000;
+            --border-heavy: 2px solid #111210;
+            --border-thin: 1px solid #111210;
+            --border-grid: 1px solid #b8bab0;
+            --mono: "IBM Plex Mono", Consolas, monospace;
+            --display: "Space Grotesk", system-ui, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--chassis);
+            background-image:
+                linear-gradient(to right, rgba(17, 18, 16, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 18, 16, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--ink);
+            font-family: var(--display);
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .topbar {
+            background: var(--ink);
+            color: var(--panel);
+            border-bottom: var(--border-heavy);
+            padding: 10px 18px;
+        }
+
+        .topbar-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            background: var(--signal-yellow);
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 7px;
+            letter-spacing: 0.06em;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .seg {
+            display: inline-flex;
+            border: 1px solid #4d5047;
+        }
+
+        .seg button, .btn {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 11px;
+            border: none;
+            cursor: pointer;
+            background: #22241f;
+            color: #d7d9d0;
+            transition: background 0.12s;
+        }
+
+        .seg button + button {
+            border-left: 1px solid #4d5047;
+        }
+
+        .seg button.active {
+            background: var(--signal-yellow);
+            color: var(--ink);
+        }
+
+        .btn {
+            border: 1px solid #595c52;
+        }
+
+        .btn:hover {
+            background: #353830;
+            color: #ffffff;
+        }
+
+        .btn-accent {
+            background: var(--signal-orange);
+            color: #ffffff;
+            border-color: var(--signal-orange);
+        }
+
+        .status-pill {
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 4px 8px;
+            border: 1px solid #4d5047;
+            color: #c7c9bf;
+        }
+
+        .status-pill.ok {
+            border-color: var(--signal-green);
+            color: #6df09f;
+        }
+
+        .status-pill.err {
+            border-color: var(--signal-orange);
+            color: #ff9c7a;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 18px 18px 48px;
+        }
+
+        .notice-bar {
+            background: var(--panel);
+            border: var(--border-heavy);
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--ink-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .notice-bar strong { color: var(--ink); }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-card {
+            background: var(--panel);
+            border: var(--border-heavy);
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 12px 14px;
+        }
+
+        .kpi-label {
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            letter-spacing: 0.04em;
+        }
+
+        .kpi-value {
+            font-family: var(--mono);
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 4px;
+            color: var(--ink);
+        }
+
+        .kpi-sub {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--ink-secondary);
+            margin-top: 4px;
+        }
+
+        .panel-box {
+            background: var(--panel);
+            border: var(--border-heavy);
+            box-shadow: 5px 5px 0 var(--ink);
+            margin-bottom: 22px;
+        }
+
+        .panel-head {
+            background: var(--ink);
+            color: var(--panel);
+            padding: 9px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panel-head h2 {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .panel-body {
+            padding: 14px;
+        }
+
+        .chart-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        @media (max-width: 960px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .bar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: minmax(120px, 1.3fr) 1.5fr 70px;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+
+        .bar-key {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--ink);
+        }
+
+        .bar-track {
+            height: 14px;
+            background: var(--panel-muted);
+            border: 1px solid var(--ink);
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--signal-blue);
+        }
+
+        .bar-fill.yellow { background: var(--signal-yellow); }
+        .bar-fill.green { background: var(--signal-green); }
+
+        .bar-count {
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .filter-row select, .filter-row input {
+            font-family: var(--mono);
+            font-size: 12px;
+            padding: 5px 8px;
+            border: var(--border-thin);
+            background: #ffffff;
+            color: var(--ink);
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #c9cbc0;
+            padding: 7px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--panel-muted);
+            border-top: var(--border-thin);
+            border-bottom: var(--border-heavy);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 1px 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            border: 1px solid var(--ink);
+        }
+
+        .pill-ok { background: #d6f7e2; color: #055222; }
+        .pill-warn { background: #fff0bf; color: #5c4300; }
+        .pill-err { background: #ffd8cf; color: #7a1400; }
+
+        .ua-cell {
+            max-width: 280px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--ink-secondary);
+        }
+
+        .empty-state {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--ink-muted);
+            padding: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-badge">ADMIN · SSH-TUNNELI</span>
+                <span class="brand-title">Spotpuls API Käyttötilastot</span>
+                <span id="health-pill" class="status-pill">Tarkistetaan...</span>
+            </div>
+            <div class="controls">
+                <div class="seg" id="range-buttons">
+                    <button type="button" data-range="24h" class="active">24 h</button>
+                    <button type="button" data-range="7d">7 pv</button>
+                    <button type="button" data-range="30d">30 pv</button>
+                    <button type="button" data-range="all">Kaikki</button>
+                </div>
+                <button type="button" class="btn" id="auto-refresh-btn">Auto: PÄÄLLÄ (30s)</button>
+                <button type="button" class="btn btn-accent" id="refresh-btn">Päivitä nyt</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="notice-bar" id="info-banner">
+            <div>
+                <strong>Huom:</strong> Tilasto näyttää suoraan Vercel-funktioihin osuneet API-kutsut. Vercel Edge CDN palvelee identtiset haut välimuistista enintään 5 min (<code>s-maxage=300</code>), joten todellinen HTTP-pyyntöjen määrä voi olla tätä suurempi.
+            </div>
+            <div id="last-updated-label">Päivitetty: —</div>
+        </div>
+
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">API-kutsut (jakso)</div>
+                <div class="kpi-value" id="kpi-total">—</div>
+                <div class="kpi-sub" id="kpi-alltime">Yhteensä kannassa: —</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Uniikit kutsujat</div>
+                <div class="kpi-value" id="kpi-unique">—</div>
+                <div class="kpi-sub">Anonyymi IP-tiiviste</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Viimeiset 1 h / 24 h</div>
+                <div class="kpi-value" id="kpi-recent">—</div>
+                <div class="kpi-sub" id="kpi-7d">7 pv: —</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Vasteaika (ka / p95)</div>
+                <div class="kpi-value" id="kpi-latency">—</div>
+                <div class="kpi-sub" id="kpi-cache">Välimuistiosumat: —</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Virheet (4xx / 5xx)</div>
+                <div class="kpi-value" id="kpi-errors">—</div>
+                <div class="kpi-sub">HTTP status &ge; 400</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Rate-limit (429)</div>
+                <div class="kpi-value" id="kpi-ratelimit">—</div>
+                <div class="kpi-sub">Rajoitetut pyynnöt</div>
+            </div>
+        </section>
+
+        <section class="panel-box">
+            <div class="panel-head">
+                <h2>API-KUTSUJEN AIKASARJA</h2>
+                <span id="series-subtitle" style="font-family:var(--mono); font-size:11px; color:#b8bab0;">—</span>
+            </div>
+            <div class="panel-body">
+                <div id="chart-wrap" class="chart-wrap">Ladataan kaaviota...</div>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <section class="panel-box">
+                <div class="panel-head"><h2>PÄÄTEPISTEET (ENDPOINTS)</h2></div>
+                <div class="panel-body"><div id="list-endpoint" class="bar-list"></div></div>
+            </section>
+            <section class="panel-box">
+                <div class="panel-head"><h2>FORMAATIT (JSON / HA / SHELLY / EVCC / SVG)</h2></div>
+                <div class="panel-body"><div id="list-format" class="bar-list"></div></div>
+            </section>
+            <section class="panel-box">
+                <div class="panel-head"><h2>HINTAVYÖHYKKEET (ZONES)</h2></div>
+                <div class="panel-body"><div id="list-zone" class="bar-list"></div></div>
+            </section>
+            <section class="panel-box">
+                <div class="panel-head"><h2>ASIAKASTYYPIT</h2></div>
+                <div class="panel-body"><div id="list-client" class="bar-list"></div></div>
+            </section>
+            <section class="panel-box">
+                <div class="panel-head"><h2>MAAT (VERCEL EDGE GEO)</h2></div>
+                <div class="panel-body"><div id="list-country" class="bar-list"></div></div>
+            </section>
+            <section class="panel-box">
+                <div class="panel-head"><h2>TOP USER-AGENTIT</h2></div>
+                <div class="panel-body"><div id="list-ua" class="bar-list"></div></div>
+            </section>
+        </div>
+
+        <section class="panel-box">
+            <div class="panel-head">
+                <h2>VIIMEISIMMÄT API-KUTSUT (100 VIIMEISINTÄ)</h2>
+                <span id="recent-count-label" style="font-family:var(--mono); font-size:11px; color:#b8bab0;">0 riviä</span>
+            </div>
+            <div class="panel-body">
+                <div class="filter-row">
+                    <select id="filter-endpoint">
+                        <option value="">Kaikki päätepisteet</option>
+                        <option value="/api/v1/prices">/api/v1/prices</option>
+                        <option value="/api/v1/grid-tariffs">/api/v1/grid-tariffs</option>
+                        <option value="/api/spot-and-forecast">/api/spot-and-forecast</option>
+                    </select>
+                    <input type="text" id="filter-zone" placeholder="Vyöhyke (esim. FI)" style="width:140px;">
+                    <input type="text" id="filter-format" placeholder="Formaatti (esim. ha)" style="width:140px;">
+                    <select id="filter-status">
+                        <option value="">Kaikki statukset</option>
+                        <option value="2xx">2xx OK</option>
+                        <option value="4xx5xx">Virheet (4xx/5xx)</option>
+                        <option value="429">429 Rate limit</option>
+                    </select>
+                    <button type="button" class="btn" id="apply-filter-btn">Suodata</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aika</th>
+                                <th>Päätepiste</th>
+                                <th>Status</th>
+                                <th>Vyöhyke</th>
+                                <th>Formaatti</th>
+                                <th>Asiakastyyppi</th>
+                                <th>Maa</th>
+                                <th>Viive</th>
+                                <th>Kutsuja</th>
+                                <th>User-Agent</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-tbody">
+                            <tr><td colspan="10" class="empty-state">Ladataan lokia...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let currentRange = '24h';
+        let autoRefresh = true;
+        let refreshTimer = null;
+
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function fmtNum(n) {
+            return Number(n || 0).toLocaleString('fi-FI');
+        }
+
+        function fmtTs(raw) {
+            if (!raw) return '—';
+            const d = new Date(raw);
+            if (Number.isNaN(d.getTime())) return String(raw);
+            return d.toLocaleString('fi-FI', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        function renderBarList(elId, rows, fillClass = '') {
+            const el = document.getElementById(elId);
+            if (!rows || rows.length === 0) {
+                el.innerHTML = '<div class="empty-state">Ei vielä kirjattuja kutsuja tällä aikavälillä.</div>';
+                return;
+            }
+            const maxVal = Math.max(...rows.map(r => Number(r.count || 0)), 1);
+            el.innerHTML = rows.map(r => {
+                const cnt = Number(r.count || 0);
+                const pct = Math.max(2, Math.round((cnt / maxVal) * 100));
+                return `
+                    <div class="bar-row">
+                        <span class="bar-key" title="${esc(r.key)}">${esc(r.key)}</span>
+                        <div class="bar-track"><div class="bar-fill ${fillClass}" style="width:${pct}%"></div></div>
+                        <span class="bar-count">${fmtNum(cnt)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSeriesChart(series, rangeKey) {
+            const wrap = document.getElementById('chart-wrap');
+            const sub = document.getElementById('series-subtitle');
+            if (!series || series.length === 0) {
+                wrap.innerHTML = '<div class="empty-state">Ei aikasarjadataa.</div>';
+                sub.textContent = '0 aikapistettä';
+                return;
+            }
+            const isHourly = (rangeKey === '24h' || rangeKey === '7d');
+            sub.textContent = isHourly ? `${series.length} tuntia` : `${series.length} vuorokautta`;
+            const w = Math.max(720, series.length * (series.length > 48 ? 14 : 26));
+            const h = 210;
+            const padL = 42, padR = 14, padT = 16, padB = 34;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+            const maxY = Math.max(...series.map(s => Number(s.calls || 0)), 4);
+            const barStep = plotW / series.length;
+            const barW = Math.max(3, Math.floor(barStep * 0.72));
+
+            let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="min-width:${Math.min(w, 960)}px; display:block;">`;
+            for (let g = 0; g <= 4; g++) {
+                const y = padT + (plotH * g) / 4;
+                const val = Math.round(maxY * (1 - g / 4));
+                svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#d2d4ca" stroke-width="1"/>`;
+                svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#686b62">${val}</text>`;
+            }
+            const labelEvery = Math.max(1, Math.ceil(series.length / 10));
+            series.forEach((pt, idx) => {
+                const calls = Number(pt.calls || 0);
+                const errs = Number(pt.errors || 0);
+                const barH = Math.round((calls / maxY) * plotH);
+                const errH = Math.round((errs / maxY) * plotH);
+                const x = padL + idx * barStep + (barStep - barW) / 2;
+                const y = padT + plotH - barH;
+                const d = new Date(pt.ts);
+                const label = isHourly
+                    ? `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:00`
+                    : `${d.getDate()}.${d.getMonth() + 1}.`;
+                svg += `<rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${barH}" fill="${calls > 0 ? '#0038ff' : '#d6d8ce'}"><title>${esc(label)}: ${calls} kutsua (${errs} virhettä)</title></rect>`;
+                if (errH > 0) {
+                    svg += `<rect x="${x.toFixed(1)}" y="${padT + plotH - errH}" width="${barW}" height="${errH}" fill="#ff3b00"/>`;
+                }
+                if (idx % labelEvery === 0) {
+                    const shortLbl = isHourly ? `${String(d.getHours()).padStart(2, '0')}:00` : `${d.getDate()}.${d.getMonth() + 1}.`;
+                    svg += `<text x="${(x + barW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#383a34">${shortLbl}</text>`;
+                }
+            });
+            svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#111210" stroke-width="1.5"/>`;
+            svg += `</svg>`;
+            wrap.innerHTML = svg;
+        }
+
+        async function loadHealth() {
+            const pill = document.getElementById('health-pill');
+            try {
+                const res = await fetch('/health');
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    pill.textContent = 'SSH + DB OK';
+                    pill.className = 'status-pill ok';
+                } else {
+                    pill.textContent = 'DB-virhe';
+                    pill.className = 'status-pill err';
+                }
+            } catch (_) {
+                pill.textContent = 'Yhteys poikki';
+                pill.className = 'status-pill err';
+            }
+        }
+
+        async function loadSummary() {
+            const res = await fetch(`/admin/summary?range=${encodeURIComponent(currentRange)}`);
+            if (!res.ok) throw new Error('Summary HTTP ' + res.status);
+            const data = await res.json();
+            const k = data.kpis || {};
+            document.getElementById('kpi-total').textContent = fmtNum(k.total);
+            document.getElementById('kpi-alltime').textContent = `Yhteensä kannassa: ${fmtNum(k.allTime)}`;
+            document.getElementById('kpi-unique').textContent = fmtNum(k.uniqueCallers);
+            document.getElementById('kpi-recent').textContent = `${fmtNum(k.last1h)} / ${fmtNum(k.last24h)}`;
+            document.getElementById('kpi-7d').textContent = `7 pv: ${fmtNum(k.last7d)}`;
+            document.getElementById('kpi-latency').textContent = `${fmtNum(k.avgLatencyMs)} / ${fmtNum(k.p95LatencyMs)} ms`;
+            document.getElementById('kpi-cache').textContent = `In-memory välimuistiosumat: ${fmtNum(k.cacheHits)}`;
+            document.getElementById('kpi-errors').textContent = fmtNum(k.errors);
+            document.getElementById('kpi-ratelimit').textContent = fmtNum(k.rateLimited);
+
+            if (k.allTime === 0) {
+                document.getElementById('info-banner').innerHTML = `
+                    <div>
+                        <strong>Telemetria valmiina:</strong> Kannassa ei ole vielä yhtään API-kutsua. Varmista että Vercel-projektissa on ympäristömuuttuja <code>SPOTPULS_TELEMETRY_KEY</code> asetettu ja tuotanto redeployattu.
+                    </div>
+                    <div id="last-updated-label">Päivitetty: ${esc(new Date().toLocaleTimeString('fi-FI'))}</div>
+                `;
+            } else {
+                document.getElementById('last-updated-label').textContent = `Päivitetty: ${new Date().toLocaleTimeString('fi-FI')}`;
+            }
+
+            renderSeriesChart(data.series || [], data.range || currentRange);
+            renderBarList('list-endpoint', data.byEndpoint || []);
+            renderBarList('list-format', data.byFormat || [], 'yellow');
+            renderBarList('list-zone', data.byZone || [], 'green');
+            renderBarList('list-client', data.byClientType || []);
+            renderBarList('list-country', data.byCountry || [], 'green');
+            renderBarList('list-ua', data.byUserAgent || [], 'yellow');
+        }
+
+        async function loadRecent() {
+            const p = new URLSearchParams({ limit: '100' });
+            const ep = document.getElementById('filter-endpoint').value;
+            const z = document.getElementById('filter-zone').value.trim().toUpperCase();
+            const fmt = document.getElementById('filter-format').value.trim().toLowerCase();
+            const st = document.getElementById('filter-status').value;
+            if (ep) p.set('endpoint', ep);
+            if (z) p.set('zone', z);
+            if (fmt) p.set('format', fmt);
+            if (st) p.set('status', st);
+
+            const res = await fetch(`/admin/recent?${p.toString()}`);
+            if (!res.ok) throw new Error('Recent HTTP ' + res.status);
+            const data = await res.json();
+            const rows = data.events || [];
+            document.getElementById('recent-count-label').textContent = `${rows.length} riviä`;
+            const tbody = document.getElementById('recent-tbody');
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" class="empty-state">Ei suodattimia vastaavia kutsuja.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = rows.map(r => {
+                const stNum = Number(r.status || 200);
+                const pillCls = stNum >= 500 || stNum === 429 ? 'pill-err' : (stNum >= 400 ? 'pill-warn' : 'pill-ok');
+                return `
+                    <tr>
+                        <td>${esc(fmtTs(r.ts))}</td>
+                        <td>${esc(r.endpoint)}</td>
+                        <td><span class="pill ${pillCls}">${stNum}</span></td>
+                        <td><strong>${esc(r.zone || '—')}</strong></td>
+                        <td>${esc(r.format || 'json')}</td>
+                        <td>${esc(r.client_type || 'Other')}</td>
+                        <td>${esc(r.country || '—')}</td>
+                        <td>${fmtNum(r.latency_ms)} ms</td>
+                        <td>${esc((r.ip_hash || '').slice(0, 8))}</td>
+                        <td class="ua-cell" title="${esc(r.user_agent)}">${esc(r.user_agent || '—')}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function refreshAll() {
+            await Promise.allSettled([loadHealth(), loadSummary(), loadRecent()]);
+        }
+
+        document.querySelectorAll('#range-buttons button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#range-buttons button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentRange = btn.getAttribute('data-range') || '24h';
+                refreshAll();
+            });
+        });
+
+        document.getElementById('refresh-btn').addEventListener('click', refreshAll);
+        document.getElementById('apply-filter-btn').addEventListener('click', loadRecent);
+        document.getElementById('auto-refresh-btn').addEventListener('click', (e) => {
+            autoRefresh = !autoRefresh;
+            e.target.textContent = autoRefresh ? 'Auto: PÄÄLLÄ (30s)' : 'Auto: POIS';
+        });
+
+        refreshAll();
+        refreshTimer = setInterval(() => {
+            if (autoRefresh && document.visibilityState === 'visible') refreshAll();
+        }, 30000);
+    </script>
+</body>
+</html>

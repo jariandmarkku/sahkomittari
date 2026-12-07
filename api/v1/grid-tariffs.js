@@ -5,6 +5,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { recordApiEvent } from '../_telemetry.js';
 
 const SITE_URL = 'https://spotpuls.app';
 const GEOCODE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
@@ -287,6 +288,30 @@ function formatOperatorTariffs(comp, dsoData, includeVat) {
 }
 
 export default async function handler(req, res) {
+    const startMs = Date.now();
+    const q = req.query || {};
+    const tel = {
+        endpoint: String(req.url || '/api/v1/grid-tariffs').split('?')[0],
+        zone: String(q.country || 'FI').trim().toUpperCase() || 'FI',
+        format: 'grid-tariffs',
+        postalOrQuery: String(q.postalCode || q.postal || q.zip || q.address || (q.lat && q.lon ? `${q.lat},${q.lon}` : '')).trim() || null,
+        cacheHit: false,
+        rateLimited: false,
+        status: 200,
+        latencyMs: 0
+    };
+    try {
+        return await handleGridTariffs(req, res, tel);
+    } finally {
+        if (req.method !== 'OPTIONS') {
+            tel.status = res.statusCode || tel.status || 200;
+            tel.latencyMs = Date.now() - startMs;
+            await recordApiEvent(req, tel);
+        }
+    }
+}
+
+async function handleGridTariffs(req, res, tel) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
@@ -305,6 +330,8 @@ export default async function handler(req, res) {
     res.setHeader('X-RateLimit-Remaining', String(rl.remaining));
     res.setHeader('X-RateLimit-Reset', String(rl.resetEpochSec));
     if (rl.limited) {
+        tel.rateLimited = true;
+        tel.status = 429;
         res.setHeader('Retry-After', String(rl.retryAfterSec));
         res.setHeader('Cache-Control', 'no-store');
         return res.status(429).json({
@@ -347,7 +374,9 @@ export default async function handler(req, res) {
         }
 
         const effectiveCountry = (geo?.countryCode || country || 'FI').toUpperCase();
+        tel.zone = effectiveCountry;
         const effectivePostal = rawPostal || geo?.postalCode || null;
+        if (effectivePostal) tel.postalOrQuery = effectivePostal;
         const effectiveLat = hasCoords ? latNum : (geo?.lat ?? null);
         const effectiveLon = hasCoords ? lonNum : (geo?.lon ?? null);
 

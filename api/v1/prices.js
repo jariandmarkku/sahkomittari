@@ -5,6 +5,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { recordApiEvent } from '../_telemetry.js';
 
 const SITE_URL = 'https://spotpuls.app';
 const FINLAND_INSTALLED_WIND_MW = 9600.0;
@@ -1629,6 +1630,30 @@ a{color:${fg};text-decoration:none;font-weight:700;border-bottom:1.5px solid #ff
 }
 
 export default async function handler(req, res) {
+    const startMs = Date.now();
+    const q = req.query || {};
+    const tel = {
+        endpoint: String(req.url || '/api/v1/prices').split('?')[0],
+        zone: q.list === 'zones' ? 'ZONES' : String(q.zone || 'FI').toUpperCase(),
+        format: q.list === 'zones' ? 'zones' : String(q.format || 'json').toLowerCase(),
+        postalOrQuery: q.zone ? String(q.zone).toUpperCase() : null,
+        cacheHit: false,
+        rateLimited: false,
+        status: 200,
+        latencyMs: 0
+    };
+    try {
+        return await handlePrices(req, res, tel);
+    } finally {
+        if (req.method !== 'OPTIONS') {
+            tel.status = res.statusCode || tel.status || 200;
+            tel.latencyMs = Date.now() - startMs;
+            await recordApiEvent(req, tel);
+        }
+    }
+}
+
+async function handlePrices(req, res, tel) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
@@ -1650,6 +1675,8 @@ export default async function handler(req, res) {
     res.setHeader('X-RateLimit-Remaining', String(rl.remaining));
     res.setHeader('X-RateLimit-Reset', String(rl.resetEpochSec));
     if (rl.limited) {
+        tel.rateLimited = true;
+        tel.status = 429;
         res.setHeader('Retry-After', String(rl.retryAfterSec));
         res.setHeader('Cache-Control', 'no-store');
         return res.status(429).json({
@@ -1661,7 +1688,14 @@ export default async function handler(req, res) {
 
     try {
         const q = req.query || {};
+        const cacheKey = getNormalizedCacheKey(q);
+        const existingCached = responseCache.get(cacheKey);
+        if (existingCached && Date.now() - existingCached.ts < RESPONSE_CACHE_TTL_MS) {
+            tel.cacheHit = true;
+        }
         const result = await getCachedZoneResponse(q);
+        if (result && result.zoneCode) tel.zone = result.zoneCode;
+        if (result && result.isZoneDirectory) tel.format = 'zones';
 
         if (result.dashboardUrl) {
             res.setHeader('Link', `<${result.dashboardUrl}>; rel="canonical", <${SITE_URL}/openapi.json>; rel="service-desc", <${SITE_URL}/api-docs/>; rel="documentation"`);

@@ -6,3 +6,5 @@ server.log
 *.log
 data/eu_zone_spot_cache.json
 data/eu_zone_weather_cache.json
+.spotpuls_admin_secrets.json
+admin_local/*.log

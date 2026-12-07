@@ -783,7 +783,7 @@ def build_municipality_page(m: dict) -> str:
     total_fixed = comp["general_c_kwh"] + ELECTRICITY_TAX_INCL_VAT
     total_fixed_night = comp["night_c_kwh"] + ELECTRICITY_TAX_INCL_VAT
 
-    page_title = f"Pörssisähkö, sähkön hinta & siirtohinta {m['name']} ({m['postal']}) | Spotpuls"
+    page_title = f"Sähkön hinta, siirtohinta & sähkösopimus {m['name']} ({fmt_c(comp['general_c_kwh'])} snt/kWh) | Spotpuls"
     page_desc = (
         f"Pörssisähkö, sähkön hinta, siirtohinta ({comp['name']} {fmt_c(comp['general_c_kwh'])} snt/kWh + sähkövero {fmt_c(ELECTRICITY_TAX_INCL_VAT)} snt/kWh) "
         f"ja sähkösopimus paikkakunnalla {display_muni} ({m['postal_range']}). Katso tuntihinnat ja 7 vrk ennuste."
