@@ -88,15 +88,15 @@ def render_header(prefix: str = "", transfer_val: float | None = None) -> str:
 
 
 def render_adomatic_own_banner(prefix: str = "") -> str:
-    return f"""            <aside class="aom-own-banner-slot" aria-label="Mainos: Ad-o-matic">
+    return f"""            <aside class="aom-own-banner-slot" aria-label="Ad: Ad-o-matic">
                 <div class="aom-own-banner-inner">
                     <div class="aom-own-banner-meta">
-                        <span class="aom-own-banner-tag">MAINOS &middot; AD-O-MATIC</span>
-                        <p class="aom-own-banner-copy"><strong>Teitkö mobiilisovelluksen?</strong> Saat ilmaista mainostilaa sovelluksellesi muissa sovelluksissa. 0 € budjetti, ei käyttäjäseurantaa.</p>
+                        <span class="aom-own-banner-tag">AD &middot; AD-O-MATIC</span>
+                        <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps. 0 € budget, no tracking.</p>
                     </div>
                     <div class="aom-own-banner-card">
-                        <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: ilmaista mainostilaa mobiilisovellukselle">
-                            <img class="aom-own-banner-img" src="{prefix}assets/ad-o-matic-banner.png" alt="Ad-o-matic: ilmaista mainostilaa mobiilisovellukselle" width="960" height="150" loading="lazy" decoding="async">
+                        <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                            <img class="aom-own-banner-img" src="{prefix}assets/ad-o-matic-banner.png" alt="Ad-o-matic: Free ad space for mobile apps" width="960" height="150" loading="lazy" decoding="async">
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
