@@ -65,6 +65,7 @@ a:hover {
 }
 
 .site-header {
+    position: relative;
     background: var(--ink);
     color: var(--panel);
     border-bottom: var(--border-heavy);
@@ -78,7 +79,7 @@ a:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: nowrap;
 }
 
@@ -2150,18 +2151,32 @@ a:hover {
     }
 }
 
-/* Ad-o-matic banneri yläpalkin oikeassa reunassa (desktop) */
+/* Ad-o-matic kompakti banneri yläpalkin oikeassa reunassa (desktop) */
 .header-ad-slot {
-    flex: 0 0 340px;
-    width: 340px;
-    padding: 6px 0;
+    flex: 0 0 284px;
+    width: 284px;
+    margin-left: auto;
+    padding: 0;
 }
 
-.header-ad-card {
-    background: #14171c;
-    border: 1px solid #2e323c;
+@media (min-width: 1520px) {
+    .header-ad-slot {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 288px;
+    }
+}
+
+.header-ad-card,
+.aom-own-banner-card {
+    background: linear-gradient(90deg, #0d2226 0%, #11181f 55%, #16181c 100%);
+    border: 1px solid #2b323b;
+    border-radius: 6px !important;
     overflow: hidden;
     transition: border-color 0.15s ease, filter 0.15s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .header-ad-card:hover {
@@ -2170,26 +2185,109 @@ a:hover {
 }
 
 .header-ad-card a,
-.header-ad-card a:hover {
+.header-ad-card a:hover,
+.aom-own-banner-card a,
+.aom-own-banner-card a:hover {
     background: transparent;
     text-decoration: none;
+    color: inherit;
 }
 
-.header-ad-sub {
-    font-size: 8px;
-    font-weight: 500;
-    color: #8b929c;
+.header-ad-body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+}
+
+.header-ad-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px !important;
+    flex-shrink: 0;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.header-ad-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.header-ad-title-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.1;
+}
+
+.header-ad-badge {
+    background: rgba(217, 155, 38, 0.14);
+    color: #eab308;
+    border: 1px solid rgba(217, 155, 38, 0.55);
+    border-radius: 2px !important;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 1px 3px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.header-ad-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #f8fafc;
     white-space: nowrap;
+}
+
+.header-ad-desc {
+    font-size: 9px;
+    color: #9aa3ae;
+    line-height: 1.2;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-ad-cta {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-radius: 999px !important;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    line-height: 1;
+    flex-shrink: 0;
+    letter-spacing: 0.01em;
+}
+
+.header-ad-card .aom-own-banner-divider {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.header-ad-card .aom-own-banner-footer {
+    padding: 2px 8px 3px;
+}
+
+.header-ad-card .aom-own-banner-prefix {
+    font-size: 7px;
+}
+
+.header-ad-card .aom-own-banner-brand {
+    font-size: 8px;
 }
 
 @media (max-width: 1279px) {
     .header-ad-slot {
-        flex: 0 0 260px;
-        width: 260px;
+        flex: 0 0 248px;
+        width: 248px;
     }
 
-    .header-ad-sub {
-        display: none;
+    .header-ad-cta {
+        padding: 3px 8px;
+        font-size: 9.5px;
     }
 }
 

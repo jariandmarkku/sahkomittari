@@ -30,8 +30,16 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 def render_header_adomatic_banner() -> str:
     return """            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
                 <div class="header-ad-card">
-                    <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                        <img class="aom-own-banner-img" src="/assets/ad-o-matic-banner.png" alt="Ad-o-matic: Free ad space for mobile apps" width="960" height="150" decoding="async">
+                    <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                        <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
+                        <div class="header-ad-text">
+                            <div class="header-ad-title-row">
+                                <span class="header-ad-badge">AD</span>
+                                <span class="header-ad-name">Ad-o-matic</span>
+                            </div>
+                            <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                        </div>
+                        <span class="header-ad-cta">Open</span>
                     </a>
                     <div class="aom-own-banner-divider"></div>
                     <div class="aom-own-banner-footer">
@@ -39,7 +47,6 @@ def render_header_adomatic_banner() -> str:
                             <span class="aom-own-banner-prefix">Powered by</span>
                             <span class="aom-own-banner-brand">ad-o-matic</span>
                         </a>
-                        <span class="header-ad-sub">Free ad space for apps</span>
                     </div>
                 </div>
             </aside>"""
@@ -53,8 +60,16 @@ def render_adomatic_own_banner() -> str:
                         <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps. 0 € budget, no tracking.</p>
                     </div>
                     <div class="aom-own-banner-card">
-                        <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                            <img class="aom-own-banner-img" src="/assets/ad-o-matic-banner.png" alt="Ad-o-matic: Free ad space for mobile apps" width="960" height="150" loading="lazy" decoding="async">
+                        <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                            <div class="header-ad-text">
+                                <div class="header-ad-title-row">
+                                    <span class="header-ad-badge">AD</span>
+                                    <span class="header-ad-name">Ad-o-matic</span>
+                                </div>
+                                <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                            </div>
+                            <span class="header-ad-cta">Open</span>
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
@@ -424,7 +439,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=46">
+    <link rel="stylesheet" href="/styles.css?v=47">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -713,7 +728,7 @@ def build_api_docs_page() -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=46">
+    <link rel="stylesheet" href="/styles.css?v=47">
     <script type="application/ld+json">
 {json.dumps(api_schema, ensure_ascii=False, indent=2)}
     </script>
