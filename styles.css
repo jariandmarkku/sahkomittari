@@ -77,8 +77,17 @@ a:hover {
     min-height: 46px;
     display: flex;
     justify-content: space-between;
-    align-items: stretch;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+
+.header-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .brand-link {
@@ -2112,6 +2121,14 @@ a:hover {
 }
 
 @media (max-width: 900px) {
+    .header-main {
+        display: contents;
+    }
+
+    .header-ad-slot {
+        display: none;
+    }
+
     .aom-own-banner-slot {
         box-shadow: 3px 3px 0px var(--ink);
         padding: 10px 12px;
@@ -2130,5 +2147,54 @@ a:hover {
     .aom-own-banner-card {
         flex: 1 1 100%;
         max-width: 100%;
+    }
+}
+
+/* Ad-o-matic banneri yläpalkin oikeassa reunassa (desktop) */
+.header-ad-slot {
+    flex: 0 0 340px;
+    width: 340px;
+    padding: 6px 0;
+}
+
+.header-ad-card {
+    background: #14171c;
+    border: 1px solid #2e323c;
+    overflow: hidden;
+    transition: border-color 0.15s ease, filter 0.15s ease;
+}
+
+.header-ad-card:hover {
+    border-color: #ffd000;
+    filter: brightness(1.06);
+}
+
+.header-ad-card a,
+.header-ad-card a:hover {
+    background: transparent;
+    text-decoration: none;
+}
+
+.header-ad-sub {
+    font-size: 8px;
+    font-weight: 500;
+    color: #8b929c;
+    white-space: nowrap;
+}
+
+@media (max-width: 1279px) {
+    .header-ad-slot {
+        flex: 0 0 260px;
+        width: 260px;
+    }
+
+    .header-ad-sub {
+        display: none;
+    }
+}
+
+@media (min-width: 901px) {
+    .aom-own-banner-slot {
+        display: none;
     }
 }

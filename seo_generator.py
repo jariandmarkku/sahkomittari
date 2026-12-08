@@ -61,30 +61,51 @@ def render_header(prefix: str = "", transfer_val: float | None = None) -> str:
     </div>
     <header class="site-header">
         <div class="header-inner">
-            <a href="{prefix}index.html" class="brand-link">
-                <span class="brand-title"><img src="{prefix}favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
-                <span class="brand-subtitle">Pörssisähkön spot-hinta, itseoppiva 7 vrk ennuste ja siirtohinta postinumerolla</span>
-            </a>
-            <div class="header-right">
-                <nav class="main-nav" aria-label="Päävalikko">
-                    <a href="{prefix}index.html">Spot-kaavio</a>
-                    <a href="{prefix}index.html#tuntitaulukko">Tuntitaulukko</a>
-                    <a href="{prefix}index.html#siirtohintalaskuri">Siirtohintalaskuri</a>
-                    <a href="{prefix}index.html#optimoija">Kuorman ajoitus</a>
-                    <a href="{prefix}index.html#avoin-api">Avoin API</a>
-                    <a href="{prefix}verkkoyhtiot/index.html">Verkkoyhtiöt</a>
-                </nav>
-                <div class="header-market-controls">
-                    <select id="zone-select" class="header-select" aria-label="Hinta-alue">
-                        {zone_opts}
-                    </select>
-                    <select id="lang-select" class="header-select" aria-label="Maa / Kieli">
-                        {lang_opts}
-                    </select>
+            <div class="header-main">
+                <a href="{prefix}index.html" class="brand-link">
+                    <span class="brand-title"><img src="{prefix}favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
+                    <span class="brand-subtitle">Pörssisähkön spot-hinta, itseoppiva 7 vrk ennuste ja siirtohinta postinumerolla</span>
+                </a>
+                <div class="header-right">
+                    <nav class="main-nav" aria-label="Päävalikko">
+                        <a href="{prefix}index.html">Spot-kaavio</a>
+                        <a href="{prefix}index.html#tuntitaulukko">Tuntitaulukko</a>
+                        <a href="{prefix}index.html#siirtohintalaskuri">Siirtohintalaskuri</a>
+                        <a href="{prefix}index.html#optimoija">Kuorman ajoitus</a>
+                        <a href="{prefix}index.html#avoin-api">Avoin API</a>
+                        <a href="{prefix}verkkoyhtiot/index.html">Verkkoyhtiöt</a>
+                    </nav>
+                    <div class="header-market-controls">
+                        <select id="zone-select" class="header-select" aria-label="Hinta-alue">
+                            {zone_opts}
+                        </select>
+                        <select id="lang-select" class="header-select" aria-label="Maa / Kieli">
+                            {lang_opts}
+                        </select>
+                    </div>
                 </div>
             </div>
+{render_header_adomatic_banner(prefix)}
         </div>
     </header>"""
+
+
+def render_header_adomatic_banner(prefix: str = "") -> str:
+    return f"""            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
+                <div class="header-ad-card">
+                    <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                        <img class="aom-own-banner-img" src="{prefix}assets/ad-o-matic-banner.png" alt="Ad-o-matic: Free ad space for mobile apps" width="960" height="150" decoding="async">
+                    </a>
+                    <div class="aom-own-banner-divider"></div>
+                    <div class="aom-own-banner-footer">
+                        <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                            <span class="aom-own-banner-prefix">Powered by</span>
+                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                        </a>
+                        <span class="header-ad-sub">Free ad space for apps</span>
+                    </div>
+                </div>
+            </aside>"""
 
 
 def render_adomatic_own_banner(prefix: str = "") -> str:
@@ -477,7 +498,7 @@ def build_index_page() -> str:
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=45">
+    <link rel="stylesheet" href="styles.css?v=46">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -709,7 +730,7 @@ def build_dso_page(comp: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=45">
+    <link rel="stylesheet" href="../styles.css?v=46">
     {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/verkkoyhtiot/{slug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -841,7 +862,7 @@ def build_municipality_page(m: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=45">
+    <link rel="stylesheet" href="../styles.css?v=46">
 {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/paikkakunnat/{mslug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -923,7 +944,7 @@ def build_directory_page(title: str, lead: str, cards_html: str, canonical_path:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=45">
+    <link rel="stylesheet" href="../styles.css?v=46">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", lead, f"{SITE_URL}/{canonical_path}", "fi_FI", "FI")}
 </head>
 <body>
@@ -963,7 +984,7 @@ def build_guide_page(slug: str, title: str, meta_desc: str, body_html: str) -> s
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=45">
+    <link rel="stylesheet" href="../styles.css?v=46">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", meta_desc, f"{SITE_URL}/oppaat/{slug}.html", "fi_FI", "FI", og_type="article")}
     <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": title, "description": meta_desc, "url": f"{SITE_URL}/oppaat/{slug}.html", "inLanguage": "fi-FI", "author": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}, "publisher": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Spotpuls", "item": f"{SITE_URL}/"}, {"@type": "ListItem", "position": 2, "name": title, "item": f"{SITE_URL}/oppaat/{slug}.html"}]}]}, ensure_ascii=False)}

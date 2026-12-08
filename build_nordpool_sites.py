@@ -27,6 +27,24 @@ from global_markets_config import (
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
+def render_header_adomatic_banner() -> str:
+    return """            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
+                <div class="header-ad-card">
+                    <a class="aom-own-banner-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                        <img class="aom-own-banner-img" src="/assets/ad-o-matic-banner.png" alt="Ad-o-matic: Free ad space for mobile apps" width="960" height="150" decoding="async">
+                    </a>
+                    <div class="aom-own-banner-divider"></div>
+                    <div class="aom-own-banner-footer">
+                        <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                            <span class="aom-own-banner-prefix">Powered by</span>
+                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                        </a>
+                        <span class="header-ad-sub">Free ad space for apps</span>
+                    </div>
+                </div>
+            </aside>"""
+
+
 def render_adomatic_own_banner() -> str:
     return """            <aside class="aom-own-banner-slot" aria-label="Ad: Ad-o-matic">
                 <div class="aom-own-banner-inner">
@@ -406,7 +424,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=45">
+    <link rel="stylesheet" href="/styles.css?v=46">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -418,27 +436,30 @@ def build_country_page(cid: str, loc: dict) -> str:
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <a href="./" class="brand-link">
-                <span class="brand-title"><img src="/favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
-                <span class="brand-subtitle">{html.escape(loc['brandSubtitle'])}</span>
-            </a>
-            <div class="header-right">
-                <nav class="main-nav" aria-label="Navigation">
-                    <a href="./">{html.escape(loc['navChart'])}</a>
-                    <a href="#tuntitaulukko">{html.escape(loc['navTable'])}</a>
-                    <a href="#siirtohintalaskuri">{html.escape(loc['navTransfer'])}</a>
-                    <a href="#optimoija">{html.escape(loc['navOptimizer'])}</a>
-                    <a href="#avoin-api">{html.escape(loc['navApi'])}</a>
-                </nav>
-                <div class="header-market-controls">
-                    <select id="zone-select" class="header-select" aria-label="{html.escape(loc['zoneSelectLabel'])}">
-                        {zone_opts}
-                    </select>
-                    <select id="lang-select" class="header-select" aria-label="{html.escape(loc['langSelectLabel'])}">
-                        {lang_opts}
-                    </select>
+            <div class="header-main">
+                <a href="./" class="brand-link">
+                    <span class="brand-title"><img src="/favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
+                    <span class="brand-subtitle">{html.escape(loc['brandSubtitle'])}</span>
+                </a>
+                <div class="header-right">
+                    <nav class="main-nav" aria-label="Navigation">
+                        <a href="./">{html.escape(loc['navChart'])}</a>
+                        <a href="#tuntitaulukko">{html.escape(loc['navTable'])}</a>
+                        <a href="#siirtohintalaskuri">{html.escape(loc['navTransfer'])}</a>
+                        <a href="#optimoija">{html.escape(loc['navOptimizer'])}</a>
+                        <a href="#avoin-api">{html.escape(loc['navApi'])}</a>
+                    </nav>
+                    <div class="header-market-controls">
+                        <select id="zone-select" class="header-select" aria-label="{html.escape(loc['zoneSelectLabel'])}">
+                            {zone_opts}
+                        </select>
+                        <select id="lang-select" class="header-select" aria-label="{html.escape(loc['langSelectLabel'])}">
+                            {lang_opts}
+                        </select>
+                    </div>
                 </div>
             </div>
+{render_header_adomatic_banner()}
         </div>
     </header>
 
@@ -692,7 +713,7 @@ def build_api_docs_page() -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=45">
+    <link rel="stylesheet" href="/styles.css?v=46">
     <script type="application/ld+json">
 {json.dumps(api_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -701,25 +722,28 @@ def build_api_docs_page() -> str:
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <a href="/en/" class="brand-link">
-                <span class="brand-title"><img src="/favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
-                <span class="brand-subtitle">Open Electricity Spot, 7-Day Forecast &amp; Universal Automation API — 40 European Bidding Zones</span>
-            </a>
-            <div class="header-right">
-                <nav class="main-nav" aria-label="API Navigation">
-                    <a href="/">FI</a>
-                    <a href="/en/">Dashboard (EN)</a>
-                    <a href="#endpoints">Endpoints</a>
-                    <a href="#integrations">Integrations</a>
-                    <a href="#zones">40 Zones</a>
-                    <a href="/openapi.json">OpenAPI 3.1</a>
-                </nav>
-                <div class="header-market-controls">
-                    <select id="lang-select" class="header-select" aria-label="Language" onchange="if(this.value)window.location.href=this.value;">
-                        {lang_opts}
-                    </select>
+            <div class="header-main">
+                <a href="/en/" class="brand-link">
+                    <span class="brand-title"><img src="/favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
+                    <span class="brand-subtitle">Open Electricity Spot, 7-Day Forecast &amp; Universal Automation API — 40 European Bidding Zones</span>
+                </a>
+                <div class="header-right">
+                    <nav class="main-nav" aria-label="API Navigation">
+                        <a href="/">FI</a>
+                        <a href="/en/">Dashboard (EN)</a>
+                        <a href="#endpoints">Endpoints</a>
+                        <a href="#integrations">Integrations</a>
+                        <a href="#zones">40 Zones</a>
+                        <a href="/openapi.json">OpenAPI 3.1</a>
+                    </nav>
+                    <div class="header-market-controls">
+                        <select id="lang-select" class="header-select" aria-label="Language" onchange="if(this.value)window.location.href=this.value;">
+                            {lang_opts}
+                        </select>
+                    </div>
                 </div>
             </div>
+{render_header_adomatic_banner()}
         </div>
     </header>
 
