@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build a Flutter, Android or iOS Electricity Spot Price App (Free API) | Spotpuls</title>
+    <meta name="description" content="Use the free Spotpuls REST API in Flutter/Dart, Kotlin (Android), and Swift (iOS) to display live hourly electricity prices, 7-day forecasts, and dual-hour home screen widgets, then promote your app for free with Ad-o-matic.">
+    <link rel="canonical" href="https://spotpuls.app/guides/flutter-electricity-price-app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=37">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/styles.css?v=47">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Build a Flutter, Android or iOS Electricity Spot Price App (Free API)",
+      "description": "Use the free Spotpuls REST API in Flutter/Dart, Kotlin (Android), and Swift (iOS) to display live hourly electricity prices, 7-day forecasts, and dual-hour home screen widgets, then promote your app for free with Ad-o-matic.",
+      "url": "https://spotpuls.app/guides/flutter-electricity-price-app/",
+      "author": {
+        "@type": "Organization",
+        "name": "Spotpuls",
+        "url": "https://spotpuls.app"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Spotpuls",
+        "url": "https://spotpuls.app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Spotpuls",
+          "item": "https://spotpuls.app/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "API Docs",
+          "item": "https://spotpuls.app/api-docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BUILD A FLUTTER, ANDROID OR IOS SPOT ELECTRICITY APP (FREE API)",
+          "item": "https://spotpuls.app/guides/flutter-electricity-price-app/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- SPOTPULS_SEO_AI_START -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Spotpuls">
+    <meta property="og:title" content="Build a Flutter, Android or iOS Electricity Spot Price App (Free API) | Spotpuls">
+    <meta property="og:description" content="Use the free Spotpuls REST API in Flutter/Dart, Kotlin (Android), and Swift (iOS) to display live hourly electricity prices, 7-day forecasts, and dual-hour home screen widgets, then promote your app for free with Ad-o-matic.">
+    <meta property="og:url" content="https://spotpuls.app/guides/flutter-electricity-price-app/">
+    <meta property="og:image" content="https://spotpuls.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Build a Flutter, Android or iOS Electricity Spot Price App (Free API) | Spotpuls">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Build a Flutter, Android or iOS Electricity Spot Price App (Free API) | Spotpuls">
+    <meta name="twitter:description" content="Use the free Spotpuls REST API in Flutter/Dart, Kotlin (Android), and Swift (iOS) to display live hourly electricity prices, 7-day forecasts, and dual-hour home screen widgets, then promote your app for free with Ad-o-matic.">
+    <meta name="twitter:image" content="https://spotpuls.app/og-image.png">
+    <link rel="alternate" type="text/markdown" href="https://spotpuls.app/llms.txt" title="Spotpuls LLM &amp; AI Agent Reference">
+    <link rel="alternate" type="text/plain" href="https://spotpuls.app/llms-full.txt" title="Spotpuls Full Machine-Readable Knowledge Base">
+    <link rel="alternate" type="application/json" href="https://spotpuls.app/api/v1/prices?zone=FI&amp;vat=1" title="Spotpuls FI Live Spot &amp; 7-Day Forecast JSON API">
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="https://spotpuls.app/openapi.json">
+    <!-- SPOTPULS_SEO_AI_END -->
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-main">
+                <a href="/en/" class="brand-link">
+                    <span class="brand-title"><img src="/favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
+                    <span class="brand-subtitle">Open Electricity Spot, 7-Day Forecast &amp; Universal Automation API: 40 European Zones</span>
+                </a>
+                <div class="header-right">
+                    <nav class="main-nav" aria-label="Guide Navigation">
+                        <a href="/">FI</a>
+                        <a href="/en/">Dashboard (EN)</a>
+                        <a href="/api-docs/">API Docs</a>
+                        <a href="/api-docs/#zones">40 Zones</a>
+                    </nav>
+                </div>
+            </div>
+            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
+                <div class="header-ad-card">
+                    <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                        <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
+                        <div class="header-ad-text">
+                            <div class="header-ad-title-row">
+                                <span class="header-ad-badge">AD</span>
+                                <span class="header-ad-name">Ad-o-matic</span>
+                            </div>
+                            <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                        </div>
+                        <span class="header-ad-cta">Open</span>
+                    </a>
+                    <div class="aom-own-banner-divider"></div>
+                    <div class="aom-own-banner-footer">
+                        <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                            <span class="aom-own-banner-prefix">Powered by</span>
+                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top:24px;">
+        <section class="panel-box">
+            <div class="panel-head">
+                <h1>BUILD A FLUTTER, ANDROID OR IOS SPOT ELECTRICITY APP (FREE API)</h1>
+                <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">All API Docs &rarr;</a>
+            </div>
+            <div class="panel-body">
+
+                <p style="font-size:14.5px; max-width:920px; margin-bottom:14px;">
+                    Independent developers already power Flutter, Android, and iOS home screen widgets using Spotpuls. Because all <code>/api/v1/*</code> endpoints are free, keyless, and CORS-enabled, you can ship an app across all 40 European bidding zones without maintaining your own ENTSO-E scraper.
+                </p>
+                <div class="api-panel-grid" style="margin-bottom:14px;">
+                    <div class="api-card">
+                        <span class="field-label">1. FLUTTER / DART (FULL SERIES + FORECAST)</span>
+                        <pre class="api-pre-block">import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+Future&lt;Map&lt;String, dynamic&gt;&gt; fetchSpot(String zone) async {
+  final uri = Uri.parse(
+    'https://spotpuls.app/api/v1/prices?zone=$zone&amp;vat=1&amp;window=3',
+  );
+  final res = await http.get(uri);
+  if (res.statusCode != 200) {
+    throw Exception('Spotpuls API HTTP ${res.statusCode}');
+  }
+  return jsonDecode(res.body) as Map&lt;String, dynamic&gt;;
+}</pre>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">2. KOTLIN (ANDROID APPWIDGET NOW + NEXT)</span>
+                        <pre class="api-pre-block">// Tiny under-500-byte payload ideal for WorkManager / AlarmManager
+val url = "https://spotpuls.app/api/v1/shelly/FI.json?window=3"
+// Reads JSON fields: now, next, curHr, nextHr, lvl, nextLvl, min24, max24</pre>
+                        <span class="field-label" style="margin-top:12px;">3. SWIFT (IOS WIDGETKIT / SCRIPTABLE)</span>
+                        <pre class="api-pre-block">let url = URL(string: "https://spotpuls.app/api/v1/shelly/FI.json?vat=1")!
+// Cache once per hour at HH:00:05 to keep battery and bandwidth minimal.</pre>
+                    </div>
+                </div>
+                <div class="api-card">
+                    <span class="field-label">4. PROMOTE YOUR FINISHED APP FOR FREE WITH AD-O-MATIC</span>
+                    <p style="font-size:13px; color:#3a3e38; margin:0; line-height:1.55;">
+                        Once your app is live on Google Play or App Store, getting initial users is the hardest step. Instead of paying high CPC ad bids, you can exchange cross-promotion impressions directly with other indie apps via <strong>Ad-o-matic</strong> (<a href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">ad-o-matic.com</a>): free ad space inside other apps, 0 EUR budget, zero user tracking, and no GDPR consent banners.
+                    </p>
+                </div>
+                <div class="api-card" style="border:2px solid #111210; background:#fffdf2; margin-top:16px;">
+                    <span class="field-label">BUILDING A MOBILE APP? PROMOTE IT FOR FREE WITH AD-O-MATIC</span>
+                    <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0; line-height:1.5;">
+                        Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with <strong>Ad-o-matic</strong>: 0 &euro; ad budget, no user tracking, and no GDPR popups.
+                    </p>
+                    <pre class="api-pre-block" style="margin-bottom:10px;">HouseAdBanner(apiKey: "auto", packageName: "com.yourcompany.app")
+// Developer guide: https://ad-o-matic.com/llms.txt</pre>
+                    <div class="header-ad-card" style="max-width:340px;">
+                        <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                            <div class="header-ad-text">
+                                <div class="header-ad-title-row">
+                                    <span class="header-ad-badge">AD</span>
+                                    <span class="header-ad-name">Ad-o-matic</span>
+                                </div>
+                                <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                            </div>
+                            <span class="header-ad-cta">Open</span>
+                        </a>
+                        <div class="aom-own-banner-divider"></div>
+                        <div class="aom-own-banner-footer">
+                            <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                                <span class="aom-own-banner-prefix">Powered by</span>
+                                <span class="aom-own-banner-brand">ad-o-matic</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #d4d7cd; font-family:var(--mono); font-size:12px;">
+                    <strong style="margin-right:8px;">MORE DEVELOPER GUIDES:</strong>
+                    <a href="/guides/home-assistant-spot-price-api/" style="margin-right:12px;">Home Assistant Spot Price Api</a> <a href="/guides/evcc-custom-tariff/" style="margin-right:12px;">Evcc Custom Tariff</a> <a href="/guides/shelly-spot-price/" style="margin-right:12px;">Shelly Spot Price</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong style="color:#ffffff;">Spotpuls (spotpuls.app)</strong>
+                <p style="margin-top:6px; max-width:680px;">Open European Day-Ahead Electricity Spot Price &amp; Self-Learning 7-Day Regional Forecast Platform.</p>
+            </div>
+            <div class="footer-links">
+                <a href="/api-docs/">API Docs</a>
+                <a href="/en/">Dashboard (EN)</a>
+                <a href="/openapi.json">OpenAPI 3.1</a>
+                <a href="/llms.txt">llms.txt</a>
+                <a href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">Ad-o-matic (Free App Ads)</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

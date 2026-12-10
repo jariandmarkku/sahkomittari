@@ -19,3 +19,7 @@ Add to your MCP config (`mcpServers`):
   }
 }
 ```
+
+## Developer Guides & Sister Project
+- API Docs & Integration Guides: `https://spotpuls.app/api-docs/`
+- Built a mobile app with Spotpuls API? Get free ad space for Android, iOS, and Flutter apps inside other apps with [Ad-o-matic](https://ad-o-matic.com/) (0 EUR ad budget, no user tracking, no GDPR popups).

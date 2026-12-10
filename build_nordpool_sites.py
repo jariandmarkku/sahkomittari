@@ -663,7 +663,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <script src="/dso_data.js"></script>
     <script src="/ml_weights.js"></script>
     <script src="/nordpool_models.js"></script>
-    <script src="/app.js?v=46"></script>
+    <script src="/app.js?v=47"></script>
 </body>
 </html>
 """
@@ -748,6 +748,7 @@ def build_api_docs_page() -> str:
                         <a href="/en/">Dashboard (EN)</a>
                         <a href="#endpoints">Endpoints</a>
                         <a href="#integrations">Integrations</a>
+                        <a href="#guides">Guides</a>
                         <a href="#zones">40 Zones</a>
                         <a href="/openapi.json">OpenAPI 3.1</a>
                     </nav>
@@ -925,6 +926,77 @@ print(df.head())
 # metrics_path: /api/v1/metrics
 # params: {{ zone: ["FI"] }}</pre>
                     </div>
+
+                    <div class="api-card">
+                        <span class="field-label">FLUTTER / DART, ANDROID &amp; IOS MOBILE APPS</span>
+                        <p style="font-size:12.5px; color:#3a3e38; margin:0 0 8px 0;">Zero-key CORS JSON feed for Flutter, Kotlin, and Swift apps. Read <a href="/guides/flutter-electricity-price-app/">full mobile app guide</a>.</p>
+                        <pre class="api-pre-block">import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+final res = await http.get(Uri.parse(
+  'https://spotpuls.app/api/v1/prices?zone=FI&amp;vat=1&amp;window=3',
+));
+final data = jsonDecode(res.body);
+print(data['current']['spotPrice']);
+print(data['automation']['cheapestContiguousWindow']);</pre>
+                    </div>
+
+                    <div class="api-card" style="border:2px solid #111210; background:#fffdf2;">
+                        <span class="field-label">BUILT A MOBILE APP WITH SPOTPULS API? FREE AD SPACE</span>
+                        <p style="font-size:12.5px; color:#3a3e38; margin:0 0 8px 0; line-height:1.45;">Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with Ad-o-matic: 0 € ad budget, no user tracking, no GDPR popups.</p>
+                        <pre class="api-pre-block" style="margin-bottom:10px;">HouseAdBanner(apiKey: "auto", packageName: "com.yourcompany.app")
+// Docs: https://ad-o-matic.com/llms.txt</pre>
+                        <div class="header-ad-card">
+                            <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                                <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                                <div class="header-ad-text">
+                                    <div class="header-ad-title-row">
+                                        <span class="header-ad-badge">AD</span>
+                                        <span class="header-ad-name">Ad-o-matic</span>
+                                    </div>
+                                    <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                                </div>
+                                <span class="header-ad-cta">Open</span>
+                            </a>
+                            <div class="aom-own-banner-divider"></div>
+                            <div class="aom-own-banner-footer">
+                                <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                                    <span class="aom-own-banner-prefix">Powered by</span>
+                                    <span class="aom-own-banner-brand">ad-o-matic</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel-box" id="guides">
+            <div class="panel-head">
+                <h2>STEP-BY-STEP INTEGRATION GUIDES</h2>
+            </div>
+            <div class="panel-body">
+                <div class="api-panel-grid">
+                    <div class="api-card">
+                        <span class="field-label">HOME ASSISTANT SPOT PRICE API</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Free REST sensor + ApexCharts 7-day forecast configuration for DE-LU, NL, FI, CH, AT, BE, SE3, NO1, DK1.</p>
+                        <a href="/guides/home-assistant-spot-price-api/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read Home Assistant guide &rarr;</a>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">EVCC.IO DYNAMIC CHARGING TARIFF</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Drop-in evcc.yaml custom grid tariff with 168-hour forecast for European EV and battery charging.</p>
+                        <a href="/guides/evcc-custom-tariff/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read evcc.io tariff guide &rarr;</a>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">SHELLY GEN2 / GEN3 RELAY SCRIPT</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Ultra-lightweight under-500-byte JSON relay script for Shelly Plus 1PM, Pro 3EM, and Gen3 switches.</p>
+                        <a href="/guides/shelly-spot-price/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read Shelly script guide &rarr;</a>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">FLUTTER, ANDROID &amp; IOS APP GUIDE</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Build an electricity price app + home screen widget with Spotpuls and get free ad space via Ad-o-matic.</p>
+                        <a href="/guides/flutter-electricity-price-app/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read Flutter &amp; mobile app guide &rarr;</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -979,6 +1051,323 @@ print(df.head())
 </html>
 """
 
+def render_adomatic_developer_card() -> str:
+    return """                <div class="api-card" style="border:2px solid #111210; background:#fffdf2; margin-top:16px;">
+                    <span class="field-label">BUILDING A MOBILE APP? PROMOTE IT FOR FREE WITH AD-O-MATIC</span>
+                    <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0; line-height:1.5;">
+                        Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with <strong>Ad-o-matic</strong>: 0 &euro; ad budget, no user tracking, and no GDPR popups.
+                    </p>
+                    <pre class="api-pre-block" style="margin-bottom:10px;">HouseAdBanner(apiKey: "auto", packageName: "com.yourcompany.app")
+// Developer guide: https://ad-o-matic.com/llms.txt</pre>
+                    <div class="header-ad-card" style="max-width:340px;">
+                        <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                            <div class="header-ad-text">
+                                <div class="header-ad-title-row">
+                                    <span class="header-ad-badge">AD</span>
+                                    <span class="header-ad-name">Ad-o-matic</span>
+                                </div>
+                                <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                            </div>
+                            <span class="header-ad-cta">Open</span>
+                        </a>
+                        <div class="aom-own-banner-divider"></div>
+                        <div class="aom-own-banner-footer">
+                            <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                                <span class="aom-own-banner-prefix">Powered by</span>
+                                <span class="aom-own-banner-brand">ad-o-matic</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>"""
+
+
+def build_dev_guides() -> int:
+    guides = [
+        {
+            "slug": "home-assistant-spot-price-api",
+            "title": "Free Home Assistant Electricity Spot Price API (40 European Zones) | Spotpuls",
+            "h1": "FREE HOME ASSISTANT ELECTRICITY SPOT PRICE API (40 ZONES)",
+            "description": "Configure a free, zero-key Home Assistant REST sensor and ApexCharts 7-day electricity spot price forecast across 40 European zones including DE-LU, NL, FI, CH, AT, BE, SE3, NO1, and DK1.",
+            "body_html": """
+                <p style="font-size:14.5px; max-width:920px; margin-bottom:14px;">
+                    <strong>Spotpuls</strong> provides a dedicated Home Assistant JSON endpoint (<code>/api/v1/ha/{ZONE}.json</code>) with no API key required, CORS enabled, and both today/tomorrow Nord Pool, EPEX Spot, OMIE, and GME hourly prices plus a 7-day forecast ready for automation and ApexCharts-Card.
+                </p>
+                <div class="api-card" style="margin-bottom:14px;">
+                    <span class="field-label">1. REST SENSOR + CHEAPEST WINDOW BINARY SENSOR (CONFIGURATION.YAML)</span>
+                    <pre class="api-pre-block">rest:
+  - resource: "https://spotpuls.app/api/v1/ha/DE-LU.json?window=3&amp;transfer=8.50"
+    scan_interval: 300
+    sensor:
+      - name: "Spotpuls Spot Price"
+        value_template: "{{ value_json.state }}"
+        unit_of_measurement: "ct/kWh"
+        state_class: measurement
+        json_attributes:
+          - total_price
+          - today_min
+          - today_max
+          - raw_today
+          - raw_tomorrow
+          - forecast_7d
+    binary_sensor:
+      - name: "Spotpuls Cheapest 3h Window"
+        value_template: "{{ value_json.run_contiguous_now }}"</pre>
+                </div>
+                <div class="api-card" style="margin-bottom:14px;">
+                    <span class="field-label">2. APEXCHARTS-CARD 7-DAY FORECAST DASHBOARD</span>
+                    <pre class="api-pre-block">type: custom:apexcharts-card
+header:
+  show: true
+  title: Electricity Spot Price + 7d Forecast
+series:
+  - entity: sensor.spotpuls_spot_price
+    name: Today
+    data_generator: |
+      return entity.attributes.raw_today.map((p) =&gt; [new Date(p.start).getTime(), p.value]);
+  - entity: sensor.spotpuls_spot_price
+    name: Tomorrow
+    data_generator: |
+      return (entity.attributes.raw_tomorrow || []).map((p) =&gt; [new Date(p.start).getTime(), p.value]);
+  - entity: sensor.spotpuls_spot_price
+    name: 7d Forecast
+    data_generator: |
+      return (entity.attributes.forecast_7d || []).map((p) =&gt; [new Date(p.start).getTime(), p.value]);</pre>
+                </div>
+                <div class="api-card">
+                    <span class="field-label">3. SUPPORTED EUROPEAN ZONES &amp; TROUBLESHOOTING</span>
+                    <ul style="margin:8px 0 0 18px; font-size:13px; line-height:1.65;">
+                        <li>Replace <code>DE-LU</code> with any of the 40 supported zones: <code>NL</code>, <code>FI</code>, <code>CH</code>, <code>AT</code>, <code>BE</code>, <code>SE3</code>, <code>NO1</code>, <code>DK1</code>, <code>FR</code>, <code>ES</code>, <code>GB</code>, <code>PL</code>, <code>IT-North</code>, and more.</li>
+                        <li>Keep <code>scan_interval: 300</code> or higher: day-ahead prices update once per day around 12:45-14:00 local time.</li>
+                        <li>Use <code>?vat=1</code> (default) or <code>?vat=0</code> and <code>?window=1..24</code> to match your boiler, heat pump, or EV runtime window.</li>
+                    </ul>
+                </div>""",
+        },
+        {
+            "slug": "evcc-custom-tariff",
+            "title": "Free evcc.io Dynamic Electricity Tariff API for Europe (40 Zones) | Spotpuls",
+            "h1": "FREE EVCC.IO DYNAMIC ELECTRICITY TARIFF API (40 ZONES)",
+            "description": "Use Spotpuls as a free custom grid tariff feed in evcc.io (evcc.yaml) across DE-LU, NL, AT, CH, BE, FI, SE, NO, and DK with 168-hour price forecasts.",
+            "body_html": """
+                <p style="font-size:14.5px; max-width:920px; margin-bottom:14px;">
+                    <strong>evcc</strong> supports custom HTTP grid tariff sources returning standard <code>[{start, end, value}]</code> entries. Spotpuls serves this exact format natively at <code>/api/v1/evcc/{ZONE}.json</code> with official day-ahead prices plus our 7-day forecast so EV charging plans extend past midnight.
+                </p>
+                <div class="api-card" style="margin-bottom:14px;">
+                    <span class="field-label">1. DROP-IN EVCC.YAML CUSTOM TARIFF CONFIG</span>
+                    <pre class="api-pre-block">tariffs:
+  currency: EUR
+  grid:
+    type: custom
+    forecast:
+      source: http
+      uri: https://spotpuls.app/api/v1/evcc/DE-LU.json?vat=1
+      jq: .
+      cache: 15m</pre>
+                </div>
+                <div class="api-card">
+                    <span class="field-label">2. ZONE URLS, VAT &amp; CACHE RECOMMENDATIONS</span>
+                    <ul style="margin:8px 0 0 18px; font-size:13px; line-height:1.65;">
+                        <li>Germany/Luxembourg: <code>https://spotpuls.app/api/v1/evcc/DE-LU.json?vat=1</code></li>
+                        <li>Netherlands: <code>https://spotpuls.app/api/v1/evcc/NL.json?vat=1</code></li>
+                        <li>Austria / Switzerland / Belgium: <code>/api/v1/evcc/AT.json</code>, <code>/api/v1/evcc/CH.json</code>, <code>/api/v1/evcc/BE.json</code></li>
+                        <li>Nordics: <code>FI</code>, <code>SE1..SE4</code>, <code>NO1..NO5</code>, <code>DK1</code>, <code>DK2</code></li>
+                        <li>Optional parameters: pass <code>&amp;vat=0</code> for net spot prices or <code>&amp;transfer=0.12</code> in EUR/kWh. Always keep <code>cache: 15m</code> or higher.</li>
+                    </ul>
+                </div>""",
+        },
+        {
+            "slug": "shelly-spot-price",
+            "title": "Shelly Gen2/Gen3 Spot Electricity Price Automation Script (<500 B) | Spotpuls",
+            "h1": "SHELLY GEN2 / GEN3 SPOT PRICE RELAY SCRIPT (&lt;500 B)",
+            "description": "Ultra-lightweight Shelly Plus 1PM, Pro 3EM, and Gen3 local mJS script reading Spotpuls compact JSON (&lt;500 bytes) to switch water heaters, EV chargers, and relays on the cheapest hours.",
+            "body_html": """
+                <p style="font-size:14.5px; max-width:920px; margin-bottom:14px;">
+                    Shelly Gen2, Plus, Pro, and Gen3 devices have tight mJS memory limits when parsing large JSON arrays. Spotpuls provides a pre-computed endpoint at <code>/api/v1/shelly/{ZONE}.json</code> under 500 bytes so your relay never runs out of RAM.
+                </p>
+                <div class="api-card" style="margin-bottom:14px;">
+                    <span class="field-label">1. SHELLY LOCAL MJS SCRIPT (PLUS 1PM / PRO / GEN3)</span>
+                    <pre class="api-pre-block">// Runs locally on Shelly Plus 1PM / Pro 3EM / Gen3
+const URL = "https://spotpuls.app/api/v1/shelly/FI.json?window=3";
+
+function pollSpotpuls() {
+  Shelly.call("HTTP.GET", { url: URL, timeout: 10 }, function (res, err) {
+    if (err || !res || res.code !== 200) return; // Fail safe on network error
+    const d = JSON.parse(res.body);
+    const shouldRun = d.runContig === 1; // Or use d.runCheap === 1
+    Shelly.call("Switch.Set", { id: 0, on: shouldRun });
+  });
+}
+
+pollSpotpuls();
+Timer.set(300000, true, pollSpotpuls);</pre>
+                </div>
+                <div class="api-card">
+                    <span class="field-label">2. COMPACT JSON FIELDS EXPLAINED</span>
+                    <ul style="margin:8px 0 0 18px; font-size:13px; line-height:1.65;">
+                        <li><code>runContig</code>: <code>1</code> when the current hour is inside the cheapest contiguous N-hour block (ideal for water heaters and heat pumps).</li>
+                        <li><code>runCheap</code>: <code>1</code> when the current hour is among the N cheapest individual hours (even if non-contiguous).</li>
+                        <li><code>now</code> / <code>next</code>: Numeric price for the current hour and next hour, plus <code>min24</code> and <code>max24</code>.</li>
+                        <li>Always check <code>err || !res || res.code !== 200</code> before touching the relay so temporary Wi-Fi drops do not flip a load unexpectedly.</li>
+                    </ul>
+                </div>""",
+        },
+        {
+            "slug": "flutter-electricity-price-app",
+            "title": "Build a Flutter, Android or iOS Electricity Spot Price App (Free API) | Spotpuls",
+            "h1": "BUILD A FLUTTER, ANDROID OR IOS SPOT ELECTRICITY APP (FREE API)",
+            "description": "Use the free Spotpuls REST API in Flutter/Dart, Kotlin (Android), and Swift (iOS) to display live hourly electricity prices, 7-day forecasts, and dual-hour home screen widgets, then promote your app for free with Ad-o-matic.",
+            "body_html": """
+                <p style="font-size:14.5px; max-width:920px; margin-bottom:14px;">
+                    Independent developers already power Flutter, Android, and iOS home screen widgets using Spotpuls. Because all <code>/api/v1/*</code> endpoints are free, keyless, and CORS-enabled, you can ship an app across all 40 European bidding zones without maintaining your own ENTSO-E scraper.
+                </p>
+                <div class="api-panel-grid" style="margin-bottom:14px;">
+                    <div class="api-card">
+                        <span class="field-label">1. FLUTTER / DART (FULL SERIES + FORECAST)</span>
+                        <pre class="api-pre-block">import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+Future&lt;Map&lt;String, dynamic&gt;&gt; fetchSpot(String zone) async {
+  final uri = Uri.parse(
+    'https://spotpuls.app/api/v1/prices?zone=$zone&amp;vat=1&amp;window=3',
+  );
+  final res = await http.get(uri);
+  if (res.statusCode != 200) {
+    throw Exception('Spotpuls API HTTP ${res.statusCode}');
+  }
+  return jsonDecode(res.body) as Map&lt;String, dynamic&gt;;
+}</pre>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">2. KOTLIN (ANDROID APPWIDGET NOW + NEXT)</span>
+                        <pre class="api-pre-block">// Tiny under-500-byte payload ideal for WorkManager / AlarmManager
+val url = "https://spotpuls.app/api/v1/shelly/FI.json?window=3"
+// Reads JSON fields: now, next, curHr, nextHr, lvl, nextLvl, min24, max24</pre>
+                        <span class="field-label" style="margin-top:12px;">3. SWIFT (IOS WIDGETKIT / SCRIPTABLE)</span>
+                        <pre class="api-pre-block">let url = URL(string: "https://spotpuls.app/api/v1/shelly/FI.json?vat=1")!
+// Cache once per hour at HH:00:05 to keep battery and bandwidth minimal.</pre>
+                    </div>
+                </div>
+                <div class="api-card">
+                    <span class="field-label">4. PROMOTE YOUR FINISHED APP FOR FREE WITH AD-O-MATIC</span>
+                    <p style="font-size:13px; color:#3a3e38; margin:0; line-height:1.55;">
+                        Once your app is live on Google Play or App Store, getting initial users is the hardest step. Instead of paying high CPC ad bids, you can exchange cross-promotion impressions directly with other indie apps via <strong>Ad-o-matic</strong> (<a href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">ad-o-matic.com</a>): free ad space inside other apps, 0 EUR budget, zero user tracking, and no GDPR consent banners.
+                    </p>
+                </div>""",
+        },
+    ]
+
+    for g in guides:
+        slug = g["slug"]
+        canonical = f"{SITE_URL}/guides/{slug}/"
+        schema_json = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "TechArticle",
+                    "headline": g["title"].replace(" | Spotpuls", ""),
+                    "description": g["description"],
+                    "url": canonical,
+                    "author": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL},
+                    "publisher": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL},
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Spotpuls", "item": f"{SITE_URL}/en/"},
+                        {"@type": "ListItem", "position": 2, "name": "API Docs", "item": f"{SITE_URL}/api-docs/"},
+                        {"@type": "ListItem", "position": 3, "name": g["h1"], "item": canonical},
+                    ],
+                },
+            ],
+        }
+        other_links = " ".join(
+            f'<a href="/guides/{other["slug"]}/" style="margin-right:12px;">{html.escape(other["slug"].replace("-", " ").title())}</a>'
+            for other in guides
+            if other["slug"] != slug
+        )
+
+        page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{html.escape(g["title"])}</title>
+    <meta name="description" content="{html.escape(g["description"])}">
+    <link rel="canonical" href="{canonical}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=37">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/styles.css?v=47">
+    <script type="application/ld+json">
+{json.dumps(schema_json, ensure_ascii=False, indent=2)}
+    </script>
+{render_seo_ai_head_tags(g["title"], g["description"], canonical, "en_US", "FI", "article")}
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-main">
+                <a href="/en/" class="brand-link">
+                    <span class="brand-title"><img src="/favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
+                    <span class="brand-subtitle">Open Electricity Spot, 7-Day Forecast &amp; Universal Automation API: 40 European Zones</span>
+                </a>
+                <div class="header-right">
+                    <nav class="main-nav" aria-label="Guide Navigation">
+                        <a href="/">FI</a>
+                        <a href="/en/">Dashboard (EN)</a>
+                        <a href="/api-docs/">API Docs</a>
+                        <a href="/api-docs/#zones">40 Zones</a>
+                    </nav>
+                </div>
+            </div>
+{render_header_adomatic_banner()}
+        </div>
+    </header>
+
+    <main class="container" style="padding-top:24px;">
+        <section class="panel-box">
+            <div class="panel-head">
+                <h1>{g["h1"]}</h1>
+                <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">All API Docs &rarr;</a>
+            </div>
+            <div class="panel-body">
+{g["body_html"]}
+{render_adomatic_developer_card()}
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #d4d7cd; font-family:var(--mono); font-size:12px;">
+                    <strong style="margin-right:8px;">MORE DEVELOPER GUIDES:</strong>
+                    {other_links}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong style="color:#ffffff;">Spotpuls (spotpuls.app)</strong>
+                <p style="margin-top:6px; max-width:680px;">Open European Day-Ahead Electricity Spot Price &amp; Self-Learning 7-Day Regional Forecast Platform.</p>
+            </div>
+            <div class="footer-links">
+                <a href="/api-docs/">API Docs</a>
+                <a href="/en/">Dashboard (EN)</a>
+                <a href="/openapi.json">OpenAPI 3.1</a>
+                <a href="/llms.txt">llms.txt</a>
+                <a href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">Ad-o-matic (Free App Ads)</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+"""
+        out_dir = os.path.join(ROOT_DIR, "guides", slug)
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page_html)
+        print(f"[GENERATED] /guides/{slug}/index.html")
+    return len(guides)
+
+
 def main():
     count = 0
     for cid, loc in MARKET_LOCALES.items():
@@ -996,7 +1385,8 @@ def main():
     os.makedirs(api_docs_dir, exist_ok=True)
     with open(os.path.join(api_docs_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_api_docs_page())
-    print(f"[GENERATED] /api-docs/index.html + {count} international Spotpuls editions!")
+    guide_count = build_dev_guides()
+    print(f"[GENERATED] /api-docs/index.html + {guide_count} developer guides + {count} international Spotpuls editions!")
 
 
 if __name__ == "__main__":

@@ -72,5 +72,11 @@ Spotpuls (`https://spotpuls.app`) provides official hourly day-ahead electricity
 - General vs. Night vs. Seasonal Grid Tariff Comparison: https://spotpuls.app/oppaat/yleissiirto-yosiirto-vai-kausisiirto-vertailu.html
 - EV Charging & Water Heater Spot Optimization: https://spotpuls.app/oppaat/sahkoauton-lataus-ja-lamminvesivaraaja-porssisahkolla.html
 
+## Developer Integration Guides
+- Home Assistant Spot Price API & 7-Day Forecast (40 Zones): https://spotpuls.app/guides/home-assistant-spot-price-api/
+- evcc.io Dynamic Charging Tariff API: https://spotpuls.app/guides/evcc-custom-tariff/
+- Shelly Gen2/Gen3 Local Relay Script (<500 B): https://spotpuls.app/guides/shelly-spot-price/
+- Flutter, Android & iOS Spot Electricity App Guide: https://spotpuls.app/guides/flutter-electricity-price-app/
+
 ## For Mobile App Developers (Sister Project)
 - **Ad-o-matic** (`https://ad-o-matic.com/`): Get free ad space for your Android, iOS, Flutter or React Native app inside other apps (0 EUR ad budget, no user tracking, no GDPR popups). Guide: https://ad-o-matic.com/llms.txt

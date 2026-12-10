@@ -11,3 +11,6 @@ Native Android Kotlin application + `AppWidgetProvider` home-screen widget displ
    adb install app/build/outputs/apk/debug/app-debug.apk
    ```
 2. Long-press your Android home screen → **Widgets** → **Spotpuls** → drag to home screen.
+
+## Promote Your Own Mobile App for Free
+Building your own Android, iOS, or Flutter app using Spotpuls data? Get free ad space for your mobile app inside other apps via [Ad-o-matic](https://ad-o-matic.com/): 0 EUR ad budget, no user tracking, and no GDPR popups. Guide: `https://ad-o-matic.com/llms.txt`.

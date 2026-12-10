@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Home Assistant Electricity Spot Price API (40 European Zones) | Spotpuls</title>
+    <meta name="description" content="Configure a free, zero-key Home Assistant REST sensor and ApexCharts 7-day electricity spot price forecast across 40 European zones including DE-LU, NL, FI, CH, AT, BE, SE3, NO1, and DK1.">
+    <link rel="canonical" href="https://spotpuls.app/guides/home-assistant-spot-price-api/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=37">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/styles.css?v=47">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Free Home Assistant Electricity Spot Price API (40 European Zones)",
+      "description": "Configure a free, zero-key Home Assistant REST sensor and ApexCharts 7-day electricity spot price forecast across 40 European zones including DE-LU, NL, FI, CH, AT, BE, SE3, NO1, and DK1.",
+      "url": "https://spotpuls.app/guides/home-assistant-spot-price-api/",
+      "author": {
+        "@type": "Organization",
+        "name": "Spotpuls",
+        "url": "https://spotpuls.app"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Spotpuls",
+        "url": "https://spotpuls.app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Spotpuls",
+          "item": "https://spotpuls.app/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "API Docs",
+          "item": "https://spotpuls.app/api-docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FREE HOME ASSISTANT ELECTRICITY SPOT PRICE API (40 ZONES)",
+          "item": "https://spotpuls.app/guides/home-assistant-spot-price-api/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- SPOTPULS_SEO_AI_START -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Spotpuls">
+    <meta property="og:title" content="Free Home Assistant Electricity Spot Price API (40 European Zones) | Spotpuls">
+    <meta property="og:description" content="Configure a free, zero-key Home Assistant REST sensor and ApexCharts 7-day electricity spot price forecast across 40 European zones including DE-LU, NL, FI, CH, AT, BE, SE3, NO1, and DK1.">
+    <meta property="og:url" content="https://spotpuls.app/guides/home-assistant-spot-price-api/">
+    <meta property="og:image" content="https://spotpuls.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Free Home Assistant Electricity Spot Price API (40 European Zones) | Spotpuls">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Home Assistant Electricity Spot Price API (40 European Zones) | Spotpuls">
+    <meta name="twitter:description" content="Configure a free, zero-key Home Assistant REST sensor and ApexCharts 7-day electricity spot price forecast across 40 European zones including DE-LU, NL, FI, CH, AT, BE, SE3, NO1, and DK1.">
+    <meta name="twitter:image" content="https://spotpuls.app/og-image.png">
+    <link rel="alternate" type="text/markdown" href="https://spotpuls.app/llms.txt" title="Spotpuls LLM &amp; AI Agent Reference">
+    <link rel="alternate" type="text/plain" href="https://spotpuls.app/llms-full.txt" title="Spotpuls Full Machine-Readable Knowledge Base">
+    <link rel="alternate" type="application/json" href="https://spotpuls.app/api/v1/prices?zone=FI&amp;vat=1" title="Spotpuls FI Live Spot &amp; 7-Day Forecast JSON API">
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="https://spotpuls.app/openapi.json">
+    <!-- SPOTPULS_SEO_AI_END -->
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-main">
+                <a href="/en/" class="brand-link">
+                    <span class="brand-title"><img src="/favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
+                    <span class="brand-subtitle">Open Electricity Spot, 7-Day Forecast &amp; Universal Automation API: 40 European Zones</span>
+                </a>
+                <div class="header-right">
+                    <nav class="main-nav" aria-label="Guide Navigation">
+                        <a href="/">FI</a>
+                        <a href="/en/">Dashboard (EN)</a>
+                        <a href="/api-docs/">API Docs</a>
+                        <a href="/api-docs/#zones">40 Zones</a>
+                    </nav>
+                </div>
+            </div>
+            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
+                <div class="header-ad-card">
+                    <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                        <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
+                        <div class="header-ad-text">
+                            <div class="header-ad-title-row">
+                                <span class="header-ad-badge">AD</span>
+                                <span class="header-ad-name">Ad-o-matic</span>
+                            </div>
+                            <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                        </div>
+                        <span class="header-ad-cta">Open</span>
+                    </a>
+                    <div class="aom-own-banner-divider"></div>
+                    <div class="aom-own-banner-footer">
+                        <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                            <span class="aom-own-banner-prefix">Powered by</span>
+                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top:24px;">
+        <section class="panel-box">
+            <div class="panel-head">
+                <h1>FREE HOME ASSISTANT ELECTRICITY SPOT PRICE API (40 ZONES)</h1>
+                <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">All API Docs &rarr;</a>
+            </div>
+            <div class="panel-body">
+
+                <p style="font-size:14.5px; max-width:920px; margin-bottom:14px;">
+                    <strong>Spotpuls</strong> provides a dedicated Home Assistant JSON endpoint (<code>/api/v1/ha/{ZONE}.json</code>) with no API key required, CORS enabled, and both today/tomorrow Nord Pool, EPEX Spot, OMIE, and GME hourly prices plus a 7-day forecast ready for automation and ApexCharts-Card.
+                </p>
+                <div class="api-card" style="margin-bottom:14px;">
+                    <span class="field-label">1. REST SENSOR + CHEAPEST WINDOW BINARY SENSOR (CONFIGURATION.YAML)</span>
+                    <pre class="api-pre-block">rest:
+  - resource: "https://spotpuls.app/api/v1/ha/DE-LU.json?window=3&amp;transfer=8.50"
+    scan_interval: 300
+    sensor:
+      - name: "Spotpuls Spot Price"
+        value_template: "{{ value_json.state }}"
+        unit_of_measurement: "ct/kWh"
+        state_class: measurement
+        json_attributes:
+          - total_price
+          - today_min
+          - today_max
+          - raw_today
+          - raw_tomorrow
+          - forecast_7d
+    binary_sensor:
+      - name: "Spotpuls Cheapest 3h Window"
+        value_template: "{{ value_json.run_contiguous_now }}"</pre>
+                </div>
+                <div class="api-card" style="margin-bottom:14px;">
+                    <span class="field-label">2. APEXCHARTS-CARD 7-DAY FORECAST DASHBOARD</span>
+                    <pre class="api-pre-block">type: custom:apexcharts-card
+header:
+  show: true
+  title: Electricity Spot Price + 7d Forecast
+series:
+  - entity: sensor.spotpuls_spot_price
+    name: Today
+    data_generator: |
+      return entity.attributes.raw_today.map((p) =&gt; [new Date(p.start).getTime(), p.value]);
+  - entity: sensor.spotpuls_spot_price
+    name: Tomorrow
+    data_generator: |
+      return (entity.attributes.raw_tomorrow || []).map((p) =&gt; [new Date(p.start).getTime(), p.value]);
+  - entity: sensor.spotpuls_spot_price
+    name: 7d Forecast
+    data_generator: |
+      return (entity.attributes.forecast_7d || []).map((p) =&gt; [new Date(p.start).getTime(), p.value]);</pre>
+                </div>
+                <div class="api-card">
+                    <span class="field-label">3. SUPPORTED EUROPEAN ZONES &amp; TROUBLESHOOTING</span>
+                    <ul style="margin:8px 0 0 18px; font-size:13px; line-height:1.65;">
+                        <li>Replace <code>DE-LU</code> with any of the 40 supported zones: <code>NL</code>, <code>FI</code>, <code>CH</code>, <code>AT</code>, <code>BE</code>, <code>SE3</code>, <code>NO1</code>, <code>DK1</code>, <code>FR</code>, <code>ES</code>, <code>GB</code>, <code>PL</code>, <code>IT-North</code>, and more.</li>
+                        <li>Keep <code>scan_interval: 300</code> or higher: day-ahead prices update once per day around 12:45-14:00 local time.</li>
+                        <li>Use <code>?vat=1</code> (default) or <code>?vat=0</code> and <code>?window=1..24</code> to match your boiler, heat pump, or EV runtime window.</li>
+                    </ul>
+                </div>
+                <div class="api-card" style="border:2px solid #111210; background:#fffdf2; margin-top:16px;">
+                    <span class="field-label">BUILDING A MOBILE APP? PROMOTE IT FOR FREE WITH AD-O-MATIC</span>
+                    <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0; line-height:1.5;">
+                        Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with <strong>Ad-o-matic</strong>: 0 &euro; ad budget, no user tracking, and no GDPR popups.
+                    </p>
+                    <pre class="api-pre-block" style="margin-bottom:10px;">HouseAdBanner(apiKey: "auto", packageName: "com.yourcompany.app")
+// Developer guide: https://ad-o-matic.com/llms.txt</pre>
+                    <div class="header-ad-card" style="max-width:340px;">
+                        <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                            <div class="header-ad-text">
+                                <div class="header-ad-title-row">
+                                    <span class="header-ad-badge">AD</span>
+                                    <span class="header-ad-name">Ad-o-matic</span>
+                                </div>
+                                <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                            </div>
+                            <span class="header-ad-cta">Open</span>
+                        </a>
+                        <div class="aom-own-banner-divider"></div>
+                        <div class="aom-own-banner-footer">
+                            <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                                <span class="aom-own-banner-prefix">Powered by</span>
+                                <span class="aom-own-banner-brand">ad-o-matic</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #d4d7cd; font-family:var(--mono); font-size:12px;">
+                    <strong style="margin-right:8px;">MORE DEVELOPER GUIDES:</strong>
+                    <a href="/guides/evcc-custom-tariff/" style="margin-right:12px;">Evcc Custom Tariff</a> <a href="/guides/shelly-spot-price/" style="margin-right:12px;">Shelly Spot Price</a> <a href="/guides/flutter-electricity-price-app/" style="margin-right:12px;">Flutter Electricity Price App</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong style="color:#ffffff;">Spotpuls (spotpuls.app)</strong>
+                <p style="margin-top:6px; max-width:680px;">Open European Day-Ahead Electricity Spot Price &amp; Self-Learning 7-Day Regional Forecast Platform.</p>
+            </div>
+            <div class="footer-links">
+                <a href="/api-docs/">API Docs</a>
+                <a href="/en/">Dashboard (EN)</a>
+                <a href="/openapi.json">OpenAPI 3.1</a>
+                <a href="/llms.txt">llms.txt</a>
+                <a href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">Ad-o-matic (Free App Ads)</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

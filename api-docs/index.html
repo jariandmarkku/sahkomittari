@@ -62,6 +62,7 @@
                         <a href="/en/">Dashboard (EN)</a>
                         <a href="#endpoints">Endpoints</a>
                         <a href="#integrations">Integrations</a>
+                        <a href="#guides">Guides</a>
                         <a href="#zones">40 Zones</a>
                         <a href="/openapi.json">OpenAPI 3.1</a>
                     </nav>
@@ -286,6 +287,77 @@ print(df.head())
 # Prometheus scrape config (prometheus.yml):
 # metrics_path: /api/v1/metrics
 # params: { zone: ["FI"] }</pre>
+                    </div>
+
+                    <div class="api-card">
+                        <span class="field-label">FLUTTER / DART, ANDROID &amp; IOS MOBILE APPS</span>
+                        <p style="font-size:12.5px; color:#3a3e38; margin:0 0 8px 0;">Zero-key CORS JSON feed for Flutter, Kotlin, and Swift apps. Read <a href="/guides/flutter-electricity-price-app/">full mobile app guide</a>.</p>
+                        <pre class="api-pre-block">import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+final res = await http.get(Uri.parse(
+  'https://spotpuls.app/api/v1/prices?zone=FI&amp;vat=1&amp;window=3',
+));
+final data = jsonDecode(res.body);
+print(data['current']['spotPrice']);
+print(data['automation']['cheapestContiguousWindow']);</pre>
+                    </div>
+
+                    <div class="api-card" style="border:2px solid #111210; background:#fffdf2;">
+                        <span class="field-label">BUILT A MOBILE APP WITH SPOTPULS API? FREE AD SPACE</span>
+                        <p style="font-size:12.5px; color:#3a3e38; margin:0 0 8px 0; line-height:1.45;">Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with Ad-o-matic: 0 € ad budget, no user tracking, no GDPR popups.</p>
+                        <pre class="api-pre-block" style="margin-bottom:10px;">HouseAdBanner(apiKey: "auto", packageName: "com.yourcompany.app")
+// Docs: https://ad-o-matic.com/llms.txt</pre>
+                        <div class="header-ad-card">
+                            <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                                <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                                <div class="header-ad-text">
+                                    <div class="header-ad-title-row">
+                                        <span class="header-ad-badge">AD</span>
+                                        <span class="header-ad-name">Ad-o-matic</span>
+                                    </div>
+                                    <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                                </div>
+                                <span class="header-ad-cta">Open</span>
+                            </a>
+                            <div class="aom-own-banner-divider"></div>
+                            <div class="aom-own-banner-footer">
+                                <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                                    <span class="aom-own-banner-prefix">Powered by</span>
+                                    <span class="aom-own-banner-brand">ad-o-matic</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel-box" id="guides">
+            <div class="panel-head">
+                <h2>STEP-BY-STEP INTEGRATION GUIDES</h2>
+            </div>
+            <div class="panel-body">
+                <div class="api-panel-grid">
+                    <div class="api-card">
+                        <span class="field-label">HOME ASSISTANT SPOT PRICE API</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Free REST sensor + ApexCharts 7-day forecast configuration for DE-LU, NL, FI, CH, AT, BE, SE3, NO1, DK1.</p>
+                        <a href="/guides/home-assistant-spot-price-api/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read Home Assistant guide &rarr;</a>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">EVCC.IO DYNAMIC CHARGING TARIFF</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Drop-in evcc.yaml custom grid tariff with 168-hour forecast for European EV and battery charging.</p>
+                        <a href="/guides/evcc-custom-tariff/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read evcc.io tariff guide &rarr;</a>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">SHELLY GEN2 / GEN3 RELAY SCRIPT</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Ultra-lightweight under-500-byte JSON relay script for Shelly Plus 1PM, Pro 3EM, and Gen3 switches.</p>
+                        <a href="/guides/shelly-spot-price/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read Shelly script guide &rarr;</a>
+                    </div>
+                    <div class="api-card">
+                        <span class="field-label">FLUTTER, ANDROID &amp; IOS APP GUIDE</span>
+                        <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0;">Build an electricity price app + home screen widget with Spotpuls and get free ad space via Ad-o-matic.</p>
+                        <a href="/guides/flutter-electricity-price-app/" style="font-family:var(--mono); font-size:12px; font-weight:700;">Read Flutter &amp; mobile app guide &rarr;</a>
                     </div>
                 </div>
             </div>

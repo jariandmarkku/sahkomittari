@@ -585,7 +585,7 @@ def build_index_page() -> str:
     <script src="dso_data.js"></script>
     <script src="ml_weights.js"></script>
     <script src="nordpool_models.js"></script>
-    <script src="app.js?v=46"></script>
+    <script src="app.js?v=47"></script>
 </body>
 </html>
 """
@@ -799,7 +799,7 @@ def build_dso_page(comp: dict) -> str:
     <script src="../dso_data.js"></script>
     <script src="../ml_weights.js"></script>
     <script src="../nordpool_models.js"></script>
-    <script src="../app.js?v=46"></script>
+    <script src="../app.js?v=47"></script>
 </body>
 </html>
 """
@@ -938,7 +938,7 @@ def build_municipality_page(m: dict) -> str:
     <script src="../dso_data.js"></script>
     <script src="../ml_weights.js"></script>
     <script src="../nordpool_models.js"></script>
-    <script src="../app.js?v=46"></script>
+    <script src="../app.js?v=47"></script>
 </body>
 </html>
 """
@@ -1130,6 +1130,10 @@ def main():
         if cid != "fi":
             urls.append(f"{SITE_URL}{loc['path']}")
     urls.append(f"{SITE_URL}/api-docs/")
+    urls.append(f"{SITE_URL}/guides/home-assistant-spot-price-api/")
+    urls.append(f"{SITE_URL}/guides/evcc-custom-tariff/")
+    urls.append(f"{SITE_URL}/guides/shelly-spot-price/")
+    urls.append(f"{SITE_URL}/guides/flutter-electricity-price-app/")
 
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     locale_urls = {f"{SITE_URL}{loc['path']}" for loc in MARKET_LOCALES.values()}

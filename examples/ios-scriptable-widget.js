@@ -1,6 +1,7 @@
 // Spotpuls iPhone / iOS Home Screen Widget (Scriptable)
 // Shows BOTH Current Hour (NYT) and Next Hour (SEURAAVA) spot electricity prices + 24h Min/Max.
 // Install free "Scriptable" app from App Store, paste this script, set Widget Parameter (optional) e.g. FI, SE3, DE-LU.
+// API docs & guides: https://spotpuls.app/api-docs/ | Building your own mobile app? Free ad space: https://ad-o-matic.com/
 
 const ZONE = (args.widgetParameter || "FI").trim() || "FI";
 const API_URL = `https://spotpuls.app/api/v1/shelly/${encodeURIComponent(ZONE)}.json?vat=1`;

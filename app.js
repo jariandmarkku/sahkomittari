@@ -4426,7 +4426,7 @@ Script.complete();`;
 
                         <div style="margin-bottom:12px; padding:10px 12px; border:1px solid #111210; background:#fff;">
                             <div style="font-weight:700; font-size:13px; margin-bottom:6px;">2. ${isFi ? 'Aloitusnäytön Widget: iPhone (iOS Scriptable)' : 'Home Screen Widget: iPhone (iOS Scriptable)'}</div>
-                            <p style="font-size:12px; color:#3a3e38; margin-bottom:8px;">${isFi ? 'Asenna maksuton Scriptable-sovellus App Storesta, liitä skripti ja lisää keskikokoinen/pieni widget aloitusruutuun — näyttää tämän ja seuraavan tunnin hinnan.' : 'Install the free Scriptable app from App Store, paste this script, and add a home screen widget showing current + next hour.'}</p>
+                            <p style="font-size:12px; color:#3a3e38; margin-bottom:8px;">${isFi ? 'Asenna maksuton Scriptable-sovellus App Storesta, liitä skripti ja lisää keskikokoinen/pieni widget aloitusruutuun, näyttää tämän ja seuraavan tunnin hinnan.' : 'Install the free Scriptable app from App Store, paste this script, and add a home screen widget showing current + next hour.'}</p>
                             <button type="button" id="copy-ios-widget-btn" class="api-copy-btn" style="padding:6px 10px;">${isFi ? 'Kopioi iOS Widget -skripti' : 'Copy iOS Widget Script'}</button>
                         </div>
 
@@ -4439,6 +4439,31 @@ Script.complete();`;
                                 <a href="${widgetUrl}" target="_blank" rel="noopener" style="font-family:var(--mono); font-size:11.5px; align-self:center; font-weight:700;">${isFi ? 'Avaa live-widget →' : 'Open Live Widget →'}</a>
                             </div>
                             <code style="display:block; font-size:10.5px; word-break:break-all; color:#4a4f4a;">${shellyUrl}</code>
+                        </div>
+
+                        <div style="margin-top:12px; padding:10px 12px; border:1px solid #111210; background:#111210; color:#f6f7f3;">
+                            <div style="font-family:var(--mono); font-size:11px; font-weight:700; color:#ffd000; text-transform:uppercase; margin-bottom:4px;">Building your own mobile app?</div>
+                            <p style="font-size:12px; color:#d4d7cd; margin:0 0 8px 0; line-height:1.45;">Get free ad space for your Android, iOS or Flutter app inside other apps. 0 € budget, no tracking.</p>
+                            <div class="header-ad-card">
+                                <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                                    <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
+                                    <div class="header-ad-text">
+                                        <div class="header-ad-title-row">
+                                            <span class="header-ad-badge">AD</span>
+                                            <span class="header-ad-name">Ad-o-matic</span>
+                                        </div>
+                                        <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                                    </div>
+                                    <span class="header-ad-cta">Open</span>
+                                </a>
+                                <div class="aom-own-banner-divider"></div>
+                                <div class="aom-own-banner-footer">
+                                    <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
+                                        <span class="aom-own-banner-prefix">Powered by</span>
+                                        <span class="aom-own-banner-brand">ad-o-matic</span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `;
