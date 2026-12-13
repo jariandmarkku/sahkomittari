@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cena elektrike danes (BSP SouthPool), 7-dnevna napoved &amp; omrežnina | Spotpuls</title>
+    <title>Cena Elektrike Danes (BSP SouthPool) &amp; Napoved | Spotpuls</title>
     <meta name="description" content="Cena elektrike danes in jutri po urah na borzi BSP SouthPool (Slovenija). Preverite najcenejše ure, 7-dnevno napoved, omrežnino in brezplačen API.">
     <meta name="geo.region" content="SI">
     <meta name="content-language" content="sl-SI">
@@ -41,7 +41,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=47">
+    <link rel="stylesheet" href="/styles.css?v=48">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,6 +216,14 @@
             "@type": "Answer",
             "text": "Da, na naslovu https://spotpuls.app/api/v1/prices?zone=SI&vat=1 brez API ključa dobite JSON, Home Assistant, Shelly, evcc, CSV in Markdown vire."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Ali obstaja brezplačna aplikacija in pripomoček za ceno elektrike?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da. Spotpuls lahko brezplačno namestite kot aplikacijo na Android in iPhone z widgetom za trenutno in naslednjo uro (SI)."
+          }
         }
       ]
     }
@@ -226,16 +234,16 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Spotpuls">
-    <meta property="og:title" content="Cena elektrike danes (BSP SouthPool), 7-dnevna napoved &amp; omrežnina | Spotpuls">
+    <meta property="og:title" content="Cena Elektrike Danes (BSP SouthPool) &amp; Napoved | Spotpuls">
     <meta property="og:description" content="Cena elektrike danes in jutri po urah na borzi BSP SouthPool (Slovenija). Preverite najcenejše ure, 7-dnevno napoved, omrežnino in brezplačen API.">
     <meta property="og:url" content="https://spotpuls.app/si/">
     <meta property="og:image" content="https://spotpuls.app/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Cena elektrike danes (BSP SouthPool), 7-dnevna napoved &amp; omrežnina | Spotpuls">
+    <meta property="og:image:alt" content="Cena Elektrike Danes (BSP SouthPool) &amp; Napoved | Spotpuls">
     <meta property="og:locale" content="sl_SI">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cena elektrike danes (BSP SouthPool), 7-dnevna napoved &amp; omrežnina | Spotpuls">
+    <meta name="twitter:title" content="Cena Elektrike Danes (BSP SouthPool) &amp; Napoved | Spotpuls">
     <meta name="twitter:description" content="Cena elektrike danes in jutri po urah na borzi BSP SouthPool (Slovenija). Preverite najcenejše ure, 7-dnevno napoved, omrežnino in brezplačen API.">
     <meta name="twitter:image" content="https://spotpuls.app/og-image.png">
     <link rel="alternate" type="text/markdown" href="https://spotpuls.app/llms.txt" title="Spotpuls LLM &amp; AI Agent Reference">
@@ -301,6 +309,9 @@
     <main class="container">
         <div class="first-screen-stage">
             <section class="hero-chart-box">
+                <div class="page-h1-strip">
+                    <h1 class="page-h1">Cena elektrike danes po urah (BSP SouthPool SI) in 7-dnevna napoved</h1>
+                </div>
                 <div id="day-tabs" class="day-tabs"></div>
 
                 <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
@@ -313,7 +324,7 @@
                         <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> Običajno</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> Visoko</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> Razpon napovedi (min–max)</span>
-                        <h1 id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Urna borzna cena elektrike (BSP SI) in 7-dnevna napoved (c/kWh)</h1>
+                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Urna borzna cena elektrike (BSP SI) in 7-dnevna napoved (c/kWh)</span>
                     </div>
                 </div>
 
@@ -362,7 +373,30 @@
                                 </tr>
                             </thead>
                             <tbody id="hourly-table-body">
-                                <tr><td colspan="5">...</td></tr>
+                                <tr><td>00:00 - 01:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>01:00 - 02:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>02:00 - 03:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>03:00 - 04:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>04:00 - 05:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>05:00 - 06:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>06:00 - 07:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>07:00 - 08:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>08:00 - 09:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>09:00 - 10:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>10:00 - 11:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>11:00 - 12:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>12:00 - 13:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>13:00 - 14:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>14:00 - 15:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>15:00 - 16:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>16:00 - 17:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>17:00 - 18:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>18:00 - 19:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>19:00 - 20:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>20:00 - 21:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>21:00 - 22:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>22:00 - 23:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>23:00 - 00:00</td><td>BSP SouthPool SI (live)</td><td>7d model (c/kWh)</td><td>VAT 122% + grid</td><td>100m wind &amp; solar</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -527,6 +561,26 @@
                 </div>
             </section>
 
+            <section class="panel-box" id="market-facts">
+                <div class="panel-head">
+                    <h2>SLOVENIJA (SI): BSP SOUTHPOOL MARKET SPECS &amp; 7-DAY DRIVERS</h2>
+                    <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">API &amp; Guides &rarr;</a>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <tbody>
+                                <tr><td><strong>Power Exchange &amp; Bidding Zones</strong></td><td>BSP SouthPool (SI)</td></tr>
+                                <tr><td><strong>Day-Ahead Auction Release</strong></td><td>Daily ~12:45 (Europe/Ljubljana)</td></tr>
+                                <tr><td><strong>Display Unit &amp; Residential VAT</strong></td><td>c/kWh &middot; VAT 122 % (toggleable to 0 %)</td></tr>
+                                <tr><td><strong>Installed Forecast Drivers</strong></td><td>Wind 20 MW &middot; Solar 1,350 MW &middot; Nuclear 696 MW</td></tr>
+                                <tr><td><strong>Phone App, Widget &amp; Free API</strong></td><td>Install free PWA + iOS/Android Home Screen Widget (top bar) &middot; Open JSON API: <a href="https://spotpuls.app/api/v1/prices?zone=SI&vat=1"><code>/api/v1/prices?zone=SI</code></a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <section class="panel-box" id="faq">
                 <div class="panel-head">
                     <h2>POGOSTA VPRAŠANJA: CENA ELEKTRIKE DANES &amp; OMREŽNINA (SI)</h2>
@@ -543,6 +597,10 @@
                     <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
                         <summary style="font-weight:700; cursor:pointer; font-size:14px;">Ali je na voljo brezplačen API za borzno ceno elektrike BSP SouthPool?</summary>
                         <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Da, na naslovu https://spotpuls.app/api/v1/prices?zone=SI&amp;vat=1 brez API ključa dobite JSON, Home Assistant, Shelly, evcc, CSV in Markdown vire.</p>
+                    </details>
+                    <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
+                        <summary style="font-weight:700; cursor:pointer; font-size:14px;">Ali obstaja brezplačna aplikacija in pripomoček za ceno elektrike?</summary>
+                        <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Da. Spotpuls lahko brezplačno namestite kot aplikacijo na Android in iPhone z widgetom za trenutno in naslednjo uro (SI).</p>
                     </details>
                 </div>
             </section>

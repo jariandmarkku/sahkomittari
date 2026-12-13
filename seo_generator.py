@@ -198,10 +198,14 @@ def render_interactive_dashboard_block(
     default_postal: str = "00100",
     general_fixed: float = 6.90,
     night_fixed: float = 5.78,
+    priority_section_html: str = "",
 ) -> str:
     placeholder_rows = render_static_24h_placeholder_rows(general_fixed, night_fixed)
     return f"""        <div class="first-screen-stage">
             <section class="hero-chart-box">
+                <div class="page-h1-strip">
+                    <h1 class="page-h1">{html.escape(h1_text)}</h1>
+                </div>
                 <div id="day-tabs" class="day-tabs"></div>
 
                 <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
@@ -214,7 +218,7 @@ def render_interactive_dashboard_block(
                         <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> Normaali (3–8 snt/kWh)</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> Korkea (&gt; 8 snt/kWh)</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> Ennusteen vaihteluväli (min–max snt/kWh)</span>
-                        <h1 id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Pörssisähkön tuntihinta ja 7 vrk ennuste</h1>
+                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Pörssisähkön tuntihinta ja 7 vrk ennuste</span>
                     </div>
                 </div>
 
@@ -246,6 +250,7 @@ def render_interactive_dashboard_block(
         </div>
 
         <div class="below-fold-section">
+{priority_section_html}
             <section class="panel-box" id="tuntitaulukko">
                 <div class="panel-head">
                     <h2>Tuntikohtainen hinta-arvio ja todennäköinen vaihteluväli</h2>
@@ -272,8 +277,8 @@ def render_interactive_dashboard_block(
 
             <section class="instrument-strip" id="siirtohintalaskuri">
                 <div class="instrument-strip-top">
-                    <h2 id="transfer-calc-heading">Pörssisähkön spot-hinta, 7 vrk ennuste ja siirtohintalaskuri postinumerolla</h2>
-                    <p id="transfer-calc-lead">Syötä postinumerosi tai paikkakuntasi alla olevaan kenttään, niin laskuri tunnistaa automaattisesti paikallisen sähköverkkoyhtiön ja laskee sähkön todellisen kokonaishinnan.</p>
+                    <h2 id="transfer-calc-heading">{html.escape(h1_text)}</h2>
+                    <p id="transfer-calc-lead">{html.escape(lead_text)}</p>
                 </div>
 
                 <div class="control-matrix">
@@ -434,6 +439,10 @@ def build_index_page() -> str:
             "Voiko pörssisähkön spot-hinnat ja 7 vrk ennusteen hakea ilmaisella API:lla?",
             "Kyllä. Spotpuls tarjoaa avoimen, ilmaisen ja CORS-tuetun REST API -rajapinnan osoitteessa https://spotpuls.app/api/v1/prices?zone=FI ilman API-avainta. Tuettuja muotoja ovat JSON, Home Assistant, Shelly, EVCC, Victron, CSV, iCal, Prometheus, Markdown ja upotettava SVG-hintamerkki.",
         ),
+        (
+            "Onko Spotpulsista ilmaista pörssisähkö-sovellusta ja aloitusnäytön widgettiä?",
+            "Kyllä. Spotpuls toimii ilmaisena puhelinsovelluksena (PWA) Android- ja iPhone-puhelimissa suoraan selaimesta. Yläpalkin Sovellus & Widget -painikkeesta saat myös iPhone Scriptable -widgetin ja Android-aloitusnäytön widgetin, jotka näyttävät tämän ja seuraavan tunnin pörssisähkön hinnan.",
+        ),
     ]
     faq_entity = {
         "@type": "FAQPage",
@@ -455,13 +464,13 @@ def build_index_page() -> str:
     )
     full_schema = build_market_schema_graph("fi", extra_entities=[faq_entity])
     hreflang_html = render_hreflang_tags()
-    idx_title = "Pörssisähkö nyt & 7 vrk ennuste – Hinta tänään | Spotpuls"
-    idx_desc = "Pörssisähkön hinta nyt, tänään ja huomenna sekä itseoppiva 7 vrk ennuste 40 Euroopan hinta-alueelle. Siirtohintalaskuri postinumerolla ja ilmainen avoin API."
+    idx_title = "Pörssisähkö nyt ja huomenna: Hinta, 7 vrk & App | Spotpuls"
+    idx_desc = "Pörssisähkön hinta nyt, tänään ja huomenna snt/kWh sekä 7 vrk ennuste. Ilmainen puhelinsovellus ja widget, siirtohintalaskuri postinumerolla ja avoin API."
     seo_ai_tags = render_seo_ai_head_tags(idx_title, idx_desc, f"{SITE_URL}/", "fi_FI", "FI")
 
     dashboard_html = render_interactive_dashboard_block(
         prefix="",
-        h1_text="Pörssisähkön spot-hinta, 7 vrk ennuste ja siirtohintalaskuri postinumerolla",
+        h1_text="Pörssisähkön hinta tänään, 7 vrk ennuste ja siirtohintalaskuri (FI)",
         lead_text="Syötä postinumerosi laskeaksesi sähkön todellisen pistorasiahinnan (Spot + paikallinen jakeluverkko + sähkövero 2,83 snt/kWh) sekä tuulivoima- ja lämpötilahistoriasta opitun 7 vuorokauden tuntiennusteen.",
         default_postal="00100",
     )
@@ -513,7 +522,7 @@ def build_index_page() -> str:
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=47">
+    <link rel="stylesheet" href="styles.css?v=48">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -684,13 +693,23 @@ def build_dso_page(comp: dict) -> str:
         for m in munis_in_dso
     )
 
-    page_title = f"{comp['short_name']} siirtohinnasto 2026 – Siirtohinta {fmt_c(comp['general_c_kwh'])} snt/kWh | Spotpuls"
-    page_desc = (
-        f"Katso {comp['name']} siirtohinta, siirtomaksu ja verkkopalvelumaksu 2026: "
-        f"yleissiirto {fmt_c(comp['general_c_kwh'])} snt/kWh (perusmaksu {fmt_c(comp['general_base_eur'])} €/kk), "
-        f"yösiirto {fmt_c(comp['day_c_kwh'])} / {fmt_c(comp['night_c_kwh'])} snt/kWh ja "
-        f"talviarkipäivä {fmt_c(comp['winter_day_c_kwh'])} snt/kWh sekä pörssisähkön hinta."
+    t_cand = f"{comp['short_name']} siirtohinnasto 2026: {fmt_c(comp['general_c_kwh'])} snt/kWh + perusmaksu"
+    if len(t_cand) > 62:
+        t_cand = f"{comp['short_name']} siirtohinnasto 2026: {fmt_c(comp['general_c_kwh'])} snt/kWh"
+    if len(t_cand) > 62:
+        t_cand = f"{comp['short_name']} siirtohinta 2026 ({fmt_c(comp['general_c_kwh'])} snt)"
+    page_title = t_cand
+
+    d_cand = (
+        f"{comp['name']} siirtohinta 2026: yleissiirto {fmt_c(comp['general_c_kwh'])} snt/kWh, "
+        f"perusmaksu {fmt_c(comp['general_base_eur'])} €/kk, yösiirto {fmt_c(comp['night_c_kwh'])} snt/kWh. Laske kokonaishinta."
     )
+    if len(d_cand) > 158:
+        d_cand = (
+            f"{comp['short_name']} siirtohinta 2026: yleissiirto {fmt_c(comp['general_c_kwh'])} snt/kWh, "
+            f"perusmaksu {fmt_c(comp['general_base_eur'])} €/kk, yösiirto {fmt_c(comp['night_c_kwh'])} snt/kWh. Katso hinta."
+        )
+    page_desc = d_cand
 
     muni_names_preview = ", ".join(m["name"] for m in munis_in_dso[:8]) or comp["region_desc"]
     dso_faqs = [
@@ -722,13 +741,41 @@ def build_dso_page(comp: dict) -> str:
         f"USEIN KYSYTYT KYSYMYKSET: {comp['short_name'].upper()} SIIRTOHINNASTO",
     )
 
+    dso_priority_html = f"""            <section class="panel-box" id="dso-hinnasto">
+                <div class="panel-head">
+                    <h2>{html.escape(comp['name']).upper()}: SIIRTOHINNASTO JA PERUSMAKSUT 2026 (SIS. ALV 25,5 %)</h2>
+                </div>
+                <div class="panel-body">
+                    <p style="margin-bottom:12px; font-size:13.5px; color:#3a3e38;">
+                        Toiminta-alue: {html.escape(comp['region_desc'])}. Yleissiirto on <strong>{fmt_c(comp['general_c_kwh'])} snt/kWh</strong> (perusmaksu {fmt_c(comp['general_base_eur'])} €/kk) ja yhdessä sähköveron ({fmt_c(ELECTRICITY_TAX_INCL_VAT)} snt/kWh) kanssa kiinteä osuus pörssisähkön päälle on <strong>{fmt_c(total_fixed_gen)} snt/kWh</strong>.
+                    </p>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Siirtotuote</th>
+                                    <th>Energiamaksu (snt/kWh)</th>
+                                    <th>Sähkövero (luokka I)</th>
+                                    <th>Siirto + vero yhteensä</th>
+                                    <th>Perusmaksu (3x25A)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+{render_tariff_table_rows(comp)}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>"""
+
     dashboard_html = render_interactive_dashboard_block(
         prefix="../",
-        h1_text=f"{comp['name']} — Siirtohinta, verkkopalvelumaksu, pörssisähkön kokonaishinta ja 7 vrk ennuste",
-        lead_text=f"Toiminta-alue: {comp['region_desc']}. Hinnasto 2026: yleissiirto {fmt_c(comp['general_c_kwh'])} snt/kWh (veron kanssa {fmt_c(total_fixed_gen)} snt/kWh), yösiirto klo 22–07 {fmt_c(comp['night_c_kwh'])} snt/kWh ja talviarkipäivä {fmt_c(comp['winter_day_c_kwh'])} snt/kWh.",
+        h1_text=f"{comp['name']}: Siirtohinnasto 2026 ({fmt_c(comp['general_c_kwh'])} snt/kWh) ja pörssisähkö",
+        lead_text=f"Toiminta-alue: {comp['region_desc']}. Hinnasto 2026: yleissiirto {fmt_c(comp['general_c_kwh'])} snt/kWh (perusmaksu {fmt_c(comp['general_base_eur'])} €/kk, veron kanssa {fmt_c(total_fixed_gen)} snt/kWh), yösiirto {fmt_c(comp['night_c_kwh'])} snt/kWh ja talviarkipäivä {fmt_c(comp['winter_day_c_kwh'])} snt/kWh.",
         default_postal=sample_postal,
         general_fixed=total_fixed_gen,
         night_fixed=total_fixed_night,
+        priority_section_html=dso_priority_html,
     )
 
     return f"""<!DOCTYPE html>
@@ -745,7 +792,7 @@ def build_dso_page(comp: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=47">
+    <link rel="stylesheet" href="../styles.css?v=48">
     {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/verkkoyhtiot/{slug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -756,30 +803,6 @@ def build_dso_page(comp: dict) -> str:
 
     <main class="container">
 {dashboard_html}
-
-        <section class="panel-box">
-            <div class="panel-head">
-                <h2>{html.escape(comp['name']).upper()} — SIIRTOHINNASTO JA KIINTEÄT MAKSUT (SIS. ALV 25,5 %)</h2>
-            </div>
-            <div class="panel-body">
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Siirtotuote</th>
-                                <th>Energiamaksu (snt/kWh)</th>
-                                <th>Sähkövero (luokka I)</th>
-                                <th>Siirto + vero yhteensä</th>
-                                <th>Perusmaksu (3x25A)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-{render_tariff_table_rows(comp)}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
 
         <section class="panel-box">
             <div class="panel-head">
@@ -819,11 +842,21 @@ def build_municipality_page(m: dict) -> str:
     total_fixed = comp["general_c_kwh"] + ELECTRICITY_TAX_INCL_VAT
     total_fixed_night = comp["night_c_kwh"] + ELECTRICITY_TAX_INCL_VAT
 
-    page_title = f"Sähkön hinta, siirtohinta & sähkösopimus {m['name']} ({fmt_c(comp['general_c_kwh'])} snt/kWh) | Spotpuls"
-    page_desc = (
-        f"Pörssisähkö, sähkön hinta, siirtohinta ({comp['name']} {fmt_c(comp['general_c_kwh'])} snt/kWh + sähkövero {fmt_c(ELECTRICITY_TAX_INCL_VAT)} snt/kWh) "
-        f"ja sähkösopimus paikkakunnalla {display_muni} ({m['postal_range']}). Katso tuntihinnat ja 7 vrk ennuste."
+    t_cand = f"Sähkösopimus & sähkön hinta {m['name']} 2026 ({fmt_c(comp['general_c_kwh'])} snt)"
+    if len(t_cand) > 60:
+        t_cand = f"Sähkösopimus & hinta {m['name']} 2026 ({fmt_c(comp['general_c_kwh'])} snt)"
+    page_title = t_cand
+
+    d_cand = (
+        f"Sähkösopimus ja pörssisähkön hinta {m['name']} ({m['postal_range']}): "
+        f"{comp['short_name']} siirto {fmt_c(comp['general_c_kwh'])} snt/kWh + vero. Katso tuntihinta ja 7 vrk ennuste."
     )
+    if len(d_cand) > 158:
+        d_cand = (
+            f"Sähkösopimus ja sähkön hinta {m['name']}: {comp['short_name']} siirto {fmt_c(comp['general_c_kwh'])} snt/kWh + vero. "
+            f"Katso pörssisähkön tuntihinta ja 7 vrk ennuste."
+        )
+    page_desc = d_cand
 
     muni_faqs = [
         (
@@ -854,13 +887,56 @@ def build_municipality_page(m: dict) -> str:
         f"USEIN KYSYTYT KYSYMYKSET: SÄHKÖSOPIMUS, HINTA JA SIIRTO — {m['name'].upper()}",
     )
 
+    muni_priority_html = f"""            <section class="panel-box" id="paikkakunta-hinnasto">
+                <div class="panel-head">
+                    <h2>PAIKALLINEN SÄHKÖVERKKOYHTIÖ {html.escape(m['name']).upper()}: {html.escape(comp['name']).upper()} (SIIRTOHINNASTO 2026)</h2>
+                    <a href="../verkkoyhtiot/{comp_slug}.html" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700; text-decoration:underline;">Katso koko yhtiösivu &rarr;</a>
+                </div>
+                <div class="panel-body">
+                    <p style="margin-bottom:12px; font-size:13.5px; color:#3a3e38;">
+                        Postinumeroalueella {html.escape(m['postal_range'])} ({html.escape(display_muni)}) jakeluverkosta vastaa <a href="../verkkoyhtiot/{comp_slug}.html"><strong>{html.escape(comp['name'])}</strong></a>.{html.escape(alt_sentence)} Kaikki taulukon siirtohinnat sisältävät arvonlisäveron 25,5 %.
+                    </p>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Siirtotuote</th>
+                                    <th>Energiamaksu (snt/kWh)</th>
+                                    <th>Sähkövero (luokka I)</th>
+                                    <th>Siirto + vero yhteensä</th>
+                                    <th>Perusmaksu (3x25A)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+{render_tariff_table_rows(comp)}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-box">
+                <div class="panel-head">
+                    <h2>SÄHKÖSOPIMUS JA SÄHKÖTARJOUS {html.escape(m['name']).upper()}: PÖRSSISÄHKÖ VAI KIINTEÄ?</h2>
+                </div>
+                <div class="panel-body" style="font-size:13.5px; color:#3a3e38; line-height:1.65;">
+                    <p style="margin-bottom:8px;">
+                        Kun vertailet uutta <strong>sähkösopimusta</strong> tai <strong>sähkötarjousta</strong> alueella {html.escape(display_muni)} ({html.escape(m['postal_range'])}), sähkölasku koostuu aina kahdesta osasta: vapaasti kilpailutetusta sähköenergiasta (esim. pörssisähkö ~0,40-0,45 snt/kWh marginaalilla tai määräaikainen kiinteä sopimus) sekä paikallisen verkkoyhtiön ({html.escape(comp['name'])}) sähkönsiirrosta ({fmt_c(comp['general_c_kwh'])} snt/kWh yleissiirto tai {fmt_c(comp['night_c_kwh'])} snt/kWh yösiirto klo 22-07).
+                    </p>
+                    <p>
+                        Käyttämällä yllä olevaa kaaviota ja alla olevaa laskuria näet heti, kuinka paljon pörssisähkön ja yösiirron avulla voit säästää paikkakunnalla {html.escape(m['name'])} verrattuna kiinteähintaiseen sähkötarjoukseen.
+                    </p>
+                </div>
+            </section>"""
+
     dashboard_html = render_interactive_dashboard_block(
         prefix="../",
-        h1_text=f"Pörssisähkö, sähkön hinta ja siirtohinta {display_muni} ({m['postal_range']})",
+        h1_text=f"Sähkösopimus, pörssisähkö ja siirtohinta {display_muni} 2026 ({comp['short_name']})",
         lead_text=f"Kilpailuta sähkösopimus ja tarkista pörssisähkön kokonaishinta paikkakunnalla {display_muni} ({m['region']}). Jakeluverkkoyhtiö on {comp['name']}.{alt_sentence} Yleissiirron ja sähköveron kiinteä osuus on yhteensä {fmt_c(total_fixed)} snt/kWh pörssisähkön spot-hinnan päälle.",
         default_postal=m["postal"],
         general_fixed=total_fixed,
         night_fixed=total_fixed_night,
+        priority_section_html=muni_priority_html,
     )
 
     return f"""<!DOCTYPE html>
@@ -877,7 +953,7 @@ def build_municipality_page(m: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=47">
+    <link rel="stylesheet" href="../styles.css?v=48">
 {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/paikkakunnat/{mslug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -888,48 +964,6 @@ def build_municipality_page(m: dict) -> str:
 
     <main class="container">
 {dashboard_html}
-
-        <section class="panel-box">
-            <div class="panel-head">
-                <h2>PAIKALLINEN SÄHKÖVERKKOYHTIÖ {html.escape(m['name']).upper()}: {html.escape(comp['name']).upper()} — SIIRTOHINNASTO 2026</h2>
-                <a href="../verkkoyhtiot/{comp_slug}.html" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700; text-decoration:underline;">Katso koko yhtiösivu &rarr;</a>
-            </div>
-            <div class="panel-body">
-                <p style="margin-bottom:12px; font-size:13.5px; color:#3a3e38;">
-                    Postinumeroalueella {html.escape(m['postal_range'])} ({html.escape(display_muni)}) jakeluverkosta vastaa <a href="../verkkoyhtiot/{comp_slug}.html"><strong>{html.escape(comp['name'])}</strong></a>.{html.escape(alt_sentence)} Kaikki taulukon siirtohinnat sisältävät arvonlisäveron 25,5 %.
-                </p>
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Siirtotuote</th>
-                                <th>Energiamaksu (snt/kWh)</th>
-                                <th>Sähkövero (luokka I)</th>
-                                <th>Siirto + vero yhteensä</th>
-                                <th>Perusmaksu (3x25A)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-{render_tariff_table_rows(comp)}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <section class="panel-box">
-            <div class="panel-head">
-                <h2>SÄHKÖSOPIMUS JA SÄHKÖTARJOUS {html.escape(m['name']).upper()} — PÖRSSISÄHKÖ VAI KIINTEÄ SÄHKÖSOPIMUS?</h2>
-            </div>
-            <div class="panel-body" style="font-size:13.5px; color:#3a3e38; line-height:1.65;">
-                <p style="margin-bottom:8px;">
-                    Kun vertailet uutta <strong>sähkösopimusta</strong> tai <strong>sähkötarjousta</strong> alueella {html.escape(display_muni)} ({html.escape(m['postal_range'])}), sähkölasku koostuu aina kahdesta erillisestä sopimuksesta: vapaasti kilpailutetusta sähköenergiasta (esim. pörssisähkö ~0,40–0,45 snt/kWh marginaalilla tai määräaikainen kiinteä sähkösopimus) sekä paikallisen verkkoyhtiön ({html.escape(comp['name'])}) sähkönsiirrosta ({fmt_c(comp['general_c_kwh'])} snt/kWh yleissiirto tai {fmt_c(comp['night_c_kwh'])} snt/kWh yösiirto klo 22–07).
-                </p>
-                <p>
-                    Käyttämällä yllä olevaa postinumerolaskuria ja 7 vuorokauden ennustetta näet heti, kuinka paljon pörssisähkön ja yösiirron avulla voit säästää paikkakunnalla {html.escape(m['name'])} verrattuna kiinteähintaiseen sähkötarjoukseen.
-                </p>
-            </div>
-        </section>
 
 {faq_section_html}
     </main>
@@ -959,7 +993,7 @@ def build_directory_page(title: str, lead: str, cards_html: str, canonical_path:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=47">
+    <link rel="stylesheet" href="../styles.css?v=48">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", lead, f"{SITE_URL}/{canonical_path}", "fi_FI", "FI")}
 </head>
 <body>
@@ -999,7 +1033,7 @@ def build_guide_page(slug: str, title: str, meta_desc: str, body_html: str) -> s
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=47">
+    <link rel="stylesheet" href="../styles.css?v=48">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", meta_desc, f"{SITE_URL}/oppaat/{slug}.html", "fi_FI", "FI", og_type="article")}
     <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": title, "description": meta_desc, "url": f"{SITE_URL}/oppaat/{slug}.html", "inLanguage": "fi-FI", "author": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}, "publisher": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Spotpuls", "item": f"{SITE_URL}/"}, {"@type": "ListItem", "position": 2, "name": title, "item": f"{SITE_URL}/oppaat/{slug}.html"}]}]}, ensure_ascii=False)}
@@ -1078,7 +1112,7 @@ def main():
     with open(os.path.join(base_dir, "paikkakunnat", "index.html"), "w", encoding="utf-8") as f:
         f.write(
             build_directory_page(
-                "Sähkön siirtohinta ja pörssisähkö paikkakunnittain ja postinumeroittain",
+                "Sähkön siirtohinta & pörssisähkö kunnittain 2026",
                 "Valitse kuntasi tai etsi postinumerolla nähdäksesi paikallisen sähköverkkoyhtiön ja pörssisähkön kokonaishinnan.",
                 "\n".join(muni_pills),
                 "paikkakunnat/index.html",

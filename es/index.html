@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Precio de la luz hoy hora a hora (OMIE / PVPC) y previsión 7 días | Spotpuls</title>
-    <meta name="description" content="Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, calculadora de consumo y API gratuita.">
+    <title>Precio de la Luz Hoy por Horas (OMIE / PVPC) | Spotpuls</title>
+    <meta name="description" content="Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, app con widget y API gratuita.">
     <meta name="geo.region" content="ES">
     <meta name="content-language" content="es-ES">
     <link rel="canonical" href="https://spotpuls.app/es/" />
@@ -41,7 +41,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=47">
+    <link rel="stylesheet" href="/styles.css?v=48">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,6 +216,14 @@
             "@type": "Answer",
             "text": "Sí. El endpoint abierto con CORS (https://spotpuls.app/api/v1/prices?zone=ES&vat=1) no requiere clave y devuelve datos en JSON, Home Assistant, Shelly, evcc, CSV, iCal y Markdown."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay una app gratuita con widget para ver el precio de la luz hoy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puedes instalar Spotpuls gratis como app en Android y iPhone desde App & Widget y añadir un widget con el precio actual y de la hora siguiente (ES)."
+          }
         }
       ]
     }
@@ -226,17 +234,17 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Spotpuls">
-    <meta property="og:title" content="Precio de la luz hoy hora a hora (OMIE / PVPC) y previsión 7 días | Spotpuls">
-    <meta property="og:description" content="Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, calculadora de consumo y API gratuita.">
+    <meta property="og:title" content="Precio de la Luz Hoy por Horas (OMIE / PVPC) | Spotpuls">
+    <meta property="og:description" content="Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, app con widget y API gratuita.">
     <meta property="og:url" content="https://spotpuls.app/es/">
     <meta property="og:image" content="https://spotpuls.app/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Precio de la luz hoy hora a hora (OMIE / PVPC) y previsión 7 días | Spotpuls">
+    <meta property="og:image:alt" content="Precio de la Luz Hoy por Horas (OMIE / PVPC) | Spotpuls">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Precio de la luz hoy hora a hora (OMIE / PVPC) y previsión 7 días | Spotpuls">
-    <meta name="twitter:description" content="Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, calculadora de consumo y API gratuita.">
+    <meta name="twitter:title" content="Precio de la Luz Hoy por Horas (OMIE / PVPC) | Spotpuls">
+    <meta name="twitter:description" content="Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, app con widget y API gratuita.">
     <meta name="twitter:image" content="https://spotpuls.app/og-image.png">
     <link rel="alternate" type="text/markdown" href="https://spotpuls.app/llms.txt" title="Spotpuls LLM &amp; AI Agent Reference">
     <link rel="alternate" type="text/plain" href="https://spotpuls.app/llms-full.txt" title="Spotpuls Full Machine-Readable Knowledge Base">
@@ -301,6 +309,9 @@
     <main class="container">
         <div class="first-screen-stage">
             <section class="hero-chart-box">
+                <div class="page-h1-strip">
+                    <h1 class="page-h1">Precio de la luz hoy hora a hora (OMIE / PVPC) y previsión 7 días</h1>
+                </div>
                 <div id="day-tabs" class="day-tabs"></div>
 
                 <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
@@ -313,7 +324,7 @@
                         <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> Normal</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> Punta / Caro</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> Rango de previsión (mín–máx)</span>
-                        <h1 id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Precio spot de la luz en España (OMIE) y previsión a 7 días (cént./kWh)</h1>
+                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Precio spot de la luz en España (OMIE) y previsión a 7 días (cént./kWh)</span>
                     </div>
                 </div>
 
@@ -362,7 +373,30 @@
                                 </tr>
                             </thead>
                             <tbody id="hourly-table-body">
-                                <tr><td colspan="5">...</td></tr>
+                                <tr><td>00:00 - 01:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>01:00 - 02:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>02:00 - 03:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>03:00 - 04:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>04:00 - 05:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>05:00 - 06:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>06:00 - 07:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>07:00 - 08:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>08:00 - 09:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>09:00 - 10:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>10:00 - 11:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>11:00 - 12:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>12:00 - 13:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>13:00 - 14:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>14:00 - 15:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>15:00 - 16:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>16:00 - 17:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>17:00 - 18:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>18:00 - 19:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>19:00 - 20:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>20:00 - 21:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>21:00 - 22:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>22:00 - 23:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>23:00 - 00:00</td><td>OMIE (PVPC) ES (live)</td><td>7d model (cént./kWh)</td><td>VAT 121% + grid</td><td>100m wind &amp; solar</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -527,6 +561,26 @@
                 </div>
             </section>
 
+            <section class="panel-box" id="market-facts">
+                <div class="panel-head">
+                    <h2>ESPAÑA (ES): OMIE (PVPC) MARKET SPECS &amp; 7-DAY DRIVERS</h2>
+                    <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">API &amp; Guides &rarr;</a>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <tbody>
+                                <tr><td><strong>Power Exchange &amp; Bidding Zones</strong></td><td>OMIE (PVPC) (ES)</td></tr>
+                                <tr><td><strong>Day-Ahead Auction Release</strong></td><td>Daily ~12:45 (Europe/Madrid)</td></tr>
+                                <tr><td><strong>Display Unit &amp; Residential VAT</strong></td><td>cént./kWh &middot; VAT 121 % (toggleable to 0 %)</td></tr>
+                                <tr><td><strong>Installed Forecast Drivers</strong></td><td>Wind 31,200 MW &middot; Solar 32,500 MW &middot; Nuclear 7,117 MW</td></tr>
+                                <tr><td><strong>Phone App, Widget &amp; Free API</strong></td><td>Install free PWA + iOS/Android Home Screen Widget (top bar) &middot; Open JSON API: <a href="https://spotpuls.app/api/v1/prices?zone=ES&vat=1"><code>/api/v1/prices?zone=ES</code></a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <section class="panel-box" id="faq">
                 <div class="panel-head">
                     <h2>PREGUNTAS FRECUENTES: PRECIO DE LA LUZ HOY (ES)</h2>
@@ -543,6 +597,10 @@
                     <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
                         <summary style="font-weight:700; cursor:pointer; font-size:14px;">¿Hay API gratuita para consultar la tarifa de luz hoy por horas?</summary>
                         <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Sí. El endpoint abierto con CORS (https://spotpuls.app/api/v1/prices?zone=ES&amp;vat=1) no requiere clave y devuelve datos en JSON, Home Assistant, Shelly, evcc, CSV, iCal y Markdown.</p>
+                    </details>
+                    <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
+                        <summary style="font-weight:700; cursor:pointer; font-size:14px;">¿Hay una app gratuita con widget para ver el precio de la luz hoy?</summary>
+                        <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Sí. Puedes instalar Spotpuls gratis como app en Android y iPhone desde App &amp; Widget y añadir un widget con el precio actual y de la hora siguiente (ES).</p>
                     </details>
                 </div>
             </section>

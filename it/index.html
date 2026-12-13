@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prezzo zonale orario GME e PUN oggi (6 zone Italia) &amp; previsione 7gg | Spotpuls</title>
-    <meta name="description" content="Prezzo zonale orario dell&#x27;energia elettrica oggi e domani in Italia (GME / PUN). Ore più convenienti per ogni zona, previsione 7 giorni e API gratuita.">
+    <title>PUN Oggi (Prezzo Unico Nazionale) e Prezzo Zonale | Spotpuls</title>
+    <meta name="description" content="Prezzo Unico Nazionale (PUN) oggi e domani e prezzo zonale orario GME per tutte le 6 zone italiane. Confronta le ore più convenienti e la previsione 7gg.">
     <meta name="geo.region" content="IT">
     <meta name="content-language" content="it-IT">
     <link rel="canonical" href="https://spotpuls.app/it/" />
@@ -41,7 +41,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=47">
+    <link rel="stylesheet" href="/styles.css?v=48">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,6 +216,14 @@
             "@type": "Answer",
             "text": "Sì, https://spotpuls.app/api/v1/prices?zone=IT-North&vat=1 è aperta senza chiave API in JSON, Home Assistant, Shelly, CSV e Markdown."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Esiste un'app gratuita con widget per il PUN oggi e i prezzi GME?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Puoi installare Spotpuls gratis come app su Android e iPhone dal pulsante App & Widget in alto e aggiungere un widget con prezzo attuale e dell'ora successiva (IT-North)."
+          }
         }
       ]
     }
@@ -226,17 +234,17 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Spotpuls">
-    <meta property="og:title" content="Prezzo zonale orario GME e PUN oggi (6 zone Italia) &amp; previsione 7gg | Spotpuls">
-    <meta property="og:description" content="Prezzo zonale orario dell&#x27;energia elettrica oggi e domani in Italia (GME / PUN). Ore più convenienti per ogni zona, previsione 7 giorni e API gratuita.">
+    <meta property="og:title" content="PUN Oggi (Prezzo Unico Nazionale) e Prezzo Zonale | Spotpuls">
+    <meta property="og:description" content="Prezzo Unico Nazionale (PUN) oggi e domani e prezzo zonale orario GME per tutte le 6 zone italiane. Confronta le ore più convenienti e la previsione 7gg.">
     <meta property="og:url" content="https://spotpuls.app/it/">
     <meta property="og:image" content="https://spotpuls.app/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Prezzo zonale orario GME e PUN oggi (6 zone Italia) &amp; previsione 7gg | Spotpuls">
+    <meta property="og:image:alt" content="PUN Oggi (Prezzo Unico Nazionale) e Prezzo Zonale | Spotpuls">
     <meta property="og:locale" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Prezzo zonale orario GME e PUN oggi (6 zone Italia) &amp; previsione 7gg | Spotpuls">
-    <meta name="twitter:description" content="Prezzo zonale orario dell&#x27;energia elettrica oggi e domani in Italia (GME / PUN). Ore più convenienti per ogni zona, previsione 7 giorni e API gratuita.">
+    <meta name="twitter:title" content="PUN Oggi (Prezzo Unico Nazionale) e Prezzo Zonale | Spotpuls">
+    <meta name="twitter:description" content="Prezzo Unico Nazionale (PUN) oggi e domani e prezzo zonale orario GME per tutte le 6 zone italiane. Confronta le ore più convenienti e la previsione 7gg.">
     <meta name="twitter:image" content="https://spotpuls.app/og-image.png">
     <link rel="alternate" type="text/markdown" href="https://spotpuls.app/llms.txt" title="Spotpuls LLM &amp; AI Agent Reference">
     <link rel="alternate" type="text/plain" href="https://spotpuls.app/llms-full.txt" title="Spotpuls Full Machine-Readable Knowledge Base">
@@ -301,6 +309,9 @@
     <main class="container">
         <div class="first-screen-stage">
             <section class="hero-chart-box">
+                <div class="page-h1-strip">
+                    <h1 class="page-h1">PUN oggi (Prezzo Unico Nazionale) e prezzo zonale orario GME (6 zone)</h1>
+                </div>
                 <div id="day-tabs" class="day-tabs"></div>
 
                 <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
@@ -313,7 +324,7 @@
                         <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> Normale</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> Alto</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> Fascia di previsione (min–max)</span>
-                        <h1 id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Prezzo zonale elettricità GME e previsione a 7 giorni (cent./kWh)</h1>
+                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Prezzo zonale elettricità GME e previsione a 7 giorni (cent./kWh)</span>
                     </div>
                 </div>
 
@@ -362,7 +373,30 @@
                                 </tr>
                             </thead>
                             <tbody id="hourly-table-body">
-                                <tr><td colspan="5">...</td></tr>
+                                <tr><td>00:00 - 01:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>01:00 - 02:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>02:00 - 03:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>03:00 - 04:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>04:00 - 05:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>05:00 - 06:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>06:00 - 07:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>07:00 - 08:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>08:00 - 09:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>09:00 - 10:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>10:00 - 11:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>11:00 - 12:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>12:00 - 13:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>13:00 - 14:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>14:00 - 15:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>15:00 - 16:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>16:00 - 17:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>17:00 - 18:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>18:00 - 19:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>19:00 - 20:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>20:00 - 21:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>21:00 - 22:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>22:00 - 23:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>23:00 - 00:00</td><td>GME IT-North (live)</td><td>7d model (cent./kWh)</td><td>VAT 110% + grid</td><td>100m wind &amp; solar</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -527,6 +561,26 @@
                 </div>
             </section>
 
+            <section class="panel-box" id="market-facts">
+                <div class="panel-head">
+                    <h2>ITALIA (IT-North): GME MARKET SPECS &amp; 7-DAY DRIVERS</h2>
+                    <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">API &amp; Guides &rarr;</a>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <tbody>
+                                <tr><td><strong>Power Exchange &amp; Bidding Zones</strong></td><td>GME (IT-North, IT-Centre-North, IT-Centre-South, IT-South, IT-Sicily, IT-Sardinia)</td></tr>
+                                <tr><td><strong>Day-Ahead Auction Release</strong></td><td>Daily ~12:45 (Europe/Rome)</td></tr>
+                                <tr><td><strong>Display Unit &amp; Residential VAT</strong></td><td>cent./kWh &middot; VAT 110 % (toggleable to 0 %)</td></tr>
+                                <tr><td><strong>Installed Forecast Drivers</strong></td><td>Wind 12,600 MW &middot; Solar 35,250 MW</td></tr>
+                                <tr><td><strong>Phone App, Widget &amp; Free API</strong></td><td>Install free PWA + iOS/Android Home Screen Widget (top bar) &middot; Open JSON API: <a href="https://spotpuls.app/api/v1/prices?zone=IT-North&vat=1"><code>/api/v1/prices?zone=IT-North</code></a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <section class="panel-box" id="faq">
                 <div class="panel-head">
                     <h2>DOMANDE FREQUENTI: PUN OGGI &amp; PREZZO ZONALE ORARIO GME (IT-North)</h2>
@@ -543,6 +597,10 @@
                     <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
                         <summary style="font-weight:700; cursor:pointer; font-size:14px;">Esiste un&#x27;API gratuita per prezzi orari GME / PUN?</summary>
                         <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Sì, https://spotpuls.app/api/v1/prices?zone=IT-North&amp;vat=1 è aperta senza chiave API in JSON, Home Assistant, Shelly, CSV e Markdown.</p>
+                    </details>
+                    <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
+                        <summary style="font-weight:700; cursor:pointer; font-size:14px;">Esiste un&#x27;app gratuita con widget per il PUN oggi e i prezzi GME?</summary>
+                        <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Sì. Puoi installare Spotpuls gratis come app su Android e iPhone dal pulsante App &amp; Widget in alto e aggiungere un widget con prezzo attuale e dell&#x27;ora successiva (IT-North).</p>
                     </details>
                 </div>
             </section>

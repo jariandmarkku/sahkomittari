@@ -187,6 +187,26 @@ a:hover {
     flex-direction: column;
 }
 
+.page-h1-strip {
+    background: var(--panel-muted);
+    border-bottom: var(--border-heavy);
+    padding: 5px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.page-h1 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+}
+
 .hero-chart-box .panel-head {
     background: var(--panel-muted);
     color: var(--ink);
@@ -223,6 +243,7 @@ a:hover {
 .day-tabs {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
+    min-height: 82px;
     border-bottom: var(--border-heavy);
     background: var(--chassis);
 }
@@ -230,6 +251,16 @@ a:hover {
 @media (max-width: 960px) {
     .day-tabs {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-height: 112px;
+    }
+
+    .page-h1-strip {
+        padding: 4px 10px;
+    }
+
+    .page-h1 {
+        font-size: 11.5px;
+        line-height: 1.25;
     }
 }
 
@@ -350,6 +381,7 @@ a:hover {
     position: relative;
     flex: 1;
     min-width: 0;
+    min-height: 310px;
     background: #ffffff;
     border: var(--border-heavy);
     padding: 6px 6px 2px !important;
@@ -563,6 +595,7 @@ a:hover {
     border-bottom: var(--border-heavy);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-height: 76px;
     padding: 8px 0;
     flex-shrink: 0;
 }
@@ -1429,6 +1462,16 @@ a:hover {
 
     .day-tabs {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-height: 112px;
+    }
+
+    .page-h1-strip {
+        padding: 4px 10px;
+    }
+
+    .page-h1 {
+        font-size: 11.5px;
+        line-height: 1.25;
     }
 
     .day-tab {
@@ -1662,6 +1705,7 @@ a:hover {
         display: block;
         flex: 1;
         min-width: 0;
+        min-height: 248px;
     }
 
     .responsive-price-svg {
@@ -1673,6 +1717,7 @@ a:hover {
     .first-screen-summary-strip {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         margin-top: 0;
+        min-height: 62px;
         padding: 8px 6px;
         gap: 0;
         background: var(--panel);

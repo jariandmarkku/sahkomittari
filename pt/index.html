@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OMIE Spot Hoje e Preço da Eletricidade por Hora (Portugal) | Spotpuls</title>
-    <meta name="description" content="Preço da eletricidade hoje e amanhã hora a hora no mercado OMIE Spot (Portugal). Veja as horas mais baratas, previsão de 7 dias, gráfico interativo e API gratuita.">
+    <title>OMIE Spot Hoje: Preço da Eletricidade por Hora | Spotpuls</title>
+    <meta name="description" content="Preço OMIE Spot hoje e amanhã hora a hora em Portugal (cênt./kWh). Veja as horas mais baratas hoje, gráfico ao vivo, previsão de 7 dias e app grátis.">
     <meta name="geo.region" content="PT">
     <meta name="content-language" content="pt-PT">
     <link rel="canonical" href="https://spotpuls.app/pt/" />
@@ -41,7 +41,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=47">
+    <link rel="stylesheet" href="/styles.css?v=48">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,6 +216,14 @@
             "@type": "Answer",
             "text": "Sim. A API REST pública e gratuita (https://spotpuls.app/api/v1/prices?zone=PT&vat=1) suporta JSON, Home Assistant, Shelly, evcc, CSV, iCal e Markdown sem necessidade de chave."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe uma app gratuita com widget para o preço OMIE Spot hoje?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O Spotpuls instala-se gratuitamente como app no Android e iPhone e inclui um widget para o ecrã inicial com o preço atual e da hora seguinte (PT)."
+          }
         }
       ]
     }
@@ -226,17 +234,17 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Spotpuls">
-    <meta property="og:title" content="OMIE Spot Hoje e Preço da Eletricidade por Hora (Portugal) | Spotpuls">
-    <meta property="og:description" content="Preço da eletricidade hoje e amanhã hora a hora no mercado OMIE Spot (Portugal). Veja as horas mais baratas, previsão de 7 dias, gráfico interativo e API gratuita.">
+    <meta property="og:title" content="OMIE Spot Hoje: Preço da Eletricidade por Hora | Spotpuls">
+    <meta property="og:description" content="Preço OMIE Spot hoje e amanhã hora a hora em Portugal (cênt./kWh). Veja as horas mais baratas hoje, gráfico ao vivo, previsão de 7 dias e app grátis.">
     <meta property="og:url" content="https://spotpuls.app/pt/">
     <meta property="og:image" content="https://spotpuls.app/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="OMIE Spot Hoje e Preço da Eletricidade por Hora (Portugal) | Spotpuls">
+    <meta property="og:image:alt" content="OMIE Spot Hoje: Preço da Eletricidade por Hora | Spotpuls">
     <meta property="og:locale" content="pt_PT">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="OMIE Spot Hoje e Preço da Eletricidade por Hora (Portugal) | Spotpuls">
-    <meta name="twitter:description" content="Preço da eletricidade hoje e amanhã hora a hora no mercado OMIE Spot (Portugal). Veja as horas mais baratas, previsão de 7 dias, gráfico interativo e API gratuita.">
+    <meta name="twitter:title" content="OMIE Spot Hoje: Preço da Eletricidade por Hora | Spotpuls">
+    <meta name="twitter:description" content="Preço OMIE Spot hoje e amanhã hora a hora em Portugal (cênt./kWh). Veja as horas mais baratas hoje, gráfico ao vivo, previsão de 7 dias e app grátis.">
     <meta name="twitter:image" content="https://spotpuls.app/og-image.png">
     <link rel="alternate" type="text/markdown" href="https://spotpuls.app/llms.txt" title="Spotpuls LLM &amp; AI Agent Reference">
     <link rel="alternate" type="text/plain" href="https://spotpuls.app/llms-full.txt" title="Spotpuls Full Machine-Readable Knowledge Base">
@@ -301,6 +309,9 @@
     <main class="container">
         <div class="first-screen-stage">
             <section class="hero-chart-box">
+                <div class="page-h1-strip">
+                    <h1 class="page-h1">OMIE Spot hoje: preço da eletricidade por hora em Portugal (7 dias)</h1>
+                </div>
                 <div id="day-tabs" class="day-tabs"></div>
 
                 <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
@@ -313,7 +324,7 @@
                         <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> Normal</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> Elevado</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> Intervalo de previsão (mín–máx)</span>
-                        <h1 id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Preço spot da eletricidade em Portugal (OMIE) e previsão a 7 dias (cênt./kWh)</h1>
+                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Preço spot da eletricidade em Portugal (OMIE) e previsão a 7 dias (cênt./kWh)</span>
                     </div>
                 </div>
 
@@ -362,7 +373,30 @@
                                 </tr>
                             </thead>
                             <tbody id="hourly-table-body">
-                                <tr><td colspan="5">...</td></tr>
+                                <tr><td>00:00 - 01:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>01:00 - 02:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>02:00 - 03:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>03:00 - 04:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>04:00 - 05:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>05:00 - 06:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>06:00 - 07:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>07:00 - 08:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>08:00 - 09:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>09:00 - 10:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>10:00 - 11:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>11:00 - 12:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>12:00 - 13:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>13:00 - 14:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>14:00 - 15:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>15:00 - 16:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>16:00 - 17:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>17:00 - 18:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>18:00 - 19:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>19:00 - 20:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>20:00 - 21:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>21:00 - 22:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>22:00 - 23:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
+                                <tr><td>23:00 - 00:00</td><td>OMIE PT (live)</td><td>7d model (cênt./kWh)</td><td>VAT 123% + grid</td><td>100m wind &amp; solar</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -527,6 +561,26 @@
                 </div>
             </section>
 
+            <section class="panel-box" id="market-facts">
+                <div class="panel-head">
+                    <h2>PORTUGAL (PT): OMIE MARKET SPECS &amp; 7-DAY DRIVERS</h2>
+                    <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">API &amp; Guides &rarr;</a>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <tbody>
+                                <tr><td><strong>Power Exchange &amp; Bidding Zones</strong></td><td>OMIE (PT)</td></tr>
+                                <tr><td><strong>Day-Ahead Auction Release</strong></td><td>Daily ~11:45 (Europe/Lisbon)</td></tr>
+                                <tr><td><strong>Display Unit &amp; Residential VAT</strong></td><td>cênt./kWh &middot; VAT 123 % (toggleable to 0 %)</td></tr>
+                                <tr><td><strong>Installed Forecast Drivers</strong></td><td>Wind 5,900 MW &middot; Solar 4,600 MW</td></tr>
+                                <tr><td><strong>Phone App, Widget &amp; Free API</strong></td><td>Install free PWA + iOS/Android Home Screen Widget (top bar) &middot; Open JSON API: <a href="https://spotpuls.app/api/v1/prices?zone=PT&vat=1"><code>/api/v1/prices?zone=PT</code></a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <section class="panel-box" id="faq">
                 <div class="panel-head">
                     <h2>PERGUNTAS FREQUENTES: OMIE SPOT HOJE (PT)</h2>
@@ -543,6 +597,10 @@
                     <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
                         <summary style="font-weight:700; cursor:pointer; font-size:14px;">Existe uma API gratuita para o preço spot de energia?</summary>
                         <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Sim. A API REST pública e gratuita (https://spotpuls.app/api/v1/prices?zone=PT&amp;vat=1) suporta JSON, Home Assistant, Shelly, evcc, CSV, iCal e Markdown sem necessidade de chave.</p>
+                    </details>
+                    <details class="faq-item" open style="border-bottom:1px solid #d8d4c7; padding:10px 0;">
+                        <summary style="font-weight:700; cursor:pointer; font-size:14px;">Existe uma app gratuita com widget para o preço OMIE Spot hoje?</summary>
+                        <p style="margin-top:6px; font-size:13.5px; color:#3a3e38; line-height:1.6;">Sim. O Spotpuls instala-se gratuitamente como app no Android e iPhone e inclui um widget para o ecrã inicial com o preço atual e da hora seguinte (PT).</p>
                     </details>
                 </div>
             </section>

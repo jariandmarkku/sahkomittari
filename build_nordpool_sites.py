@@ -298,10 +298,10 @@ def build_localized_faqs(cid: str, loc: dict, z_code: str, exchange_name: str, p
         ),
     }
     if cid in CUSTOM:
-        return CUSTOM[cid]
-    return (
-        f"FAQ — {loc['countryName']} ({z_code})",
-        [
+        heading, items = CUSTOM[cid]
+    else:
+        heading = f"FAQ: {loc['countryName']} ({z_code})"
+        items = [
             (
                 f"When are tomorrow's {loc['countryName']} ({z_code}) electricity spot prices published?",
                 f"Day-ahead hourly prices for {loc['countryName']} ({zones_str}) on {exchange_name} are published daily around {pub_time} ({tz_name}). Spotpuls updates automatically with both VAT-inclusive ({vat_pct} %) and VAT-free prices in {unit}.",
@@ -314,8 +314,79 @@ def build_localized_faqs(cid: str, loc: dict, z_code: str, exchange_name: str, p
                 f"Can I fetch {loc['countryName']} spot prices and 7-day forecasts via a free API?",
                 f"Yes. The open CORS-enabled endpoint {api_url} requires no API key and outputs JSON, Home Assistant, Shelly, EVCC, Victron, CSV, iCal, Prometheus, Markdown, and live SVG badges.",
             ),
-        ],
-    )
+        ]
+
+    APP_FAQ_BY_LOCALE = {
+        "bg": ("Има ли безплатно мобилно приложение и уиджет за IBEX цени?", f"Да. Spotpuls работи като безплатно мобилно приложение (PWA) за Android и iPhone и предлага уиджет за начален екран с текущата и следващата часова цена на тока ({z_code})."),
+        "it": ("Esiste un'app gratuita con widget per il PUN oggi e i prezzi GME?", f"Sì. Puoi installare Spotpuls gratis come app su Android e iPhone dal pulsante App & Widget in alto e aggiungere un widget con prezzo attuale e dell'ora successiva ({z_code})."),
+        "pt": ("Existe uma app gratuita com widget para o preço OMIE Spot hoje?", f"Sim. O Spotpuls instala-se gratuitamente como app no Android e iPhone e inclui um widget para o ecrã inicial com o preço atual e da hora seguinte ({z_code})."),
+        "be": ("Is er een gratis app met widget voor de actuele stroomprijs per uur in België?", f"Ja. Via de knop App & Widget installeer je Spotpuls gratis op Android en iPhone met een startscherm-widget die het huidige en volgende uur op Belpex ({z_code}) toont."),
+        "nl": ("Is er een gratis app en widget voor actuele EPEX uurprijzen in Nederland?", f"Ja. Spotpuls werkt gratis als telefoon-app (PWA) op Android en iPhone inclusief een startscherm-widget met de stroomprijs van dit uur en het volgende uur ({z_code})."),
+        "de": ("Gibt es eine kostenlose App mit Widget für den Strompreis heute?", f"Ja. Spotpuls lässt sich kostenlos als App auf Android und iPhone installieren und bietet ein Homescreen-Widget für die aktuelle und nächste Börsenstunde ({z_code})."),
+        "at": ("Gibt es eine kostenlose Strompreis-App und ein Widget für Österreich?", f"Ja. Spotpuls funktioniert kostenlos als App für Android und iPhone inklusive Homescreen-Widget mit dem aktuellen und nächsten Stundenpreis ({z_code})."),
+        "ch": ("Gibt es eine kostenlose Strompreis-App mit Widget für die Schweiz?", f"Ja. Über App & Widget installierst du Spotpuls kostenlos auf Android und iPhone samt Homescreen-Widget für den aktuellen und nächsten Spotpreis ({z_code})."),
+        "gb": ("Is there a free UK electricity price app and home screen widget?", f"Yes. Install Spotpuls free on Android or iPhone via the App & Widget button and add a home screen widget showing the current and next hourly price ({z_code})."),
+        "ie": ("Is there a free Ireland electricity spot price app and widget?", f"Yes. Install Spotpuls free on Android or iPhone via App & Widget and add a home screen widget showing the current and next hourly SEMOpx price ({z_code})."),
+        "dk": ("Findes der en gratis elpris-app og widget til telefonen i Danmark?", f"Ja. Spotpuls kan installeres gratis som app på Android og iPhone med en widget til startskærmen, der viser elprisen nu og i næste time ({z_code})."),
+        "se": ("Finns det en gratis elpris-app och widget för mobilen i Sverige?", f"Ja. Installera Spotpuls gratis som mobilapp på Android eller iPhone via App & Widget och lägg till en widget med aktuellt och nästa timpris ({z_code})."),
+        "no": ("Finnes det en gratis strømpris-app og widget for mobil i Norge?", f"Ja. Installer Spotpuls gratis på Android eller iPhone via App & Widget og legg til en hjemskjerm-widget som viser strømprisen nå og neste time ({z_code})."),
+        "lv": ("Vai ir pieejama bezmaksas elektrības biržas cenas lietotne un logrīks?", f"Jā. Spotpuls darbojas kā bezmaksas mobilā lietotne (PWA) Android un iPhone tālruņos ar sākuma ekrāna logrīku pašreizējai un nākamajai stundai ({z_code})."),
+        "lt": ("Ar yra nemokama elektros biržos kainos programėlė ir valdiklis telefonui?", f"Taip. Spotpuls galima nemokamai įdiegti kaip programėlę Android ir iPhone telefonuose su pradinio ekrano valdikliu, rodančiu dabartinės ir kitos valandos kainą ({z_code})."),
+        "ee": ("Kas elektri börsihinna jaoks on tasuta äpp ja avaekraani vidin?", f"Jah. Spotpuls töötab tasuta telefoniäpina (PWA) Androidis ja iPhone'is ning pakub avaekraani vidinat käesoleva ja järgmise tunni hinnaga ({z_code})."),
+        "es": ("¿Hay una app gratuita con widget para ver el precio de la luz hoy?", f"Sí. Puedes instalar Spotpuls gratis como app en Android y iPhone desde App & Widget y añadir un widget con el precio actual y de la hora siguiente ({z_code})."),
+        "fr": ("Existe-t-il une application gratuite avec widget pour le prix spot?", f"Oui. Installez Spotpuls gratuitement sur Android ou iPhone via App & Widget pour afficher le prix actuel et l'heure suivante ({z_code}) sur l'écran d'accueil."),
+        "cz": ("Existuje bezplatná aplikace a widget pro spotové ceny elektřiny?", f"Ano. Spotpuls nainstalujete zdarma jako aplikaci pro Android i iPhone včetně widgetu na plochu s cenou pro aktuální a příští hodinu ({z_code})."),
+        "sk": ("Existuje bezplatná aplikácia a widget pre spotové ceny elektriny?", f"Áno. Spotpuls si nainštalujete zadarmo ako aplikáciu pre Android aj iPhone s widgetom zobrazujúcim aktuálnu a nasledujúcu hodinu ({z_code})."),
+        "pl": ("Czy dostępna jest darmowa aplikacja i widget z cenami prądu TGE?", f"Tak. Spotpuls działa bezpłatnie jako aplikacja na Androida i iPhone'a z widgetem ekranu głównego pokazującym bieżącą i następną godzinę ({z_code})."),
+        "ro": ("Există o aplicație gratuită cu widget pentru prețul PZU OPCOM?", f"Da. Spotpuls se instalează gratuit ca aplicație pe Android și iPhone și oferă un widget cu prețul curent și cel din ora următoare ({z_code})."),
+        "hr": ("Postoji li besplatna aplikacija i widget za CROPEX cijene struje?", f"Da. Spotpuls radi besplatno kao aplikacija za Android i iPhone uz widget na početnom zaslonu s trenutnom i sljedećom satnom cijenom ({z_code})."),
+        "si": ("Ali obstaja brezplačna aplikacija in pripomoček za ceno elektrike?", f"Da. Spotpuls lahko brezplačno namestite kot aplikacijo na Android in iPhone z widgetom za trenutno in naslednjo uro ({z_code})."),
+        "hu": ("Van ingyenes mobilalkalmazás és widget a HUPX áramárakhoz?", f"Igen. A Spotpuls ingyenesen telepíthető Android és iPhone alkalmazásként kezdőképernyő-widgettel az aktuális és a következő óra árához ({z_code})."),
+        "gr": ("Υπάρχει δωρεάν εφαρμογή και widget για την τιμή ρεύματος HEnEx;", f"Ναι. Εγκαταστήστε δωρεάν το Spotpuls σε Android ή iPhone από το App & Widget με widget για την τρέχουσα και την επόμενη ώρα ({z_code})."),
+        "en": ("Is there a free electricity spot price phone app and home screen widget?", f"Yes. Install Spotpuls free on Android or iPhone via the App & Widget button and add a home screen widget showing the current and next hourly price across 40 European zones."),
+    }
+    if cid in APP_FAQ_BY_LOCALE:
+        items = list(items) + [APP_FAQ_BY_LOCALE[cid]]
+    return heading, items
+
+
+def render_intl_static_24h_rows(z_code: str, exchange_name: str, unit: str, vat_pct: str) -> str:
+    rows = []
+    for hr in range(24):
+        h1 = f"{hr:02d}:00"
+        h2 = f"{(hr + 1) % 24:02d}:00"
+        rows.append(
+            f"<tr><td>{h1} - {h2}</td><td>{html.escape(exchange_name)} {html.escape(z_code)} (live)</td><td>7d model ({html.escape(unit)})</td><td>VAT {html.escape(vat_pct)}% + grid</td><td>100m wind &amp; solar</td></tr>"
+        )
+    return "\n                                ".join(rows)
+
+
+def render_intl_market_facts_panel(cid: str, loc: dict, z_code: str, exchange_name: str, pub_time: str, tz_name: str, zones_str: str, vat_pct: str) -> str:
+    zone_codes = loc.get("zones", [z_code])
+    total_wind = sum(int(BIDDING_ZONES.get(zc, {}).get("windCapMw", 0)) for zc in zone_codes)
+    total_solar = sum(int(BIDDING_ZONES.get(zc, {}).get("solarCapMw", 0)) for zc in zone_codes)
+    total_nuclear = sum(int(BIDDING_ZONES.get(zc, {}).get("nuclearCapMw", 0)) for zc in zone_codes)
+    unit = loc.get("unit", "ct/kWh")
+    api_url = f"https://spotpuls.app/api/v1/prices?zone={z_code}&vat=1"
+    return f"""            <section class="panel-box" id="market-facts">
+                <div class="panel-head">
+                    <h2>{html.escape(loc['countryName'].upper())} ({html.escape(z_code)}): {html.escape(exchange_name.upper())} MARKET SPECS &amp; 7-DAY DRIVERS</h2>
+                    <a href="/api-docs/" style="color:var(--signal-yellow); font-family:var(--mono); font-size:12px; font-weight:700;">API &amp; Guides &rarr;</a>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <tbody>
+                                <tr><td><strong>Power Exchange &amp; Bidding Zones</strong></td><td>{html.escape(exchange_name)} ({html.escape(zones_str)})</td></tr>
+                                <tr><td><strong>Day-Ahead Auction Release</strong></td><td>Daily ~{html.escape(pub_time)} ({html.escape(tz_name)})</td></tr>
+                                <tr><td><strong>Display Unit &amp; Residential VAT</strong></td><td>{html.escape(unit)} &middot; VAT {html.escape(vat_pct)} % (toggleable to 0 %)</td></tr>
+                                <tr><td><strong>Installed Forecast Drivers</strong></td><td>Wind {total_wind:,} MW &middot; Solar {total_solar:,} MW{f' &middot; Nuclear {total_nuclear:,} MW' if total_nuclear > 0 else ''}</td></tr>
+                                <tr><td><strong>Phone App, Widget &amp; Free API</strong></td><td>Install free PWA + iOS/Android Home Screen Widget (top bar) &middot; Open JSON API: <a href="{api_url}"><code>/api/v1/prices?zone={html.escape(z_code)}</code></a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>"""
 
 
 def build_country_page(cid: str, loc: dict) -> str:
@@ -358,65 +429,97 @@ def build_country_page(cid: str, loc: dict) -> str:
     loc_json = json.dumps({"countryId": cid, **loc}, ensure_ascii=False)
     canonical_url = f"{SITE_URL}{loc['path']}"
     CUSTOM_TITLES = {
-        "bg": "IBEX цени (ИБЕКС) & цена на тока ден напред – Прогноза 7 дни | Spotpuls",
-        "pt": "OMIE Spot Hoje e Preço da Eletricidade por Hora (Portugal) | Spotpuls",
-        "es": "Precio de la luz hoy hora a hora (OMIE / PVPC) y previsión 7 días | Spotpuls",
-        "ro": "Preț PZU OPCOM azi & grafic prețuri spot energie electrică | Spotpuls",
-        "nl": "Actuele stroomprijzen & EPEX spot prijzen Nederland (7d voorspelling) | Spotpuls",
-        "be": "Actuele stroomprijs België vandaag (Belpex / EPEX Spot) | Spotpuls",
-        "de": "Strompreis heute (Day-Ahead / EPEX / EEX) & 7-Tage-Prognose | Spotpuls",
-        "at": "Strompreis Österreich heute (Day-Ahead / EPEX) & 7-Tage-Prognose | Spotpuls",
-        "ch": "Strompreis Börse Schweiz heute (Spotmarkt) & 7-Tage-Prognose | Spotpuls",
-        "hr": "CROPEX cijena struje i električne energije danas (7-dnevna prognoza) | Spotpuls",
-        "si": "Cena elektrike danes (BSP SouthPool), 7-dnevna napoved & omrežnina | Spotpuls",
-        "sk": "Spotové ceny elektriny dnes (OKTE) a 7-dňová predikcia | Spotpuls",
-        "cz": "Spotová cena elektřiny dnes (Cena OTE) a 7denní predikce | Spotpuls",
-        "pl": "Cena prądu dziś (TGE / RDN / TGE100) i prognoza 7-dniowa | Spotpuls",
-        "hu": "HUPX DAM árak & órás áramár ma (7 napos előrejelzés) | Spotpuls",
-        "dk": "Elpriser time for time i dag (DK1 / DK2) & 7 dages elprognose | Spotpuls",
-        "se": "Elpris timme för timme idag (SE1–SE4) – Timspotpris & 7 dygns prognos | Spotpuls",
-        "no": "Strømpris time for time i dag (NO1–NO5) & 7-dagers strømprognose | Spotpuls",
-        "lv": "Elektrības biržas cena pa stundām šodien (Nord Pool LV) | Spotpuls",
-        "ee": "Börsielekter ja elektri börsihind täna (Nord Pool EE) | Spotpuls",
-        "lt": "Elektros kaina biržoje šiandien (Nord Pool LT) ir 7 d. prognozė | Spotpuls",
-        "gb": "Current UK Electricity Price per kWh Today & 7-Day Spot Forecast | Spotpuls",
-        "ie": "Ireland Electricity Spot Price Today (SEMOpx / IE-SEM) & 7-Day Forecast | Spotpuls",
-        "fr": "Prix électricité spot aujourd'hui (EPEX France) & prévision 7 jours | Spotpuls",
-        "it": "Prezzo zonale orario GME e PUN oggi (6 zone Italia) & previsione 7gg | Spotpuls",
-        "gr": "Τιμή kWh σήμερα (HEnEx) & ωριαία πρόβλεψη ρεύματος 7 ημερών | Spotpuls",
-        "en": "European Electricity Spot Prices Today & 7-Day Hourly Forecast (40 Zones) | Spotpuls",
+        "bg": "IBEX цени ден напред днес и утре (ИБЕКС БГ) | Spotpuls",
+        "pt": "OMIE Spot Hoje: Preço da Eletricidade por Hora | Spotpuls",
+        "es": "Precio de la Luz Hoy por Horas (OMIE / PVPC) | Spotpuls",
+        "ro": "Preț PZU OPCOM Azi pe Ore și Prognoză 7 Zile | Spotpuls",
+        "nl": "EPEX Prijzen Vandaag: Actuele Uurprijzen NL | Spotpuls",
+        "be": "Actuele Stroomprijs per Uur België (Belpex + App) | Spotpuls",
+        "de": "Strompreis heute stundengenau & EPEX Prognose | Spotpuls",
+        "at": "Strompreis Österreich heute & Prognose (AT) | Spotpuls",
+        "ch": "Strompreis Schweiz heute & Prognose (EPEX CH) | Spotpuls",
+        "hr": "CROPEX Cijena Struje Danas po Satima (HR) | Spotpuls",
+        "si": "Cena Elektrike Danes (BSP SouthPool) & Napoved | Spotpuls",
+        "sk": "Spotové Ceny Elektriny Dnes a Zajtra (OKTE) | Spotpuls",
+        "cz": "Spotová cena elektřiny dnes a zítra (OTE) | Spotpuls",
+        "pl": "Cena Prądu Dziś (TGE / RDN) i Prognoza 7 Dni | Spotpuls",
+        "hu": "HUPX DAM Árak és Órás Áramár Ma (7 Napos) | Spotpuls",
+        "dk": "Aktuel Elpris Time for Time i Dag (DK1/DK2) | Spotpuls",
+        "se": "Elpris Timme för Timme Idag (SE1-SE4) | Spotpuls",
+        "no": "Strømpris Time for Time i Dag (NO1-NO5) | Spotpuls",
+        "lv": "Elektrības biržas cena pa stundām šodien (LV) | Spotpuls",
+        "ee": "Elektri Börsihind Täna ja Soodus Elekter (EE) | Spotpuls",
+        "lt": "Elektros biržos kaina šiandien (LT + App) | Spotpuls",
+        "gb": "UK Electricity Price per kWh Today & Forecast | Spotpuls",
+        "ie": "Ireland Electricity Price Today (SEMOpx) | Spotpuls",
+        "fr": "Prix Électricité Spot Aujourd'hui (EPEX FR) | Spotpuls",
+        "it": "PUN Oggi (Prezzo Unico Nazionale) e Prezzo Zonale | Spotpuls",
+        "gr": "Τιμή kWh Σήμερα (HEnEx) & Πρόβλεψη 7 Ημερών | Spotpuls",
+        "en": "European Electricity Spot Prices Today (40 Zones) | Spotpuls",
     }
-    page_title = CUSTOM_TITLES.get(cid, f"{loc['brandSubtitle']} — {loc['countryName']} | Spotpuls")
+    page_title = CUSTOM_TITLES.get(cid, f"{loc['brandSubtitle']} ({loc['countryName']}) | Spotpuls")
+    CUSTOM_H1S = {
+        "bg": "IBEX цени на тока ден напред (ИБЕКС БГ) и 7-дневна прогноза",
+        "pt": "OMIE Spot hoje: preço da eletricidade por hora em Portugal (7 dias)",
+        "es": "Precio de la luz hoy hora a hora (OMIE / PVPC) y previsión 7 días",
+        "ro": "Preț PZU OPCOM azi pe ore și prognoză energie electrică 7 zile (RO)",
+        "nl": "EPEX prijzen vandaag: actuele stroomprijzen per uur Nederland (NL)",
+        "be": "Actuele stroomprijs per uur België vandaag (Belpex / EPEX Spot)",
+        "de": "Strompreis heute stundengenau (EPEX DE-LU) und 7-Tage-Prognose",
+        "at": "Strompreis Österreich heute stundengenau (EPEX AT) & 7-Tage-Prognose",
+        "ch": "Strompreis Börse Schweiz heute (EPEX CH) & 7-Tage-Prognose",
+        "hr": "CROPEX cijena električne energije i struje danas po satima (HR)",
+        "si": "Cena elektrike danes po urah (BSP SouthPool SI) in 7-dnevna napoved",
+        "sk": "Spotové ceny elektriny dnes a zajtra (OKTE SK) a 7-dňová predikcia",
+        "cz": "Spotová cena elektřiny dnes po hodinách (OTE ČR) a 7denní predikce",
+        "pl": "Cena prądu dziś godzina po godzinie (TGE / RDN) i prognoza 7 dni",
+        "hu": "HUPX DAM órás áramár ma (Magyarország) és 7 napos előrejelzés",
+        "dk": "Aktuel elpris time for time i dag (DK1 / DK2) og 7 dages elprognose",
+        "se": "Elpris timme för timme idag (SE1-SE4) och 7 dygns spotprisprognos",
+        "no": "Strømpris time for time i dag (NO1-NO5) og 7-dagers strømprognose",
+        "lv": "Elektrības biržas cena pa stundām šodien (Nord Pool LV) un 7d prognoze",
+        "ee": "Elektri börsihind täna tundide kaupa (Nord Pool EE) ja 7 päeva prognoos",
+        "lt": "Elektros biržos kaina šiandien kas valandą (Nord Pool LT) ir 7d prognozė",
+        "gb": "UK Electricity Price per kWh Today & 7-Day Spot Forecast (GB)",
+        "ie": "Ireland Electricity Spot Price Today (SEMOpx / IE-SEM) & 7-Day Forecast",
+        "fr": "Prix électricité spot aujourd'hui heure par heure (EPEX FR) & 7 jours",
+        "it": "PUN oggi (Prezzo Unico Nazionale) e prezzo zonale orario GME (6 zone)",
+        "gr": "Τιμή ρεύματος kWh σήμερα ανά ώρα (HEnEx GR) & πρόβλεψη 7 ημερών",
+        "en": "European Electricity Spot Prices Today & 7-Day Forecast (40 Zones)",
+    }
+    page_h1 = CUSTOM_H1S.get(cid, loc["chartTitle"])
     CUSTOM_DESCRIPTIONS = {
-        "bg": "IBEX цени на тока ден напред по часове за днес и утре (България). Вижте най-евтините часове, графика в реално време, 7-дневна прогноза и безплатен API.",
-        "pt": "Preço da eletricidade hoje e amanhã hora a hora no mercado OMIE Spot (Portugal). Veja as horas mais baratas, previsão de 7 dias, gráfico interativo e API gratuita.",
-        "es": "Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, calculadora de consumo y API gratuita.",
+        "bg": "IBEX цени на тока ден напред по часове за днес и утре (България). Виж най-евтините часове, графика на живо, 7-дневна прогноза и мобилно приложение.",
+        "pt": "Preço OMIE Spot hoje e amanhã hora a hora em Portugal (cênt./kWh). Veja as horas mais baratas hoje, gráfico ao vivo, previsão de 7 dias e app grátis.",
+        "es": "Precio de la luz hoy y mañana hora a hora (OMIE / PVPC España). Consulta las horas más baratas, previsión a 7 días, app con widget y API gratuita.",
         "ro": "Preț PZU OPCOM azi și mâine pe ore pentru energia electrică din România. Vezi cele mai ieftine ore, prognoza pe 7 zile, graficul live și API gratuit.",
-        "nl": "Actuele stroomprijzen per uur vandaag en morgen in Nederland (EPEX Spot). Bekijk de goedkoopste uren, 7-daagse voorspelling en gratis API voor domotica.",
-        "be": "Actuele stroomprijs België vandaag en morgen per uur (Belpex / EPEX Spot). Vind de goedkoopste uren om te laden, 7-daagse verwachting en gratis API.",
-        "de": "Aktueller Strompreis heute und morgen stundengenau (EPEX Spot Deutschland). Günstigste Stunden für Wallbox & Wärmepumpe, 7-Tage-Prognose und kostenlose API.",
-        "at": "Strompreis Österreich heute und morgen im Stundenverlauf (EPEX Spot AT). Günstigste Ladestunden, 7-Tage-Stromprognose und kostenlose Automations-API.",
-        "ch": "Aktueller Schweizer Börsenstrompreis heute und morgen pro Stunde (EPEX Spot CH). Günstigste Stunden, 7-Tage-Prognose und kostenlose REST-API.",
-        "hr": "CROPEX cijena struje danas i sutra po satima u Hrvatskoj. Pogledajte najjeftinije sate za punjenje, 7-dnevnu prognozu cijene električne energije i besplatan API.",
+        "nl": "EPEX prijzen vandaag en morgen per uur in Nederland (actuele uurprijzen). Bekijk goedkoopste uren, 7-daagse voorspelling, gratis app en open API.",
+        "be": "Actuele stroomprijs België vandaag en morgen per uur (Belpex / EPEX Spot). Vind de goedkoopste uren, 7-daagse verwachting en gratis app met widget.",
+        "de": "Aktueller Strompreis heute und morgen stundengenau (EPEX Spot DE-LU). Günstigste Stunden für Wallbox & Wärmepumpe, 7-Tage-Prognose und kostenlose App.",
+        "at": "Strompreis Österreich heute und morgen im Stundenverlauf (EPEX Spot AT). Günstigste Ladestunden, 7-Tage-Prognose, kostenlose App und offene API.",
+        "ch": "Aktueller Schweizer Börsenstrompreis heute und morgen pro Stunde (EPEX CH). Günstigste Stunden, 7-Tage-Prognose, kostenlose App und REST-API.",
+        "hr": "CROPEX cijena struje danas i sutra po satima u Hrvatskoj. Pogledajte najjeftinije sate za punjenje, 7-dnevnu prognozu električne energije i API.",
         "si": "Cena elektrike danes in jutri po urah na borzi BSP SouthPool (Slovenija). Preverite najcenejše ure, 7-dnevno napoved, omrežnino in brezplačen API.",
         "sk": "Spotové ceny elektriny dnes a zajtra po hodinách (OKTE Slovensko). Pozrite si najlacnejšie hodiny, 7-dňovú predikciu cien a bezplatné API.",
         "cz": "Spotová cena elektřiny dnes a zítra po hodinách (OTE ČR). Zjistěte nejlevnější hodiny pro nabíjení a bojler, 7denní predikci a otevřené API.",
-        "pl": "Cena prądu dziś i jutro godzina po godzinie (TGE RDN Polska). Sprawdź najtańsze godziny, 7-dniową prognozę cen energii oraz darmowe API.",
+        "pl": "Cena prądu dziś i jutro godzina po godzinie (TGE RDN Polska). Sprawdź najtańsze godziny, 7-dniową prognozę cen energii, aplikację i darmowe API.",
         "hu": "HUPX DAM órás áramárak ma és holnap (Magyarország). Nézd meg a legolcsóbb órákat, a 7 napos előrejelzést, a töltésoptimalizálót és az ingyenes API-t.",
-        "dk": "Elpriser time for time i dag og i morgen (DK1 & DK2 Danmark). Find de billigste timer til elbil og varmepumpe, 7 dages elprognose og gratis API.",
-        "se": "Dagens elpris timme för timme idag och imorgon (SE1–SE4 Sverige). Hitta billigaste timmarna, 7 dygns spotprisprognos och kostnadsfritt API.",
-        "no": "Strømpris time for time i dag og i morgen i Norge (NO1–NO5). Se billigste timer for elbillading, 7-dagers strømprognose og gratis API.",
-        "lv": "Elektrības biržas cena pa stundām šodien un rīt (Nord Pool Latvija). Apskati lētākās stundas, 7 dienu cenu prognozi un bezmaksas API.",
-        "ee": "Elektri börsihind täna ja homme tundide kaupa (Nord Pool Eesti). Vaata odavaimaid tunde, 7 päeva hinnaprognoosi ja tasuta API-t.",
-        "lt": "Elektros kaina biržoje šiandien ir rytoj kas valandą (Nord Pool Lietuva). Sužinok pigiausias valandas, 7 dienų prognozę ir nemokamą API.",
-        "gb": "Live UK electricity spot prices today and tomorrow per kWh (GB). Track the cheapest off-peak hours, 7-day forecast, EV charging calculator and free API.",
-        "ie": "Live Ireland electricity spot prices today and tomorrow hourly (SEMOpx / IE-SEM). Find cheapest charging hours, 7-day forecast and free REST API.",
-        "fr": "Prix de l'électricité spot aujourd'hui et demain heure par heure (EPEX Spot France). Heures les moins chères, prévision 7 jours et API gratuite.",
-        "it": "Prezzo zonale orario dell'energia elettrica oggi e domani in Italia (GME / PUN). Ore più convenienti per ogni zona, previsione 7 giorni e API gratuita.",
+        "dk": "Aktuel elpris time for time i dag og i morgen (DK1 & DK2 Danmark). Find de billigste timer til elbil, 7 dages elprognose, gratis app og API.",
+        "se": "Dagens elpris timme för timme idag och imorgon (SE1-SE4 Sverige). Hitta billigaste timmarna, 7 dygns spotprisprognos, gratis app och API.",
+        "no": "Strømpris time for time i dag og i morgen i Norge (NO1-NO5). Se billigste timer for elbillading, 7-dagers strømprognose, gratis app og API.",
+        "lv": "Elektrības biržas cena pa stundām šodien un rīt (Nord Pool Latvija). Apskati lētākās stundas, 7 dienu cenu prognozi, bezmaksas lietotni un API.",
+        "ee": "Elektri börsihind täna ja homme tundide kaupa (Nord Pool Eesti). Leia soodus elekter täna, 7 päeva hinnaprognoos, tasuta äpp ja avatud API.",
+        "lt": "Elektros biržos kaina šiandien ir rytoj kas valandą (Nord Pool Lietuva). Pigiausios valandos, 7 dienų prognozė, nemokama programėlė ir API.",
+        "gb": "Current UK electricity price per kWh today and tomorrow (GB spot). Track cheapest off-peak hours, 7-day forecast, free phone app widget and open API.",
+        "ie": "Live Ireland electricity spot prices today and tomorrow hourly (SEMOpx / IE-SEM). Find cheapest charging hours, 7-day forecast, free app and API.",
+        "fr": "Prix électricité spot aujourd'hui et demain heure par heure (EPEX Spot France). Heures les moins chères, prévision 7 jours, app gratuite et API.",
+        "it": "Prezzo Unico Nazionale (PUN) oggi e domani e prezzo zonale orario GME per tutte le 6 zone italiane. Confronta le ore più convenienti e la previsione 7gg.",
         "gr": "Τιμή ρεύματος kWh σήμερα και αύριο ανά ώρα στο Χρηματιστήριο Ενέργειας (HEnEx). Δείτε τις φθηνότερες ώρες, 7ήμερη πρόβλεψη και δωρεάν API.",
-        "en": "Live European day-ahead electricity spot prices today & tomorrow across 40 bidding zones. Check cheapest hours, 7-day AI forecast and free zero-key REST API.",
+        "en": "Live European electricity spot prices today and tomorrow across 40 zones. Check cheapest hours, 7-day AI forecast, free phone app widget and open API.",
     }
     page_desc = CUSTOM_DESCRIPTIONS.get(cid, loc["transferLead"])
+    static_rows_html = render_intl_static_24h_rows(z_code, exchange_name, loc["unit"], vat_pct)
+    market_facts_html = render_intl_market_facts_panel(cid, loc, z_code, exchange_name, f"{pub_h:02d}:{pub_m:02d}", tz_name, zones_str, vat_pct)
     seo_ai_tags = render_seo_ai_head_tags(page_title, page_desc, canonical_url, loc["lang"], z_code)
 
     market_links = " ".join(
@@ -439,7 +542,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=47">
+    <link rel="stylesheet" href="/styles.css?v=48">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -481,6 +584,9 @@ def build_country_page(cid: str, loc: dict) -> str:
     <main class="container">
         <div class="first-screen-stage">
             <section class="hero-chart-box">
+                <div class="page-h1-strip">
+                    <h1 class="page-h1">{html.escape(page_h1)}</h1>
+                </div>
                 <div id="day-tabs" class="day-tabs"></div>
 
                 <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
@@ -493,7 +599,7 @@ def build_country_page(cid: str, loc: dict) -> str:
                         <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> {html.escape(loc['tierNorm'])}</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> {html.escape(loc['tierHigh'])}</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> {html.escape(loc['legendRange'])}</span>
-                        <h1 id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">{html.escape(loc['chartTitle'])}</h1>
+                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">{html.escape(loc['chartTitle'])}</span>
                     </div>
                 </div>
 
@@ -542,7 +648,7 @@ def build_country_page(cid: str, loc: dict) -> str:
                                 </tr>
                             </thead>
                             <tbody id="hourly-table-body">
-                                <tr><td colspan="5">...</td></tr>
+                                {static_rows_html}
                             </tbody>
                         </table>
                     </div>
@@ -627,6 +733,8 @@ def build_country_page(cid: str, loc: dict) -> str:
 {render_adomatic_own_banner()}
 
 {api_section_html}
+
+{market_facts_html}
 
             <section class="panel-box" id="faq">
                 <div class="panel-head">
@@ -728,7 +836,7 @@ def build_api_docs_page() -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=47">
+    <link rel="stylesheet" href="/styles.css?v=48">
     <script type="application/ld+json">
 {json.dumps(api_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -1298,7 +1406,7 @@ val url = "https://spotpuls.app/api/v1/shelly/FI.json?window=3"
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=47">
+    <link rel="stylesheet" href="/styles.css?v=48">
     <script type="application/ld+json">
 {json.dumps(schema_json, ensure_ascii=False, indent=2)}
     </script>
