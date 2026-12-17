@@ -4478,7 +4478,7 @@ Script.complete();`;
                             <p style="font-size:12px; color:#d4d7cd; margin:0 0 8px 0; line-height:1.45;">${isFi ? 'Hanki ilmaista mainostilaa sovelluksellesi tai verkkosivullesi muissa palveluissa ilman seurantaa.' : 'Get free cross-promotion space for your app or website across verified services with no tracking.'}</p>
                             <div class="header-ad-card">
                                 <a class="header-ad-body" href="${isFi ? 'https://ad-o-matic.com/fi/' : 'https://ad-o-matic.com/'}" target="_blank" rel="noopener sponsored" title="Ad-o-matic" style="padding:0; display:block; line-height:0;">
-                                    <img src="${isFi ? 'https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=3' : 'https://ad-o-matic.com/banners/adomatic-core-en.webp?v=3'}" alt="Ad-o-matic" width="960" height="180" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                                    <img src="${isFi ? 'https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=4' : 'https://ad-o-matic.com/banners/adomatic-core-en.webp?v=4'}" alt="Ad-o-matic" width="960" height="180" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                                 </a>
                                 <div class="aom-own-banner-divider"></div>
                                 <div class="aom-own-banner-footer">
