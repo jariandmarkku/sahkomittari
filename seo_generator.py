@@ -93,18 +93,21 @@ def render_header(prefix: str = "", transfer_val: float | None = None) -> str:
 def render_header_adomatic_banner(prefix: str = "") -> str:
     return f"""            <aside class="header-ad-slot" aria-label="Mainos: Ad-o-matic">
                 <div class="header-ad-card" data-aom-slot="inhouse">
-                    <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Ilmainen ristiinmainonta mobiilisovelluksille" style="padding:0; display:block; line-height:0;">
-                        <img src="https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=2" alt="Ad-o-matic: Ilmainen ristiinmainonta mobiilisovelluksille" width="1200" height="184" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                    <a class="header-ad-body sp-inhouse-fb-link" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis-kruunut loppuvat pian" style="padding:0; display:block; line-height:0;">
+                        <img class="sp-inhouse-fb-img" src="https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=5" alt="Ad-o-matic: Genesis-kruunut loppuvat pian" width="960" height="180" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                     </a>
                     <div class="aom-own-banner-divider"></div>
                     <div class="aom-own-banner-footer">
                         <a class="aom-own-banner-brand-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored">
-                            <span class="aom-own-banner-prefix">Powered by</span>
-                            <span class="aom-own-banner-brand">ad-o-matic</span>
+                            <span class="aom-own-banner-prefix">Powered by </span><span class="aom-own-banner-brand">ad-o-matic</span>
+                        </a>
+                        <a class="header-ad-genesis-link" href="https://ad-o-matic.com/fi/#genesis-members" target="_blank" rel="noopener sponsored">
+                            <span>Genesis Member</span><svg viewBox="0 0 16 14" width="10" height="8.5" style="vertical-align:middle;display:inline-block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 3.4 L2.9 9.5 L13.1 9.5 L14.5 3.4 L10.7 7.0 L8 1.6 L5.3 7.0 Z" fill="#F59E0B" stroke="#92400E" stroke-width="0.6" stroke-linejoin="miter"/><rect x="2.9" y="11.0" width="10.2" height="1.9" rx="0.5" fill="#F59E0B" stroke="#92400E" stroke-width="0.6"/></svg>
                         </a>
                     </div>
                 </div>
-                <script async src="https://ad-o-matic.com/ad-widget.js?v=7" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-rotate-seconds="25" data-theme="dark" data-lang="fi"></script>
+                <script async src="https://ad-o-matic.com/ad-widget.js?v=7" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-banner-size="468x60" data-rotate-seconds="25" data-theme="dark" data-lang="fi"></script>
+                <script>(function(){{if(window.__spInhouseFb)return;window.__spInhouseFb=1;var items=[{{href:'https://ad-o-matic.com/fi/',img:'https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=5',alt:'Ad-o-matic: Genesis-kruunut loppuvat pian'}},{{href:'https://ad-o-matic.com/fi/',img:'https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=3',alt:'Ad-o-matic: Ilmainen ristiinmainonta sovelluksille'}}];var i=0;setInterval(function(){{if(document.visibilityState==='hidden')return;var s=document.querySelector('[data-aom-slot="inhouse"]');if(!s||s.getAttribute('data-aom-hydrated')==='1')return;i=(i+1)%items.length;var a=s.querySelector('.sp-inhouse-fb-link'),im=s.querySelector('.sp-inhouse-fb-img');if(!a||!im)return;a.href=items[i].href;im.src=items[i].img;im.alt=items[i].alt;}},12000);}})();</script>
             </aside>"""
 
 
@@ -114,9 +117,9 @@ def render_adomatic_own_banner(prefix: str = "") -> str:
                     <div class="aom-own-banner-meta">
                         <p class="aom-own-banner-copy"><strong>Teitkö mobiilisovelluksen?</strong> Saat ilmaista mainostilaa sovelluksellesi muissa sovelluksissa ilman seurantaa.</p>
                     </div>
-                    <div class="aom-own-banner-card" data-aom-slot="inhouse">
+                    <div class="aom-own-banner-card">
                         <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis-kruunut loppuvat pian" style="padding:0; display:block; line-height:0;">
-                            <img src="https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=4" alt="Ad-o-matic: Genesis-kruunut loppuvat pian" width="1200" height="184" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                            <img src="https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=5" alt="Ad-o-matic: Genesis-kruunut loppuvat pian" width="960" height="180" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
@@ -190,6 +193,7 @@ def render_interactive_dashboard_block(
                 <div class="page-h1-strip">
                     <h1 class="page-h1">{html.escape(h1_text)}</h1>
                 </div>
+                <div id="first-screen-summary-strip" class="first-screen-summary-strip" aria-live="polite"></div>
                 <div id="day-tabs" class="day-tabs"></div>
 
                 <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
@@ -206,16 +210,6 @@ def render_interactive_dashboard_block(
                     </div>
                 </div>
 
-                <div class="scroll-down-bar" style="margin-top:0; border:none; border-bottom:var(--border-heavy);">
-                    <span>Vieritä alas: tuntikohtainen hintataulukko, postinumeron siirtohintalaskuri, kuorman ajoitus ja avoin REST API</span>
-                    <div class="scroll-down-links">
-                        <a href="#tuntitaulukko">Tuntitaulukko</a>
-                        <a href="#siirtohintalaskuri">Siirtohintalaskuri</a>
-                        <a href="#optimoija">Kuorman ajoitus (36 h)</a>
-                        <a href="#avoin-api">Avoin API</a>
-                    </div>
-                </div>
-
                 <div class="svg-chart-wrapper">
                     <button type="button" id="chart-prev-day" class="chart-edge-arrow chart-edge-prev" aria-label="Edellinen päivä">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -228,9 +222,17 @@ def render_interactive_dashboard_block(
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"><polyline points="9 18 15 12 9 6"></polyline></svg>
                     </button>
                 </div>
-            </section>
 
-            <div id="first-screen-summary-strip" class="first-screen-summary-strip" aria-live="polite"></div>
+                <div class="scroll-down-bar" style="margin-top:0; border:none; border-top:var(--border-heavy);">
+                    <span>Vieritä alas: tuntikohtainen hintataulukko, postinumeron siirtohintalaskuri, kuorman ajoitus ja avoin REST API</span>
+                    <div class="scroll-down-links">
+                        <a href="#tuntitaulukko">Tuntitaulukko</a>
+                        <a href="#siirtohintalaskuri">Siirtohintalaskuri</a>
+                        <a href="#optimoija">Kuorman ajoitus (36 h)</a>
+                        <a href="#avoin-api">Avoin API</a>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <div class="below-fold-section">
@@ -506,7 +508,7 @@ def build_index_page() -> str:
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=48">
+    <link rel="stylesheet" href="styles.css?v=49">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -776,7 +778,7 @@ def build_dso_page(comp: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=48">
+    <link rel="stylesheet" href="../styles.css?v=49">
     {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/verkkoyhtiot/{slug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -937,7 +939,7 @@ def build_municipality_page(m: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=48">
+    <link rel="stylesheet" href="../styles.css?v=49">
 {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/paikkakunnat/{mslug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -977,7 +979,7 @@ def build_directory_page(title: str, lead: str, cards_html: str, canonical_path:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=48">
+    <link rel="stylesheet" href="../styles.css?v=49">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", lead, f"{SITE_URL}/{canonical_path}", "fi_FI", "FI")}
 </head>
 <body>
@@ -1017,7 +1019,7 @@ def build_guide_page(slug: str, title: str, meta_desc: str, body_html: str) -> s
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=48">
+    <link rel="stylesheet" href="../styles.css?v=49">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", meta_desc, f"{SITE_URL}/oppaat/{slug}.html", "fi_FI", "FI", og_type="article")}
     <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": title, "description": meta_desc, "url": f"{SITE_URL}/oppaat/{slug}.html", "inLanguage": "fi-FI", "author": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}, "publisher": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Spotpuls", "item": f"{SITE_URL}/"}, {"@type": "ListItem", "position": 2, "name": title, "item": f"{SITE_URL}/oppaat/{slug}.html"}]}]}, ensure_ascii=False)}
