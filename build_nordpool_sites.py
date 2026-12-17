@@ -30,8 +30,13 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 def render_header_adomatic_banner() -> str:
     return """            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
                 <div class="header-ad-card" data-aom-slot="inhouse">
-                    <a class="header-ad-body sp-inhouse-fb-link" href="https://ad-o-matic.com/#genesis-members" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis Group: First 50 Apps Only" style="padding:0; display:block; line-height:0;">
-                        <img class="sp-inhouse-fb-img" src="https://ad-o-matic.com/banners/adomatic-genesis-en.webp?v=6" alt="Ad-o-matic: Genesis Group: First 50 Apps Only" width="960" height="180" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                    <a class="header-ad-body sp-inhouse-fb-link" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic">
+                        <img class="header-ad-icon" src="https://ad-o-matic.com/icon-192.png?v=2" alt="Ad-o-matic" width="38" height="38" decoding="async">
+                        <div class="header-ad-text">
+                            <div class="header-ad-title-row"><span class="header-ad-name sp-inhouse-fb-title">Ad-o-matic</span></div>
+                            <div class="header-ad-desc sp-inhouse-fb-desc">Free cross-promotion for mobile apps and websites</div>
+                        </div>
+                        <span class="header-ad-cta">Open</span>
                     </a>
                     <div class="aom-own-banner-divider"></div>
                     <div class="aom-own-banner-footer">
@@ -40,8 +45,8 @@ def render_header_adomatic_banner() -> str:
                         </a>
                     </div>
                 </div>
-                <script async src="https://ad-o-matic.com/ad-widget.js?v=9" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-banner-size="468x60" data-rotate-seconds="25" data-theme="dark"></script>
-                <script>(function(){if(window.__spInhouseFb)return;window.__spInhouseFb=1;var items=[{href:'https://ad-o-matic.com/#genesis-members',img:'https://ad-o-matic.com/banners/adomatic-genesis-en.webp?v=6',alt:'Ad-o-matic: Genesis Group: First 50 Apps Only'},{href:'https://ad-o-matic.com/#websites',img:'https://ad-o-matic.com/banners/adomatic-web-en.webp?v=2',alt:'Ad-o-matic: Free Banner Swap for Websites'},{href:'https://ad-o-matic.com/',img:'https://ad-o-matic.com/banners/adomatic-core-en.webp?v=4',alt:'Ad-o-matic: Free cross-promotion for mobile apps'}];var i=0;setInterval(function(){if(document.visibilityState==='hidden')return;var s=document.querySelector('[data-aom-slot="inhouse"]');if(!s||s.getAttribute('data-aom-hydrated')==='1')return;i=(i+1)%items.length;var a=s.querySelector('.sp-inhouse-fb-link'),im=s.querySelector('.sp-inhouse-fb-img');if(!a||!im)return;a.href=items[i].href;im.src=items[i].img;im.alt=items[i].alt;},12000);})();</script>
+                <script async src="https://ad-o-matic.com/ad-widget.js?v=10" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-banner-size="468x60" data-rotate-seconds="25" data-theme="dark"></script>
+                <script>(function(){if(window.__spInhouseFb)return;window.__spInhouseFb=1;var items=[{href:'https://ad-o-matic.com/',title:'Ad-o-matic',desc:'Free cross-promotion for mobile apps with zero tracking'},{href:'https://ad-o-matic.com/#genesis-members',title:'Ad-o-matic · Genesis Group',desc:'Limited to the first 50 apps: permanent Genesis crown'},{href:'https://ad-o-matic.com/#websites',title:'Ad-o-matic · Websites',desc:'Add the free banner to your site via your AI agent'}];var i=0;setInterval(function(){if(document.visibilityState==='hidden')return;var s=document.querySelector('[data-aom-slot="inhouse"]');if(!s||s.getAttribute('data-aom-hydrated')==='1')return;i=(i+1)%items.length;var a=s.querySelector('.sp-inhouse-fb-link'),t=s.querySelector('.sp-inhouse-fb-title'),d=s.querySelector('.sp-inhouse-fb-desc');if(!a||!t||!d)return;a.href=items[i].href;a.title=items[i].title;t.textContent=items[i].title;d.textContent=items[i].desc;},12000);})();</script>
             </aside>"""
 
 
@@ -52,8 +57,13 @@ def render_adomatic_own_banner() -> str:
                         <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps with no tracking.</p>
                     </div>
                     <div class="aom-own-banner-card">
-                        <a class="header-ad-body" href="https://ad-o-matic.com/#genesis-members" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis Group: First 50 Apps Only" style="padding:0; display:block; line-height:0;">
-                            <img src="https://ad-o-matic.com/banners/adomatic-genesis-en.webp?v=6" alt="Ad-o-matic: Genesis Group: First 50 Apps Only" width="960" height="180" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                        <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic">
+                            <img class="header-ad-icon" src="https://ad-o-matic.com/icon-192.png?v=2" alt="Ad-o-matic" width="38" height="38" loading="lazy" decoding="async">
+                            <div class="header-ad-text">
+                                <div class="header-ad-title-row"><span class="header-ad-name">Ad-o-matic</span></div>
+                                <div class="header-ad-desc">Free cross-promotion for mobile apps and websites</div>
+                            </div>
+                            <span class="header-ad-cta">Open</span>
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
@@ -526,7 +536,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=51">
+    <link rel="stylesheet" href="/styles.css?v=52">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -754,7 +764,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <script src="/dso_data.js"></script>
     <script src="/ml_weights.js"></script>
     <script src="/nordpool_models.js"></script>
-    <script src="/app.js?v=49"></script>
+    <script src="/app.js?v=50"></script>
 </body>
 </html>
 """
@@ -819,7 +829,7 @@ def build_api_docs_page() -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=51">
+    <link rel="stylesheet" href="/styles.css?v=52">
     <script type="application/ld+json">
 {json.dumps(api_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -1387,7 +1397,7 @@ val url = "https://spotpuls.app/api/v1/shelly/FI.json?window=3"
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=51">
+    <link rel="stylesheet" href="/styles.css?v=52">
     <script type="application/ld+json">
 {json.dumps(schema_json, ensure_ascii=False, indent=2)}
     </script>

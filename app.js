@@ -4477,8 +4477,13 @@ Script.complete();`;
                             <div style="font-family:var(--mono); font-size:11px; font-weight:700; color:#ffd000; text-transform:uppercase; margin-bottom:4px;">${isFi ? 'Teitkö sovelluksen tai verkkosivun?' : 'Building an app or website?'}</div>
                             <p style="font-size:12px; color:#d4d7cd; margin:0 0 8px 0; line-height:1.45;">${isFi ? 'Hanki ilmaista mainostilaa sovelluksellesi tai verkkosivullesi muissa palveluissa ilman seurantaa.' : 'Get free cross-promotion space for your app or website across verified services with no tracking.'}</p>
                             <div class="header-ad-card">
-                                <a class="header-ad-body" href="${isFi ? 'https://ad-o-matic.com/fi/' : 'https://ad-o-matic.com/'}" target="_blank" rel="noopener sponsored" title="Ad-o-matic" style="padding:0; display:block; line-height:0;">
-                                    <img src="${isFi ? 'https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=4' : 'https://ad-o-matic.com/banners/adomatic-core-en.webp?v=4'}" alt="Ad-o-matic" width="960" height="180" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                                <a class="header-ad-body" href="${isFi ? 'https://ad-o-matic.com/fi/' : 'https://ad-o-matic.com/'}" target="_blank" rel="noopener sponsored" title="Ad-o-matic">
+                                    <img class="header-ad-icon" src="https://ad-o-matic.com/icon-192.png?v=2" alt="Ad-o-matic" width="38" height="38" loading="lazy" decoding="async">
+                                    <div class="header-ad-text">
+                                        <div class="header-ad-title-row"><span class="header-ad-name">Ad-o-matic</span></div>
+                                        <div class="header-ad-desc">${isFi ? 'Ilmainen ristiinmainonta sovelluksille ja verkkosivuille' : 'Free cross-promotion for mobile apps and websites'}</div>
+                                    </div>
+                                    <span class="header-ad-cta">${isFi ? 'Avaa' : 'Open'}</span>
                                 </a>
                                 <div class="aom-own-banner-divider"></div>
                                 <div class="aom-own-banner-footer">

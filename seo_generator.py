@@ -93,8 +93,13 @@ def render_header(prefix: str = "", transfer_val: float | None = None) -> str:
 def render_header_adomatic_banner(prefix: str = "") -> str:
     return f"""            <aside class="header-ad-slot" aria-label="Mainos: Ad-o-matic">
                 <div class="header-ad-card" data-aom-slot="inhouse">
-                    <a class="header-ad-body sp-inhouse-fb-link" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis-ryhmä: 50 ensimmäistä sovellusta" style="padding:0; display:block; line-height:0;">
-                        <img class="sp-inhouse-fb-img" src="https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=6" alt="Ad-o-matic: Genesis-ryhmä: 50 ensimmäistä sovellusta" width="960" height="180" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                    <a class="header-ad-body sp-inhouse-fb-link" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic">
+                        <img class="header-ad-icon" src="https://ad-o-matic.com/icon-192.png?v=2" alt="Ad-o-matic" width="38" height="38" decoding="async">
+                        <div class="header-ad-text">
+                            <div class="header-ad-title-row"><span class="header-ad-name sp-inhouse-fb-title">Ad-o-matic</span></div>
+                            <div class="header-ad-desc sp-inhouse-fb-desc">Ilmainen ristiinmainonta mobiilisovelluksille ja verkkosivuille</div>
+                        </div>
+                        <span class="header-ad-cta">Avaa</span>
                     </a>
                     <div class="aom-own-banner-divider"></div>
                     <div class="aom-own-banner-footer">
@@ -103,8 +108,8 @@ def render_header_adomatic_banner(prefix: str = "") -> str:
                         </a>
                     </div>
                 </div>
-                <script async src="https://ad-o-matic.com/ad-widget.js?v=9" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-banner-size="468x60" data-rotate-seconds="25" data-theme="dark" data-lang="fi"></script>
-                <script>(function(){{if(window.__spInhouseFb)return;window.__spInhouseFb=1;var items=[{{href:'https://ad-o-matic.com/fi/',img:'https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=6',alt:'Ad-o-matic: Genesis-ryhmä: 50 ensimmäistä sovellusta'}},{{href:'https://ad-o-matic.com/fi/#websites',img:'https://ad-o-matic.com/banners/adomatic-web-fi.webp?v=2',alt:'Ad-o-matic: Ilmainen banneri verkkosivullesi'}},{{href:'https://ad-o-matic.com/fi/',img:'https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=4',alt:'Ad-o-matic: Ilmainen ristiinmainonta sovelluksille'}}];var i=0;setInterval(function(){{if(document.visibilityState==='hidden')return;var s=document.querySelector('[data-aom-slot="inhouse"]');if(!s||s.getAttribute('data-aom-hydrated')==='1')return;i=(i+1)%items.length;var a=s.querySelector('.sp-inhouse-fb-link'),im=s.querySelector('.sp-inhouse-fb-img');if(!a||!im)return;a.href=items[i].href;im.src=items[i].img;im.alt=items[i].alt;}},12000);}})();</script>
+                <script async src="https://ad-o-matic.com/ad-widget.js?v=10" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-banner-size="468x60" data-rotate-seconds="25" data-theme="dark" data-lang="fi"></script>
+                <script>(function(){{if(window.__spInhouseFb)return;window.__spInhouseFb=1;var items=[{{href:'https://ad-o-matic.com/fi/',title:'Ad-o-matic',desc:'Ilmainen ristiinmainonta mobiilisovelluksille ilman seurantaa'}},{{href:'https://ad-o-matic.com/fi/#genesis-members',title:'Ad-o-matic · Genesis-ryhmä',desc:'Avoinna vain 50 ensimmäiselle sovellukselle: pysyvä kruunu'}},{{href:'https://ad-o-matic.com/fi/#websites',title:'Ad-o-matic · Verkkosivuille',desc:'Ilmainen banneri verkkosivullesi tekoälyagentilla ilman lomakkeita'}}];var i=0;setInterval(function(){{if(document.visibilityState==='hidden')return;var s=document.querySelector('[data-aom-slot="inhouse"]');if(!s||s.getAttribute('data-aom-hydrated')==='1')return;i=(i+1)%items.length;var a=s.querySelector('.sp-inhouse-fb-link'),t=s.querySelector('.sp-inhouse-fb-title'),d=s.querySelector('.sp-inhouse-fb-desc');if(!a||!t||!d)return;a.href=items[i].href;a.title=items[i].title;t.textContent=items[i].title;d.textContent=items[i].desc;}},12000);}})();</script>
             </aside>"""
 
 
@@ -115,8 +120,13 @@ def render_adomatic_own_banner(prefix: str = "") -> str:
                         <p class="aom-own-banner-copy"><strong>Teitkö mobiilisovelluksen?</strong> Saat ilmaista mainostilaa sovelluksellesi muissa sovelluksissa ilman seurantaa.</p>
                     </div>
                     <div class="aom-own-banner-card">
-                        <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis-ryhmä: 50 ensimmäistä sovellusta" style="padding:0; display:block; line-height:0;">
-                            <img src="https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=6" alt="Ad-o-matic: Genesis-ryhmä: 50 ensimmäistä sovellusta" width="960" height="180" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                        <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic">
+                            <img class="header-ad-icon" src="https://ad-o-matic.com/icon-192.png?v=2" alt="Ad-o-matic" width="38" height="38" loading="lazy" decoding="async">
+                            <div class="header-ad-text">
+                                <div class="header-ad-title-row"><span class="header-ad-name">Ad-o-matic</span></div>
+                                <div class="header-ad-desc">Ilmainen ristiinmainonta sovelluksille ja verkkosivuille</div>
+                            </div>
+                            <span class="header-ad-cta">Avaa</span>
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
@@ -505,7 +515,7 @@ def build_index_page() -> str:
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=51">
+    <link rel="stylesheet" href="styles.css?v=52">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -577,7 +587,7 @@ def build_index_page() -> str:
     <script src="dso_data.js"></script>
     <script src="ml_weights.js"></script>
     <script src="nordpool_models.js"></script>
-    <script src="app.js?v=49"></script>
+    <script src="app.js?v=50"></script>
 </body>
 </html>
 """
@@ -775,7 +785,7 @@ def build_dso_page(comp: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=51">
+    <link rel="stylesheet" href="../styles.css?v=52">
     {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/verkkoyhtiot/{slug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -805,7 +815,7 @@ def build_dso_page(comp: dict) -> str:
     <script src="../dso_data.js"></script>
     <script src="../ml_weights.js"></script>
     <script src="../nordpool_models.js"></script>
-    <script src="../app.js?v=49"></script>
+    <script src="../app.js?v=50"></script>
 </body>
 </html>
 """
@@ -936,7 +946,7 @@ def build_municipality_page(m: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=51">
+    <link rel="stylesheet" href="../styles.css?v=52">
 {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/paikkakunnat/{mslug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -955,7 +965,7 @@ def build_municipality_page(m: dict) -> str:
     <script src="../dso_data.js"></script>
     <script src="../ml_weights.js"></script>
     <script src="../nordpool_models.js"></script>
-    <script src="../app.js?v=49"></script>
+    <script src="../app.js?v=50"></script>
 </body>
 </html>
 """
@@ -976,7 +986,7 @@ def build_directory_page(title: str, lead: str, cards_html: str, canonical_path:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=51">
+    <link rel="stylesheet" href="../styles.css?v=52">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", lead, f"{SITE_URL}/{canonical_path}", "fi_FI", "FI")}
 </head>
 <body>
@@ -1016,7 +1026,7 @@ def build_guide_page(slug: str, title: str, meta_desc: str, body_html: str) -> s
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=51">
+    <link rel="stylesheet" href="../styles.css?v=52">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", meta_desc, f"{SITE_URL}/oppaat/{slug}.html", "fi_FI", "FI", og_type="article")}
     <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": title, "description": meta_desc, "url": f"{SITE_URL}/oppaat/{slug}.html", "inLanguage": "fi-FI", "author": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}, "publisher": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Spotpuls", "item": f"{SITE_URL}/"}, {"@type": "ListItem", "position": 2, "name": title, "item": f"{SITE_URL}/oppaat/{slug}.html"}]}]}, ensure_ascii=False)}

@@ -2186,9 +2186,13 @@ a:hover {
 
 .header-ad-card,
 .aom-own-banner-card {
-    background: #10151f;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+    background-color: #151920;
+    background-image: linear-gradient(90deg, rgba(8, 11, 16, 0.44) 0%, rgba(12, 16, 23, 0.24) 50%, rgba(8, 11, 16, 0.48) 100%), url('https://ad-o-matic.com/steel-bg.webp?v=2');
+    background-size: 100% 100%, 760px auto;
+    background-position: center center, center 48%;
+    background-repeat: no-repeat, repeat-x;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.46), 0 4px 14px rgba(0, 0, 0, 0.34);
     border-radius: 8px !important;
     overflow: hidden;
     transition: border-color 0.15s ease, filter 0.15s ease;
@@ -2198,6 +2202,7 @@ a:hover {
 .header-ad-card[data-aom-hydrated="1"],
 .aom-own-banner-card[data-aom-hydrated="1"] {
     background: transparent;
+    background-image: none;
     border: none;
     box-shadow: none;
 }
@@ -2208,7 +2213,7 @@ a:hover {
 }
 
 .header-ad-card:hover {
-    border-color: #4b5563;
+    border-color: rgba(255, 255, 255, 0.34);
     filter: brightness(1.04);
 }
 
@@ -2224,17 +2229,41 @@ a:hover {
 .header-ad-body {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 8px;
+    gap: 10px;
+    padding: 8px 10px;
+    height: 54px;
+    min-height: 54px;
+    max-height: 54px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .header-ad-icon {
-    width: 26px;
-    height: 26px;
-    border-radius: 5px !important;
+    width: 38px;
+    height: 38px;
+    border-radius: 22% !important;
+    background: #ffffff;
+    object-fit: contain;
+    padding: 3px;
+    box-sizing: border-box;
     flex-shrink: 0;
     display: block;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+}
+
+.header-ad-crown-tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 22% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(12, 16, 24, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.36);
+    flex-shrink: 0;
+    box-sizing: border-box;
 }
 
 .header-ad-text {
@@ -2245,8 +2274,8 @@ a:hover {
 .header-ad-title-row {
     display: flex;
     align-items: center;
-    gap: 4px;
-    line-height: 1.1;
+    gap: 5px;
+    line-height: 1.25;
 }
 
 .header-ad-badge {
@@ -2263,47 +2292,57 @@ a:hover {
 }
 
 .header-ad-name {
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 600;
     color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .header-ad-desc {
-    font-size: 9px;
-    color: #9aa3ae;
-    line-height: 1.2;
-    margin-top: 2px;
+    font-size: 11px;
+    color: #e2e8f0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
+    line-height: 1.3;
+    margin-top: 1px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .header-ad-cta {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #f8fafc;
+    color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(0, 0, 0, 0.34);
     border-radius: 999px !important;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 4px 10px;
-    line-height: 1;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 5px 13px;
+    line-height: 1.2;
     flex-shrink: 0;
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 
-.header-ad-card .aom-own-banner-divider {
-    background: rgba(255, 255, 255, 0.16);
+.header-ad-card .aom-own-banner-divider,
+.aom-own-banner-card .aom-own-banner-divider {
+    background: rgba(255, 255, 255, 0.24);
 }
 
-.header-ad-card .aom-own-banner-footer {
-    padding: 3px 10px 4px;
+.header-ad-card .aom-own-banner-footer,
+.aom-own-banner-card .aom-own-banner-footer {
+    height: 17px;
+    min-height: 17px;
+    max-height: 17px;
+    box-sizing: border-box;
+    padding: 0 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #10151f;
+    background: rgba(8, 11, 16, 0.62);
     line-height: 1;
 }
 
