@@ -64,7 +64,7 @@ def render_header(prefix: str = "", transfer_val: float | None = None) -> str:
             <div class="header-main">
                 <a href="{prefix}index.html" class="brand-link">
                     <span class="brand-title"><img src="{prefix}favicon.svg?v=37" alt="" width="24" height="24" style="vertical-align:-5px; margin-right:8px;">Spotpuls</span>
-                    <span class="brand-subtitle">Pörssisähkön spot-hinta, itseoppiva 7 vrk ennuste ja siirtohinta postinumerolla</span>
+                    <span class="brand-subtitle">Pörssisähkö &amp; 7 vrk ennuste</span>
                 </a>
                 <div class="header-right">
                     <nav class="main-nav" aria-label="Päävalikko">
@@ -203,17 +203,14 @@ def render_interactive_dashboard_block(
                 <div id="first-screen-summary-strip" class="first-screen-summary-strip" aria-live="polite"></div>
                 <div id="day-tabs" class="day-tabs"></div>
 
-                <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
-                    <div id="chart-readout-strip" class="chart-readout-strip" style="margin-bottom:8px;">
-                        Vie hiiri tuntipylvään päälle nähdäksesi tunnin hinnan ja todennäköisen vaihteluvälin.
-                    </div>
+                <div class="panel-body" style="padding:7px 12px; border-bottom:var(--border-heavy);">
+                    <div id="chart-readout-strip" class="chart-readout-strip" style="margin-bottom:5px;">—</div>
 
-                    <div class="chart-legend" style="padding-top:4px;">
-                        <span class="legend-item"><span class="legend-swatch" style="background:#009e3d;"></span> Edullinen (&lt; 3 snt/kWh)</span>
-                        <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> Normaali (3–8 snt/kWh)</span>
-                        <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> Korkea (&gt; 8 snt/kWh)</span>
-                        <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> Ennusteen vaihteluväli (min–max snt/kWh)</span>
-                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">Pörssisähkön tuntihinta ja 7 vrk ennuste</span>
+                    <div class="chart-legend" style="padding-top:2px;">
+                        <span class="legend-item"><span class="legend-swatch" style="background:#009e3d;"></span> &lt; 3 snt</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> 3–8</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> &gt; 8 snt</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> Ennuste</span>
                     </div>
                 </div>
 
@@ -231,7 +228,6 @@ def render_interactive_dashboard_block(
                 </div>
 
                 <div class="scroll-down-bar" style="margin-top:0; border:none; border-top:var(--border-heavy);">
-                    <span>Vieritä alas: tuntikohtainen hintataulukko, postinumeron siirtohintalaskuri, kuorman ajoitus ja avoin REST API</span>
                     <div class="scroll-down-links">
                         <a href="#tuntitaulukko">Tuntitaulukko</a>
                         <a href="#siirtohintalaskuri">Siirtohintalaskuri</a>
@@ -515,7 +511,7 @@ def build_index_page() -> str:
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=52">
+    <link rel="stylesheet" href="styles.css?v=53">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -587,7 +583,7 @@ def build_index_page() -> str:
     <script src="dso_data.js"></script>
     <script src="ml_weights.js"></script>
     <script src="nordpool_models.js"></script>
-    <script src="app.js?v=50"></script>
+    <script src="app.js?v=51"></script>
 </body>
 </html>
 """
@@ -785,7 +781,7 @@ def build_dso_page(comp: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=52">
+    <link rel="stylesheet" href="../styles.css?v=53">
     {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/verkkoyhtiot/{slug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -815,7 +811,7 @@ def build_dso_page(comp: dict) -> str:
     <script src="../dso_data.js"></script>
     <script src="../ml_weights.js"></script>
     <script src="../nordpool_models.js"></script>
-    <script src="../app.js?v=50"></script>
+    <script src="../app.js?v=51"></script>
 </body>
 </html>
 """
@@ -946,7 +942,7 @@ def build_municipality_page(m: dict) -> str:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=52">
+    <link rel="stylesheet" href="../styles.css?v=53">
 {render_seo_ai_head_tags(page_title, page_desc, f"{SITE_URL}/paikkakunnat/{mslug}.html", "fi_FI", "FI")}
     <script type="application/ld+json">
 {schema_json}
@@ -965,7 +961,7 @@ def build_municipality_page(m: dict) -> str:
     <script src="../dso_data.js"></script>
     <script src="../ml_weights.js"></script>
     <script src="../nordpool_models.js"></script>
-    <script src="../app.js?v=50"></script>
+    <script src="../app.js?v=51"></script>
 </body>
 </html>
 """
@@ -986,7 +982,7 @@ def build_directory_page(title: str, lead: str, cards_html: str, canonical_path:
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=52">
+    <link rel="stylesheet" href="../styles.css?v=53">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", lead, f"{SITE_URL}/{canonical_path}", "fi_FI", "FI")}
 </head>
 <body>
@@ -1026,7 +1022,7 @@ def build_guide_page(slug: str, title: str, meta_desc: str, body_html: str) -> s
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=52">
+    <link rel="stylesheet" href="../styles.css?v=53">
 {render_seo_ai_head_tags(f"{title} | Spotpuls", meta_desc, f"{SITE_URL}/oppaat/{slug}.html", "fi_FI", "FI", og_type="article")}
     <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": title, "description": meta_desc, "url": f"{SITE_URL}/oppaat/{slug}.html", "inLanguage": "fi-FI", "author": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}, "publisher": {"@type": "Organization", "name": "Spotpuls", "url": SITE_URL}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Spotpuls", "item": f"{SITE_URL}/"}, {"@type": "ListItem", "position": 2, "name": title, "item": f"{SITE_URL}/oppaat/{slug}.html"}]}]}, ensure_ascii=False)}

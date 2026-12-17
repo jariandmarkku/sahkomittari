@@ -536,7 +536,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=52">
+    <link rel="stylesheet" href="/styles.css?v=53">
     <script type="application/ld+json">
 {json.dumps(full_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -584,17 +584,14 @@ def build_country_page(cid: str, loc: dict) -> str:
                 <div id="first-screen-summary-strip" class="first-screen-summary-strip" aria-live="polite"></div>
                 <div id="day-tabs" class="day-tabs"></div>
 
-                <div class="panel-body" style="padding:10px 14px; border-bottom:var(--border-heavy);">
-                    <div id="chart-readout-strip" class="chart-readout-strip" style="margin-bottom:8px;">
-                        {html.escape(loc['hoverHint'])}
-                    </div>
+                <div class="panel-body" style="padding:7px 12px; border-bottom:var(--border-heavy);">
+                    <div id="chart-readout-strip" class="chart-readout-strip" style="margin-bottom:5px;">—</div>
 
-                    <div class="chart-legend" style="padding-top:4px;">
+                    <div class="chart-legend" style="padding-top:2px;">
                         <span class="legend-item"><span class="legend-swatch" style="background:#009e3d;"></span> {html.escape(loc['tierCheap'])}</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#0038ff;"></span> {html.escape(loc['tierNorm'])}</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ff3b00;"></span> {html.escape(loc['tierHigh'])}</span>
                         <span class="legend-item"><span class="legend-swatch" style="background:#ffd000;"></span> {html.escape(loc['legendRange'])}</span>
-                        <span id="chart-view-title" style="font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; margin-left:auto;">{html.escape(loc['chartTitle'])}</span>
                     </div>
                 </div>
 
@@ -612,7 +609,6 @@ def build_country_page(cid: str, loc: dict) -> str:
                 </div>
 
                 <div class="scroll-down-bar" style="margin-top:0; border:none; border-top:var(--border-heavy);">
-                    <span>{html.escape(loc['scrollDownText'])}</span>
                     <div class="scroll-down-links">
                         <a href="#tuntitaulukko">{html.escape(loc['navTable'])}</a>
                         <a href="#siirtohintalaskuri">{html.escape(loc['navTransfer'])}</a>
@@ -764,7 +760,7 @@ def build_country_page(cid: str, loc: dict) -> str:
     <script src="/dso_data.js"></script>
     <script src="/ml_weights.js"></script>
     <script src="/nordpool_models.js"></script>
-    <script src="/app.js?v=50"></script>
+    <script src="/app.js?v=51"></script>
 </body>
 </html>
 """
@@ -829,7 +825,7 @@ def build_api_docs_page() -> str:
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=52">
+    <link rel="stylesheet" href="/styles.css?v=53">
     <script type="application/ld+json">
 {json.dumps(api_schema, ensure_ascii=False, indent=2)}
     </script>
@@ -1397,7 +1393,7 @@ val url = "https://spotpuls.app/api/v1/shelly/FI.json?window=3"
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=52">
+    <link rel="stylesheet" href="/styles.css?v=53">
     <script type="application/ld+json">
 {json.dumps(schema_json, ensure_ascii=False, indent=2)}
     </script>

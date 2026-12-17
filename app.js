@@ -2946,29 +2946,24 @@
         const tabsEl = document.getElementById('day-tabs');
         if (!tabsEl) return;
 
-        // 7 vuorokauden matriisipainikkeet (pelkkä pörssisähkön spot-hinta ja vaihteluväli / ohjelman ennuste)
+        // 7 vuorokauden matriisipainikkeet (kompakti päivä + keskihinta, ennustepäiville vaihteluväli)
         let tabsHtml = '';
         for (const d of state.daysList) {
             const enr = d.items.map(s => ({ slot: s, br: calculateHourBreakdown(s) }));
             const avgSpot = enr.reduce((a, b) => a + b.br.spotCents, 0) / enr.length;
             const avgMinSpot = enr.reduce((a, b) => a + b.br.minSpotCents, 0) / enr.length;
             const avgMaxSpot = enr.reduce((a, b) => a + b.br.maxSpotCents, 0) / enr.length;
-            const avgPredSpot = enr.reduce((a, b) => a + b.br.predictedSpotCents, 0) / enr.length;
             const priceLabel = d.hasForecast
                 ? `~${formatNum(avgSpot, 2)} ${UNIT_SHORT}`
                 : `${formatNum(avgSpot, 2)} ${UNIT_SHORT}`;
-            const metaLabel = d.hasForecast
-                ? `${formatNum(avgMinSpot, 1)}–${formatNum(avgMaxSpot, 1)} ${UNIT_SHORT}`
-                : `${PRED_SHORT_LABEL}: ${formatNum(avgPredSpot, 2)} ${UNIT_SHORT}`;
-            const pubTabHtml = d.hasForecast
-                ? `<span class="day-tab-pub">${getPricePublishTimeText(d.dateKey, true)}</span>`
+            const metaHtml = d.hasForecast
+                ? `<span class="day-tab-meta">${formatNum(avgMinSpot, 1)}–${formatNum(avgMaxSpot, 1)} ${UNIT_SHORT}</span>`
                 : '';
             tabsHtml += `
                 <button type="button" class="day-tab ${state.selectedDayIndex === d.index ? 'active' : ''}" data-day-idx="${d.index}">
                     <span class="day-tab-name" translate="no">${d.shortLabel}</span>
                     <span class="day-tab-price" translate="no">${priceLabel}</span>
-                    <span class="day-tab-meta">${metaLabel}</span>
-                    ${pubTabHtml}
+                    ${metaHtml}
                 </button>
             `;
         }
@@ -2976,7 +2971,6 @@
             <button type="button" class="day-tab ${state.selectedDayIndex === -1 ? 'active' : ''}" data-day-idx="-1">
                 <span class="day-tab-name" translate="no">7 d</span>
                 <span class="day-tab-price" translate="no">168 h</span>
-                <span class="day-tab-meta">${RANGE_LABEL}</span>
             </button>
         `;
         tabsEl.innerHTML = tabsHtml;
@@ -3043,18 +3037,45 @@
         chartContainer.setAttribute('translate', 'no');
         chartContainer.innerHTML = buildSvgChart(activeItems, isWeekView, allWeekItems);
 
-        // Täytetään kaavion alapuolella oleva koosterivi: Kuluvan tunnin hinta, Päivän halvin hinta ja Päivän kallein hinta
+        // Kompakti koosterivi: Nyt, Halvin ja Kallein (ilman turhia selitetekstejä)
         const summaryStripEl = document.getElementById('first-screen-summary-strip');
         if (summaryStripEl && activeItems.length > 0) {
-            const lblNow = SUM_NOW_TITLE;
-            const lblMin = SUM_MIN_TITLE;
-            const lblMax = SUM_MAX_TITLE;
-            const lblAt = AT_CLOCK_WORD ? `${AT_CLOCK_WORD} ` : '';
+            const shortKpiByLang = {
+                fi: ['NYT', 'HALVIN', 'KALLEIN'],
+                en: ['NOW', 'LOW', 'HIGH'],
+                gb: ['NOW', 'LOW', 'HIGH'],
+                ie: ['NOW', 'LOW', 'HIGH'],
+                se: ['NU', 'LÄGST', 'HÖGST'],
+                no: ['NÅ', 'LAVEST', 'HØYEST'],
+                dk: ['NU', 'LAVEST', 'HØJEST'],
+                ee: ['PRAEGU', 'ODAVAIM', 'KALLEIM'],
+                lv: ['TAGAD', 'MIN', 'MAX'],
+                lt: ['DABAR', 'MIN', 'MAX'],
+                de: ['JETZT', 'TIEF', 'HOCH'],
+                at: ['JETZT', 'TIEF', 'HOCH'],
+                ch: ['JETZT', 'TIEF', 'HOCH'],
+                nl: ['NU', 'LAAGST', 'HOOGST'],
+                be: ['NU', 'LAAGST', 'HOOGST'],
+                fr: ['ACTUEL', 'MIN', 'MAX'],
+                es: ['AHORA', 'MÍN', 'MÁX'],
+                pt: ['AGORA', 'MÍN', 'MÁX'],
+                it: ['ORA', 'MIN', 'MAX'],
+                pl: ['TERAZ', 'MIN', 'MAX'],
+                cz: ['TEĎ', 'MIN', 'MAX'],
+                sk: ['TERAZ', 'MIN', 'MAX'],
+                hu: ['MOST', 'MIN', 'MAX'],
+                ro: ['ACUM', 'MIN', 'MAX'],
+                bg: ['СЕГА', 'МИН', 'МАКС'],
+                si: ['ZDAJ', 'MIN', 'MAX'],
+                hr: ['SADA', 'MIN', 'MAX'],
+                gr: ['ΤΩΡΑ', 'MIN', 'MAX']
+            };
+            const [lblNow, lblMin, lblMax] = shortKpiByLang[COUNTRY_ID] || shortKpiByLang.en;
             const nowMs = Math.floor(Date.now() / 3600000) * 3600000;
             const currentSlotRaw = state.series.find(s => s.epochMs === nowMs) || state.series[0];
             const currentBr = currentSlotRaw ? calculateHourBreakdown(currentSlotRaw) : activeItems[0].br;
             const curH = currentSlotRaw ? currentSlotRaw.hour : activeItems[0].slot.hour;
-            const curWindow = `${lblAt}${String(curH).padStart(2, '0')}:00–${String((curH + 1) % 24).padStart(2, '0')}:00`;
+            const curWindow = `${String(curH).padStart(2, '0')}:00–${String((curH + 1) % 24).padStart(2, '0')}:00`;
 
             const minObj = activeItems.reduce((a, b) => (b.br.spotCents < a.br.spotCents ? b : a), activeItems[0]);
             const maxObj = activeItems.reduce((a, b) => (b.br.spotCents > a.br.spotCents ? b : a), activeItems[0]);
@@ -3065,37 +3086,27 @@
             const maxDayPrefix = isWeekView && maxObj.slot.dayShort ? `${maxObj.slot.dayShort} ` : '';
 
             const minValText = minObj.slot.isForecast
-                ? `${APPROX_PREFIX}${formatNum(minObj.br.spotCents, 2)} ${UNIT_LABEL}`
+                ? `~${formatNum(minObj.br.spotCents, 2)} ${UNIT_LABEL}`
                 : `${formatNum(minObj.br.spotCents, 2)} ${UNIT_LABEL}`;
             const maxValText = maxObj.slot.isForecast
-                ? `${APPROX_PREFIX}${formatNum(maxObj.br.spotCents, 2)} ${UNIT_LABEL}`
+                ? `~${formatNum(maxObj.br.spotCents, 2)} ${UNIT_LABEL}`
                 : `${formatNum(maxObj.br.spotCents, 2)} ${UNIT_LABEL}`;
-
-            const curPredSub = (currentSlotRaw && !currentSlotRaw.isForecast)
-                ? ` · ${PRED_WAS_LABEL}: ${formatNum(currentBr.predictedSpotCents, 2)} ${UNIT_SHORT}`
-                : (currentSlotRaw && currentSlotRaw.isForecast ? ` · ${getPricePublishTimeText(currentSlotRaw.dateKey, false)}` : '');
-            const minRangeSub = minObj.slot.isForecast
-                ? ` · ${RANGE_LABEL}: ${formatNum(minObj.br.minSpotCents, 2)}–${formatNum(minObj.br.maxSpotCents, 2)} ${UNIT_SHORT} · ${getPricePublishTimeText(minObj.slot.dateKey, false)}`
-                : ` · ${PRED_WAS_LABEL}: ${formatNum(minObj.br.predictedSpotCents, 2)} ${UNIT_SHORT}`;
-            const maxRangeSub = maxObj.slot.isForecast
-                ? ` · ${RANGE_LABEL}: ${formatNum(maxObj.br.minSpotCents, 2)}–${formatNum(maxObj.br.maxSpotCents, 2)} ${UNIT_SHORT} · ${getPricePublishTimeText(maxObj.slot.dateKey, false)}`
-                : ` · ${PRED_WAS_LABEL}: ${formatNum(maxObj.br.predictedSpotCents, 2)} ${UNIT_SHORT}`;
 
             summaryStripEl.innerHTML = `
                 <div class="summary-metric-col">
-                    <span class="summary-metric-kicker">${lblNow} (${state.activeZone})</span>
+                    <span class="summary-metric-kicker">${lblNow}</span>
                     <div class="summary-metric-value" translate="no">${formatNum(currentBr.spotCents, 2)} <span style="font-size:15px;">${UNIT_LABEL}</span></div>
-                    <span class="summary-metric-sub">${curWindow}<span class="summary-metric-extra">${curPredSub}</span></span>
+                    <span class="summary-metric-sub">${curWindow}</span>
                 </div>
                 <div class="summary-metric-col">
-                    <span class="summary-metric-kicker">${lblMin} (${minObj.slot.dayShort || ''})</span>
+                    <span class="summary-metric-kicker">${lblMin}</span>
                     <div class="summary-metric-value" translate="no" style="color:#008a36;">${minValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
-                    <span class="summary-metric-sub">${minDayPrefix}${lblAt}${String(minH).padStart(2, '0')}:00–${String((minH + 1) % 24).padStart(2, '0')}:00<span class="summary-metric-extra">${minRangeSub}</span></span>
+                    <span class="summary-metric-sub">${minDayPrefix}${String(minH).padStart(2, '0')}:00–${String((minH + 1) % 24).padStart(2, '0')}:00</span>
                 </div>
                 <div class="summary-metric-col">
-                    <span class="summary-metric-kicker">${lblMax} (${maxObj.slot.dayShort || ''})</span>
+                    <span class="summary-metric-kicker">${lblMax}</span>
                     <div class="summary-metric-value" translate="no" style="color:#d92b00;">${maxValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
-                    <span class="summary-metric-sub">${maxDayPrefix}${lblAt}${String(maxH).padStart(2, '0')}:00–${String((maxH + 1) % 24).padStart(2, '0')}:00<span class="summary-metric-extra">${maxRangeSub}</span></span>
+                    <span class="summary-metric-sub">${maxDayPrefix}${String(maxH).padStart(2, '0')}:00–${String((maxH + 1) % 24).padStart(2, '0')}:00</span>
                 </div>
             `;
         }
@@ -3104,7 +3115,6 @@
             if (!xObj || !readoutEl) return;
             const dayPrefix = xObj.slot.dayShort ? `${xObj.slot.dayShort} ` : '';
             const timeRange = `${String(xObj.slot.hour).padStart(2, '0')}:00–${String((xObj.slot.hour + 1) % 24).padStart(2, '0')}:00`;
-            const probPct = xObj.slot.probabilityPct !== undefined ? xObj.slot.probabilityPct : (xObj.slot.isForecast ? 82 : 100);
 
             if (isMobileViewport()) {
                 readoutEl.classList.toggle('is-pinned', Boolean(isPinned));
@@ -3114,16 +3124,15 @@
                     ? `<button type="button" class="readout-m-reset" aria-label="${resetAriaLbl}">×</button>`
                     : '';
                 if (xObj.slot.isForecast) {
-                    const pubShort = getPricePublishTimeText(xObj.slot.dateKey, true);
                     readoutEl.innerHTML = `
                         <div class="readout-m-row1">
                             <span class="readout-m-time">${dayPrefix}${timeRange}</span>
                             <span class="readout-m-right">
-                                <span class="readout-m-price">${APPROX_PREFIX}${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</span>
+                                <span class="readout-m-price">~${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</span>
+                                <span class="readout-m-range">${formatNum(xObj.br.minSpotCents, 1)}–${formatNum(xObj.br.maxSpotCents, 1)}</span>
                                 ${resetBtnHtml}
                             </span>
                         </div>
-                        <div class="readout-m-row2">${RANGE_LABEL}: <strong>${formatNum(xObj.br.minSpotCents, 2)}–${formatNum(xObj.br.maxSpotCents, 2)} ${UNIT_SHORT}</strong> (${probPct} %) · ${pubShort}</div>
                     `;
                 } else {
                     readoutEl.innerHTML = `
@@ -3134,7 +3143,6 @@
                                 ${resetBtnHtml}
                             </span>
                         </div>
-                        <div class="readout-m-row2">${FIXED_LABEL} · ${PRED_SHORT_LABEL}: <strong>${formatNum(xObj.br.predictedSpotCents, 2)} ${UNIT_SHORT}</strong> (${formatNum(xObj.br.predictedMinSpotCents, 2)}–${formatNum(xObj.br.predictedMaxSpotCents, 2)})</div>
                     `;
                 }
                 const resetBtn = readoutEl.querySelector('.readout-m-reset');
@@ -3151,18 +3159,15 @@
             readoutEl.classList.remove('is-pinned');
             readoutEl.dataset.pinnedEpoch = '';
             if (xObj.slot.isForecast) {
-                const pubInfo = getPricePublishTimeText(xObj.slot.dateKey, false);
                 readoutEl.innerHTML = `
                     <span><strong>${dayPrefix}${timeRange}</strong></span>
-                    <span><strong>${APPROX_PREFIX}${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</strong></span>
-                    <span>${RANGE_LABEL}: <strong style="text-decoration:underline;">${formatNum(xObj.br.minSpotCents, 2)} – ${formatNum(xObj.br.maxSpotCents, 2)} ${UNIT_LABEL}</strong> (${PROB_LABEL} <strong>${probPct} %</strong>)</span>
-                    <span><strong>${pubInfo}</strong></span>
+                    <span><strong>~${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</strong></span>
+                    <span>${formatNum(xObj.br.minSpotCents, 2)}–${formatNum(xObj.br.maxSpotCents, 2)} ${UNIT_SHORT}</span>
                 `;
             } else {
                 readoutEl.innerHTML = `
                     <span><strong>${dayPrefix}${timeRange}</strong></span>
-                    <span><strong>${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</strong> (${FIXED_LABEL})</span>
-                    <span>${PRED_WAS_LABEL}: <strong>${formatNum(xObj.br.predictedSpotCents, 2)} ${UNIT_LABEL}</strong> (${formatNum(xObj.br.predictedMinSpotCents, 2)}–${formatNum(xObj.br.predictedMaxSpotCents, 2)} ${UNIT_SHORT})</span>
+                    <span><strong>${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</strong></span>
                 `;
             }
         }
@@ -3170,31 +3175,23 @@
         function showFloatingTooltipAt(xObj, clientX, clientY) {
             if (!floatingTooltip || !xObj) return;
             if (isMobileViewport()) {
-                // Mobiilissa tunnin tiedot näytetään suoraan kaavion yläpuolisessa kiinteässä lukemapaneelissa,
-                // jotta kelluva laatikko ei koskaan peitä kaavion hintahuippuja
                 floatingTooltip.classList.remove('visible');
                 floatingTooltip.dataset.activeEpoch = '';
                 return;
             }
             const dayPrefix = xObj.slot.dayShort ? `${xObj.slot.dayShort} ` : '';
             const timeRange = `${String(xObj.slot.hour).padStart(2, '0')}:00–${String((xObj.slot.hour + 1) % 24).padStart(2, '0')}:00`;
-            const probPct = xObj.slot.probabilityPct !== undefined ? xObj.slot.probabilityPct : (xObj.slot.isForecast ? 82 : 100);
 
             if (xObj.slot.isForecast) {
-                const pubInfo = getPricePublishTimeText(xObj.slot.dateKey, false);
                 floatingTooltip.innerHTML = `
                     <div class="tooltip-time">${dayPrefix}${timeRange}</div>
-                    <div class="tooltip-price-main">${APPROX_PREFIX}${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</div>
-                    <div class="tooltip-range-line">${RANGE_LABEL}: <strong>${formatNum(xObj.br.minSpotCents, 2)} – ${formatNum(xObj.br.maxSpotCents, 2)} ${UNIT_LABEL}</strong></div>
-                    <div class="tooltip-prob-line">${PROB_LABEL}: <strong>${probPct} %</strong></div>
-                    <div class="tooltip-prob-line" style="margin-top:2px; font-weight:600;">${pubInfo}</div>
+                    <div class="tooltip-price-main">~${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</div>
+                    <div class="tooltip-range-line">${formatNum(xObj.br.minSpotCents, 2)}–${formatNum(xObj.br.maxSpotCents, 2)} ${UNIT_SHORT}</div>
                 `;
             } else {
                 floatingTooltip.innerHTML = `
                     <div class="tooltip-time">${dayPrefix}${timeRange}</div>
                     <div class="tooltip-price-main">${formatNum(xObj.br.spotCents, 2)} ${UNIT_LABEL}</div>
-                    <div class="tooltip-range-line">${PRED_WAS_LABEL}: <strong>${formatNum(xObj.br.predictedSpotCents, 2)} ${UNIT_LABEL}</strong> (${formatNum(xObj.br.predictedMinSpotCents, 2)}–${formatNum(xObj.br.predictedMaxSpotCents, 2)} ${UNIT_SHORT})</div>
-                    <div class="tooltip-prob-line">${PROB_LABEL}: <strong>100 % (${FIXED_LABEL})</strong></div>
                 `;
             }
 
@@ -3390,27 +3387,30 @@
         const maxDayScale = Math.max(15 * FX_SCALE, ...activeItems.map(x => x.slot.isForecast ? x.br.maxSpotCents : x.br.spotCents));
         const { avg30d, cheapThresh, highThresh } = getDynamicPriceThresholds();
 
-        // Päivitetään ylälaidan värikoodiselitteeseen dynaamiset 30 vrk liukuvan keskiarvon rajat
+        // Kompakti 1-rivinen värikoodiselite ilman pitkää selitelausetta
         const legendEl = document.querySelector('.chart-legend');
         const legendItems = document.querySelectorAll('.chart-legend .legend-item');
         if (legendItems.length >= 3) {
-            const wIntro = TIER_BASIS_INTRO;
-            const wCheap = TIER_CHEAP;
-            const wNorm = TIER_NORM;
-            const wHigh = TIER_HIGH;
             if (legendEl) {
-                let basisEl = legendEl.querySelector('.legend-basis-label');
-                if (!basisEl) {
-                    basisEl = document.createElement('span');
-                    basisEl.className = 'legend-basis-label';
-                    basisEl.style.cssText = 'font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink);';
-                    legendEl.insertBefore(basisEl, legendItems[0]);
-                }
-                basisEl.textContent = `${wIntro} ${formatNum(avg30d, 2)} ${UNIT_LABEL}):`;
+                const oldBasis = legendEl.querySelector('.legend-basis-label');
+                if (oldBasis) oldBasis.remove();
             }
-            legendItems[0].innerHTML = `<span class="legend-swatch" style="background:#009e3d;"></span> ${wCheap} (&lt; ${formatNum(cheapThresh, 2)} ${UNIT_LABEL})`;
-            legendItems[1].innerHTML = `<span class="legend-swatch" style="background:#0038ff;"></span> ${wNorm} (${formatNum(cheapThresh, 2)}–${formatNum(highThresh, 2)} ${UNIT_LABEL})`;
-            legendItems[2].innerHTML = `<span class="legend-swatch" style="background:#ff3b00;"></span> ${wHigh} (&gt; ${formatNum(highThresh, 2)} ${UNIT_LABEL})`;
+            const fcWordByLang = {
+                fi: 'Ennuste', en: 'Forecast', gb: 'Forecast', ie: 'Forecast',
+                se: 'Prognos', no: 'Prognose', dk: 'Prognose', ee: 'Prognoos',
+                de: 'Prognose', at: 'Prognose', ch: 'Prognose', nl: 'Prognose',
+                be: 'Prognose', fr: 'Prévision', es: 'Previsión', pt: 'Previsão',
+                it: 'Previsione', pl: 'Prognoza', cz: 'Předpověď', sk: 'Predpoveď',
+                hu: 'Előrejelzés', ro: 'Prognoză', bg: 'Прогноза', si: 'Napoved',
+                hr: 'Prognoza', gr: 'Πρόβλεψη', lv: 'Prognoze', lt: 'Prognozė'
+            };
+            const fcWord = fcWordByLang[COUNTRY_ID] || 'Forecast';
+            legendItems[0].innerHTML = `<span class="legend-swatch" style="background:#009e3d;"></span> &lt; ${formatNum(cheapThresh, 1)} ${UNIT_SHORT}`;
+            legendItems[1].innerHTML = `<span class="legend-swatch" style="background:#0038ff;"></span> ${formatNum(cheapThresh, 1)}–${formatNum(highThresh, 1)}`;
+            legendItems[2].innerHTML = `<span class="legend-swatch" style="background:#ff3b00;"></span> &gt; ${formatNum(highThresh, 1)} ${UNIT_SHORT}`;
+            if (legendItems[3]) {
+                legendItems[3].innerHTML = `<span class="legend-swatch" style="background:#ffd000;"></span> ${fcWord}`;
+            }
         }
         const activeDsoObj = getActiveDso();
         const activeDsoLabel = activeDsoObj ? activeDsoObj.short_name : '';
