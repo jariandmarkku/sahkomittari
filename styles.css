@@ -2216,8 +2216,9 @@ a:hover {
 
 .header-ad-card,
 .aom-own-banner-card {
-    background: #14171c;
-    border: 1px solid #2b303a;
+    background: #141a24 url('https://ad-o-matic.com/steel-bg.webp?v=2') center/cover no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 14px rgba(0, 0, 0, 0.28);
     border-radius: 6px !important;
     overflow: hidden;
     transition: border-color 0.15s ease, filter 0.15s ease;
@@ -2293,7 +2294,10 @@ a:hover {
 .header-ad-name {
     font-size: 11.5px;
     font-weight: 600;
-    color: #f1f5f9;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 

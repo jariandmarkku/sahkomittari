@@ -48,7 +48,7 @@ def render_header_adomatic_banner() -> str:
                         </a>
                     </div>
                 </div>
-                <script async src="https://ad-o-matic.com/ad-widget.js" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-rotate-seconds="25" data-theme="dark"></script>
+                <script async src="https://ad-o-matic.com/ad-widget.js?v=6" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-rotate-seconds="25" data-theme="dark"></script>
             </aside>"""
 
 
@@ -56,7 +56,6 @@ def render_adomatic_own_banner() -> str:
     return """            <aside class="aom-own-banner-slot" aria-label="Ad: Ad-o-matic">
                 <div class="aom-own-banner-inner">
                     <div class="aom-own-banner-meta">
-                        <span class="aom-own-banner-tag">AD &middot; AD-O-MATIC</span>
                         <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps with no tracking.</p>
                     </div>
                     <div class="aom-own-banner-card" data-aom-slot="inhouse">
