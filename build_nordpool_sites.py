@@ -31,13 +31,12 @@ def render_header_adomatic_banner() -> str:
     return """            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
                 <div class="header-ad-card" data-aom-slot="inhouse">
                     <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                        <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
+                        <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg?v=2" alt="" width="26" height="26" decoding="async">
                         <div class="header-ad-text">
                             <div class="header-ad-title-row">
-                                <span class="header-ad-badge">AD</span>
                                 <span class="header-ad-name">Ad-o-matic</span>
                             </div>
-                            <div class="header-ad-desc">Free ad space for apps, no tracking</div>
+                            <div class="header-ad-desc">Free cross-promotion for mobile apps</div>
                         </div>
                         <span class="header-ad-cta">Open</span>
                     </a>
@@ -62,13 +61,12 @@ def render_adomatic_own_banner() -> str:
                     </div>
                     <div class="aom-own-banner-card" data-aom-slot="inhouse">
                         <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg?v=2" alt="" width="26" height="26" loading="lazy" decoding="async">
                             <div class="header-ad-text">
                                 <div class="header-ad-title-row">
-                                    <span class="header-ad-badge">AD</span>
                                     <span class="header-ad-name">Ad-o-matic</span>
                                 </div>
-                                <div class="header-ad-desc">Free ad space for apps, no tracking</div>
+                                <div class="header-ad-desc">Free cross-promotion for mobile apps</div>
                             </div>
                             <span class="header-ad-cta">Open</span>
                         </a>
@@ -1057,13 +1055,12 @@ print(data['automation']['cheapestContiguousWindow']);</pre>
 // Docs: https://ad-o-matic.com/llms.txt</pre>
                         <div class="header-ad-card">
                             <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                                <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                                <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg?v=2" alt="" width="26" height="26" loading="lazy" decoding="async">
                                 <div class="header-ad-text">
                                     <div class="header-ad-title-row">
-                                        <span class="header-ad-badge">AD</span>
                                         <span class="header-ad-name">Ad-o-matic</span>
                                     </div>
-                                    <div class="header-ad-desc">Free ad space for apps, no tracking</div>
+                                    <div class="header-ad-desc">Free cross-promotion for mobile apps</div>
                                 </div>
                                 <span class="header-ad-cta">Open</span>
                             </a>
@@ -1170,13 +1167,12 @@ def render_adomatic_developer_card() -> str:
 // Developer guide: https://ad-o-matic.com/llms.txt</pre>
                     <div class="header-ad-card" style="max-width:340px;">
                         <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg?v=2" alt="" width="26" height="26" loading="lazy" decoding="async">
                             <div class="header-ad-text">
                                 <div class="header-ad-title-row">
-                                    <span class="header-ad-badge">AD</span>
                                     <span class="header-ad-name">Ad-o-matic</span>
                                 </div>
-                                <div class="header-ad-desc">Free ad space for apps, no tracking</div>
+                                <div class="header-ad-desc">Free cross-promotion for mobile apps</div>
                             </div>
                             <span class="header-ad-cta">Open</span>
                         </a>

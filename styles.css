@@ -2216,8 +2216,8 @@ a:hover {
 
 .header-ad-card,
 .aom-own-banner-card {
-    background: linear-gradient(90deg, #0d2226 0%, #11181f 55%, #16181c 100%);
-    border: 1px solid #2b323b;
+    background: #14171c;
+    border: 1px solid #2b303a;
     border-radius: 6px !important;
     overflow: hidden;
     transition: border-color 0.15s ease, filter 0.15s ease;
@@ -2236,8 +2236,8 @@ a:hover {
 }
 
 .header-ad-card:hover {
-    border-color: #ffd000;
-    filter: brightness(1.06);
+    border-color: #4b5563;
+    filter: brightness(1.04);
 }
 
 .header-ad-card a,
@@ -2292,8 +2292,8 @@ a:hover {
 
 .header-ad-name {
     font-size: 11.5px;
-    font-weight: 700;
-    color: #f8fafc;
+    font-weight: 600;
+    color: #f1f5f9;
     white-space: nowrap;
 }
 
