@@ -37,7 +37,7 @@ def render_header_adomatic_banner() -> str:
                                 <span class="header-ad-badge">AD</span>
                                 <span class="header-ad-name">Ad-o-matic</span>
                             </div>
-                            <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                            <div class="header-ad-desc">Free ad space for apps, no tracking</div>
                         </div>
                         <span class="header-ad-cta">Open</span>
                     </a>
@@ -58,7 +58,7 @@ def render_adomatic_own_banner() -> str:
                 <div class="aom-own-banner-inner">
                     <div class="aom-own-banner-meta">
                         <span class="aom-own-banner-tag">AD &middot; AD-O-MATIC</span>
-                        <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps. 0 € budget, no tracking.</p>
+                        <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps with no tracking.</p>
                     </div>
                     <div class="aom-own-banner-card" data-aom-slot="inhouse">
                         <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
@@ -68,7 +68,7 @@ def render_adomatic_own_banner() -> str:
                                     <span class="header-ad-badge">AD</span>
                                     <span class="header-ad-name">Ad-o-matic</span>
                                 </div>
-                                <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                                <div class="header-ad-desc">Free ad space for apps, no tracking</div>
                             </div>
                             <span class="header-ad-cta">Open</span>
                         </a>
@@ -1052,7 +1052,7 @@ print(data['automation']['cheapestContiguousWindow']);</pre>
 
                     <div class="api-card" style="border:2px solid #111210; background:#fffdf2;">
                         <span class="field-label">BUILT A MOBILE APP WITH SPOTPULS API? FREE AD SPACE</span>
-                        <p style="font-size:12.5px; color:#3a3e38; margin:0 0 8px 0; line-height:1.45;">Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with Ad-o-matic: 0 € ad budget, no user tracking, no GDPR popups.</p>
+                        <p style="font-size:12.5px; color:#3a3e38; margin:0 0 8px 0; line-height:1.45;">Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with Ad-o-matic: free, no user tracking, no GDPR popups.</p>
                         <pre class="api-pre-block" style="margin-bottom:10px;">HouseAdBanner(apiKey: "auto", packageName: "com.yourcompany.app")
 // Docs: https://ad-o-matic.com/llms.txt</pre>
                         <div class="header-ad-card">
@@ -1063,7 +1063,7 @@ print(data['automation']['cheapestContiguousWindow']);</pre>
                                         <span class="header-ad-badge">AD</span>
                                         <span class="header-ad-name">Ad-o-matic</span>
                                     </div>
-                                    <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                                    <div class="header-ad-desc">Free ad space for apps, no tracking</div>
                                 </div>
                                 <span class="header-ad-cta">Open</span>
                             </a>
@@ -1164,7 +1164,7 @@ def render_adomatic_developer_card() -> str:
     return """                <div class="api-card" style="border:2px solid #111210; background:#fffdf2; margin-top:16px;">
                     <span class="field-label">BUILDING A MOBILE APP? PROMOTE IT FOR FREE WITH AD-O-MATIC</span>
                     <p style="font-size:13px; color:#3a3e38; margin:0 0 8px 0; line-height:1.5;">
-                        Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with <strong>Ad-o-matic</strong>: 0 &euro; ad budget, no user tracking, and no GDPR popups.
+                        Built an Android, iOS, Flutter or React Native app using Spotpuls data? Get free ad space for your app inside other apps with <strong>Ad-o-matic</strong>: free, no user tracking, and no GDPR popups.
                     </p>
                     <pre class="api-pre-block" style="margin-bottom:10px;">HouseAdBanner(apiKey: "auto", packageName: "com.yourcompany.app")
 // Developer guide: https://ad-o-matic.com/llms.txt</pre>
@@ -1176,7 +1176,7 @@ def render_adomatic_developer_card() -> str:
                                     <span class="header-ad-badge">AD</span>
                                     <span class="header-ad-name">Ad-o-matic</span>
                                 </div>
-                                <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                                <div class="header-ad-desc">Free ad space for apps, no tracking</div>
                             </div>
                             <span class="header-ad-cta">Open</span>
                         </a>

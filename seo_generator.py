@@ -91,18 +91,18 @@ def render_header(prefix: str = "", transfer_val: float | None = None) -> str:
 
 
 def render_header_adomatic_banner(prefix: str = "") -> str:
-    return f"""            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
+    return f"""            <aside class="header-ad-slot" aria-label="Mainos: Ad-o-matic">
                 <div class="header-ad-card" data-aom-slot="inhouse">
-                    <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                    <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Ilmainen mainostila mobiilisovelluksille">
                         <img class="header-ad-icon" src="{prefix}assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
                         <div class="header-ad-text">
                             <div class="header-ad-title-row">
                                 <span class="header-ad-badge">AD</span>
                                 <span class="header-ad-name">Ad-o-matic</span>
                             </div>
-                            <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                            <div class="header-ad-desc">Ilmaiset mainokset sovelluksille, ei seurantaa</div>
                         </div>
-                        <span class="header-ad-cta">Open</span>
+                        <span class="header-ad-cta">Avaa</span>
                     </a>
                     <div class="aom-own-banner-divider"></div>
                     <div class="aom-own-banner-footer">
@@ -117,23 +117,23 @@ def render_header_adomatic_banner(prefix: str = "") -> str:
 
 
 def render_adomatic_own_banner(prefix: str = "") -> str:
-    return f"""            <aside class="aom-own-banner-slot" aria-label="Ad: Ad-o-matic">
+    return f"""            <aside class="aom-own-banner-slot" aria-label="Mainos: Ad-o-matic">
                 <div class="aom-own-banner-inner">
                     <div class="aom-own-banner-meta">
                         <span class="aom-own-banner-tag">AD &middot; AD-O-MATIC</span>
-                        <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps. 0 € budget, no tracking.</p>
+                        <p class="aom-own-banner-copy"><strong>Teitkö mobiilisovelluksen?</strong> Saat ilmaista mainostilaa sovelluksellesi muissa sovelluksissa ilman seurantaa.</p>
                     </div>
                     <div class="aom-own-banner-card" data-aom-slot="inhouse">
-                        <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
+                        <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Ilmainen mainostila mobiilisovelluksille">
                             <img class="header-ad-icon" src="{prefix}assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
                             <div class="header-ad-text">
                                 <div class="header-ad-title-row">
                                     <span class="header-ad-badge">AD</span>
                                     <span class="header-ad-name">Ad-o-matic</span>
                                 </div>
-                                <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
+                                <div class="header-ad-desc">Ilmaiset mainokset sovelluksille, ei seurantaa</div>
                             </div>
-                            <span class="header-ad-cta">Open</span>
+                            <span class="header-ad-cta">Avaa</span>
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
