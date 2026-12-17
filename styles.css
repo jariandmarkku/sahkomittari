@@ -2402,8 +2402,24 @@ a:hover {
 
 /* Mobile-first above-the-fold priority: Header -> Prices (Now/Min/Max) -> 1-row Day Tabs -> Full 24h Chart -> Readout/Legend -> Ad */
 @media (max-width: 768px) {
+    .first-screen-stage {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .hero-chart-box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
     .site-header {
         padding: 0 8px;
+        max-width: 100%;
+        overflow-x: hidden;
     }
 
     .header-inner {
@@ -2515,6 +2531,9 @@ a:hover {
         order: 3;
         display: flex;
         flex-wrap: nowrap;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
@@ -2580,6 +2599,10 @@ a:hover {
         order: 2;
         font-size: 9px;
         gap: 2px 6px;
+    }
+
+    .below-fold-section {
+        padding: 12px 8px 0;
     }
 }
 

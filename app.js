@@ -2715,8 +2715,8 @@
             ? (innerBoxW > 180 ? Math.round(innerBoxW) : Math.max(260, getViewportWidth() - 52))
             : (innerBoxW > 420 ? Math.round(innerBoxW) : 1180);
         const H = isMobile
-            ? Math.max(400, Math.min(480, Math.round(vh * 0.56)))
-            : Math.max(320, Math.min(520, Math.round(vh - 295)));
+            ? Math.max(220, Math.min(280, Math.round(vh * 0.36)))
+            : Math.max(280, Math.min(460, Math.round(vh - 355)));
 
         const n = Math.max(1, enrichedItems.length);
         // Y-akselin asteikko lasketaan koko 7 vrk:n datasta, jotta kaikki päivät näkyvät samassa mittakaavassa
