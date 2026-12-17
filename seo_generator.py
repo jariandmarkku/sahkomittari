@@ -94,7 +94,7 @@ def render_header_adomatic_banner(prefix: str = "") -> str:
     return f"""            <aside class="header-ad-slot" aria-label="Mainos: Ad-o-matic">
                 <div class="header-ad-card" data-aom-slot="inhouse">
                     <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Ilmainen ristiinmainonta mobiilisovelluksille" style="padding:0; display:block; line-height:0;">
-                        <img src="https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=1" alt="Ad-o-matic: Ilmainen ristiinmainonta mobiilisovelluksille" width="1200" height="184" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                        <img src="https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=2" alt="Ad-o-matic: Ilmainen ristiinmainonta mobiilisovelluksille" width="1200" height="184" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                     </a>
                     <div class="aom-own-banner-divider"></div>
                     <div class="aom-own-banner-footer">
@@ -116,7 +116,7 @@ def render_adomatic_own_banner(prefix: str = "") -> str:
                     </div>
                     <div class="aom-own-banner-card" data-aom-slot="inhouse">
                         <a class="header-ad-body" href="https://ad-o-matic.com/fi/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis-kruunut loppuvat pian" style="padding:0; display:block; line-height:0;">
-                            <img src="https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=1" alt="Ad-o-matic: Genesis-kruunut loppuvat pian" width="1200" height="184" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
+                            <img src="https://ad-o-matic.com/banners/adomatic-genesis-fi.webp?v=2" alt="Ad-o-matic: Genesis-kruunut loppuvat pian" width="1200" height="184" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
