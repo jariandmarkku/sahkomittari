@@ -2224,6 +2224,17 @@ a:hover {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+.header-ad-card[data-aom-hydrated="1"],
+.aom-own-banner-card[data-aom-hydrated="1"] {
+    background: transparent;
+    border: none;
+}
+
+.header-ad-card[data-aom-hydrated="1"] .adomatic-card,
+.aom-own-banner-card[data-aom-hydrated="1"] .adomatic-card {
+    border-radius: 6px !important;
+}
+
 .header-ad-card:hover {
     border-color: #ffd000;
     filter: brightness(1.06);

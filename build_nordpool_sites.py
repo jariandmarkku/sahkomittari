@@ -29,7 +29,7 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def render_header_adomatic_banner() -> str:
     return """            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
-                <div class="header-ad-card">
+                <div class="header-ad-card" data-aom-slot="inhouse">
                     <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
                         <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
                         <div class="header-ad-text">
@@ -49,6 +49,7 @@ def render_header_adomatic_banner() -> str:
                         </a>
                     </div>
                 </div>
+                <script async src="https://ad-o-matic.com/ad-widget.js" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-rotate-seconds="25" data-theme="dark"></script>
             </aside>"""
 
 
@@ -59,7 +60,7 @@ def render_adomatic_own_banner() -> str:
                         <span class="aom-own-banner-tag">AD &middot; AD-O-MATIC</span>
                         <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps. 0 € budget, no tracking.</p>
                     </div>
-                    <div class="aom-own-banner-card">
+                    <div class="aom-own-banner-card" data-aom-slot="inhouse">
                         <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
                             <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
                             <div class="header-ad-text">
