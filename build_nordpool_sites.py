@@ -30,15 +30,8 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 def render_header_adomatic_banner() -> str:
     return """            <aside class="header-ad-slot" aria-label="Ad: Ad-o-matic">
                 <div class="header-ad-card" data-aom-slot="inhouse">
-                    <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                        <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg?v=2" alt="" width="26" height="26" decoding="async">
-                        <div class="header-ad-text">
-                            <div class="header-ad-title-row">
-                                <span class="header-ad-name">Ad-o-matic</span>
-                            </div>
-                            <div class="header-ad-desc">Free cross-promotion for mobile apps</div>
-                        </div>
-                        <span class="header-ad-cta">Open</span>
+                    <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free cross-promotion for mobile apps" style="padding:0; display:block; line-height:0;">
+                        <img src="https://ad-o-matic.com/banners/adomatic-core-en.webp?v=1" alt="Ad-o-matic: Free cross-promotion for mobile apps" width="1200" height="184" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                     </a>
                     <div class="aom-own-banner-divider"></div>
                     <div class="aom-own-banner-footer">
@@ -48,7 +41,7 @@ def render_header_adomatic_banner() -> str:
                         </a>
                     </div>
                 </div>
-                <script async src="https://ad-o-matic.com/ad-widget.js?v=6" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-rotate-seconds="25" data-theme="dark"></script>
+                <script async src="https://ad-o-matic.com/ad-widget.js?v=7" data-api-key="aom_inhouse_spotpuls" data-app-id="app.spotpuls.web" data-inhouse="1" data-rotate-seconds="25" data-theme="dark"></script>
             </aside>"""
 
 
@@ -59,15 +52,8 @@ def render_adomatic_own_banner() -> str:
                         <p class="aom-own-banner-copy"><strong>Built a mobile app?</strong> Get free ad space for your app inside other apps with no tracking.</p>
                     </div>
                     <div class="aom-own-banner-card" data-aom-slot="inhouse">
-                        <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                            <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg?v=2" alt="" width="26" height="26" loading="lazy" decoding="async">
-                            <div class="header-ad-text">
-                                <div class="header-ad-title-row">
-                                    <span class="header-ad-name">Ad-o-matic</span>
-                                </div>
-                                <div class="header-ad-desc">Free cross-promotion for mobile apps</div>
-                            </div>
-                            <span class="header-ad-cta">Open</span>
+                        <a class="header-ad-body" href="https://ad-o-matic.com/#genesis-members" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Genesis Crowns Going Fast" style="padding:0; display:block; line-height:0;">
+                            <img src="https://ad-o-matic.com/banners/adomatic-genesis-en.webp?v=1" alt="Ad-o-matic: Genesis Crowns Going Fast" width="1200" height="184" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                         </a>
                         <div class="aom-own-banner-divider"></div>
                         <div class="aom-own-banner-footer">
