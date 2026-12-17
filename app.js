@@ -3085,17 +3085,17 @@
                 <div class="summary-metric-col">
                     <span class="summary-metric-kicker">${lblNow} (${state.activeZone})</span>
                     <div class="summary-metric-value" translate="no">${formatNum(currentBr.spotCents, 2)} <span style="font-size:15px;">${UNIT_LABEL}</span></div>
-                    <span class="summary-metric-sub">${curWindow}${curPredSub}</span>
+                    <span class="summary-metric-sub">${curWindow}<span class="summary-metric-extra">${curPredSub}</span></span>
                 </div>
                 <div class="summary-metric-col">
                     <span class="summary-metric-kicker">${lblMin} (${minObj.slot.dayShort || ''})</span>
                     <div class="summary-metric-value" translate="no" style="color:#008a36;">${minValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
-                    <span class="summary-metric-sub">${minDayPrefix}${lblAt}${String(minH).padStart(2, '0')}:00–${String((minH + 1) % 24).padStart(2, '0')}:00${minRangeSub}</span>
+                    <span class="summary-metric-sub">${minDayPrefix}${lblAt}${String(minH).padStart(2, '0')}:00–${String((minH + 1) % 24).padStart(2, '0')}:00<span class="summary-metric-extra">${minRangeSub}</span></span>
                 </div>
                 <div class="summary-metric-col">
                     <span class="summary-metric-kicker">${lblMax} (${maxObj.slot.dayShort || ''})</span>
                     <div class="summary-metric-value" translate="no" style="color:#d92b00;">${maxValText.replace(UNIT_LABEL, `<span style="font-size:15px;">${UNIT_LABEL}</span>`)}</div>
-                    <span class="summary-metric-sub">${maxDayPrefix}${lblAt}${String(maxH).padStart(2, '0')}:00–${String((maxH + 1) % 24).padStart(2, '0')}:00${maxRangeSub}</span>
+                    <span class="summary-metric-sub">${maxDayPrefix}${lblAt}${String(maxH).padStart(2, '0')}:00–${String((maxH + 1) % 24).padStart(2, '0')}:00<span class="summary-metric-extra">${maxRangeSub}</span></span>
                 </div>
             `;
         }
@@ -4334,9 +4334,41 @@
             btn.type = 'button';
             btn.id = 'open-app-widget-modal-btn';
             btn.className = 'header-select';
-            btn.textContent = APP_WIDGET_BTN_LABELS[String(COUNTRY_ID || 'fi').toLowerCase()] || 'App & Widget';
+            const fullBtnLabel = APP_WIDGET_BTN_LABELS[String(COUNTRY_ID || 'fi').toLowerCase()] || 'App & Widget';
+            const shortBtnLabel = isFi ? 'Sovellus' : 'App';
+            function syncBtnLabel() {
+                btn.textContent = (window.innerWidth <= 560) ? shortBtnLabel : fullBtnLabel;
+            }
+            syncBtnLabel();
+            window.addEventListener('resize', syncBtnLabel, { passive: true });
             btn.style.cssText = 'cursor:pointer; border-color:#ffd000; color:#ffd000; font-weight:700; white-space:nowrap;';
             controlsEl.appendChild(btn);
+
+            (function initResponsiveAdSlotPlacement() {
+                const headerInner = document.querySelector('.site-header .header-inner');
+                const adSlot = document.querySelector('.header-ad-slot');
+                const stageEl = document.querySelector('.first-screen-stage');
+                const heroBox = stageEl ? stageEl.querySelector('.hero-chart-box') : null;
+                if (!headerInner || !adSlot || !stageEl || !heroBox) return;
+                const mq = window.matchMedia('(max-width: 900px)');
+                function placeAdSlot() {
+                    if (mq.matches) {
+                        if (adSlot.parentElement !== stageEl) {
+                            stageEl.appendChild(adSlot);
+                        }
+                    } else {
+                        if (adSlot.parentElement !== headerInner) {
+                            headerInner.appendChild(adSlot);
+                        }
+                    }
+                }
+                placeAdSlot();
+                if (typeof mq.addEventListener === 'function') {
+                    mq.addEventListener('change', placeAdSlot);
+                } else if (typeof mq.addListener === 'function') {
+                    mq.addListener(placeAdSlot);
+                }
+            })();
 
             const modal = document.createElement('div');
             modal.id = 'spotpuls-app-widget-modal';
@@ -4442,19 +4474,11 @@ Script.complete();`;
                         </div>
 
                         <div style="margin-top:12px; padding:10px 12px; border:1px solid #111210; background:#111210; color:#f6f7f3;">
-                            <div style="font-family:var(--mono); font-size:11px; font-weight:700; color:#ffd000; text-transform:uppercase; margin-bottom:4px;">Building your own mobile app?</div>
-                            <p style="font-size:12px; color:#d4d7cd; margin:0 0 8px 0; line-height:1.45;">Get free ad space for your Android, iOS or Flutter app inside other apps. 0 € budget, no tracking.</p>
+                            <div style="font-family:var(--mono); font-size:11px; font-weight:700; color:#ffd000; text-transform:uppercase; margin-bottom:4px;">${isFi ? 'Teitkö sovelluksen tai verkkosivun?' : 'Building an app or website?'}</div>
+                            <p style="font-size:12px; color:#d4d7cd; margin:0 0 8px 0; line-height:1.45;">${isFi ? 'Hanki ilmaista mainostilaa sovelluksellesi tai verkkosivullesi muissa palveluissa ilman seurantaa.' : 'Get free cross-promotion space for your app or website across verified services with no tracking.'}</p>
                             <div class="header-ad-card">
-                                <a class="header-ad-body" href="https://ad-o-matic.com/" target="_blank" rel="noopener sponsored" title="Ad-o-matic: Free ad space for mobile apps">
-                                    <img class="header-ad-icon" src="/assets/ad-o-matic-icon.svg" alt="" width="26" height="26" decoding="async">
-                                    <div class="header-ad-text">
-                                        <div class="header-ad-title-row">
-                                            <span class="header-ad-badge">AD</span>
-                                            <span class="header-ad-name">Ad-o-matic</span>
-                                        </div>
-                                        <div class="header-ad-desc">Free ad space for apps &middot; 0 &euro;</div>
-                                    </div>
-                                    <span class="header-ad-cta">Open</span>
+                                <a class="header-ad-body" href="${isFi ? 'https://ad-o-matic.com/fi/' : 'https://ad-o-matic.com/'}" target="_blank" rel="noopener sponsored" title="Ad-o-matic" style="padding:0; display:block; line-height:0;">
+                                    <img src="${isFi ? 'https://ad-o-matic.com/banners/adomatic-core-fi.webp?v=3' : 'https://ad-o-matic.com/banners/adomatic-core-en.webp?v=3'}" alt="Ad-o-matic" width="960" height="180" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; border:none;">
                                 </a>
                                 <div class="aom-own-banner-divider"></div>
                                 <div class="aom-own-banner-footer">
