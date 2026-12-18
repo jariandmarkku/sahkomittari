@@ -14024,188 +14024,452 @@
       "predicted": 16.638,
       "actual": 11.812,
       "error": -4.826
-    }
-  ],
-  "pendingPredictions": {
-    "1797548400000": {
+    },
+    {
       "epochMs": 1797548400000,
       "dateKey": "2026-12-18",
       "hour": 1,
-      "predicted": 15.486
+      "isFreeDay": false,
+      "windMw": 1253,
+      "tempC": 1.3,
+      "predicted": 15.486,
+      "actual": 11.953,
+      "error": -3.533
     },
-    "1797552000000": {
+    {
       "epochMs": 1797552000000,
       "dateKey": "2026-12-18",
       "hour": 2,
-      "predicted": 14.095
+      "isFreeDay": false,
+      "windMw": 2037,
+      "tempC": 0.6,
+      "predicted": 14.095,
+      "actual": 9.082,
+      "error": -5.013
     },
-    "1797555600000": {
+    {
       "epochMs": 1797555600000,
       "dateKey": "2026-12-18",
       "hour": 3,
-      "predicted": 13.001
+      "isFreeDay": false,
+      "windMw": 2076,
+      "tempC": 0.5,
+      "predicted": 13.001,
+      "actual": 7.705,
+      "error": -5.296
     },
-    "1797559200000": {
+    {
       "epochMs": 1797559200000,
       "dateKey": "2026-12-18",
       "hour": 4,
-      "predicted": 11.536
+      "isFreeDay": false,
+      "windMw": 1964,
+      "tempC": 0.5,
+      "predicted": 11.536,
+      "actual": 7.689,
+      "error": -3.847
     },
-    "1797562800000": {
+    {
       "epochMs": 1797562800000,
       "dateKey": "2026-12-18",
       "hour": 5,
-      "predicted": 10.446
+      "isFreeDay": false,
+      "windMw": 1990,
+      "tempC": 0.5,
+      "predicted": 10.446,
+      "actual": 7.713,
+      "error": -2.733
     },
-    "1797566400000": {
+    {
       "epochMs": 1797566400000,
       "dateKey": "2026-12-18",
       "hour": 6,
-      "predicted": 11.046
+      "isFreeDay": false,
+      "windMw": 2557,
+      "tempC": 1.1,
+      "predicted": 11.046,
+      "actual": 8.785,
+      "error": -2.261
     },
-    "1797570000000": {
+    {
       "epochMs": 1797570000000,
       "dateKey": "2026-12-18",
       "hour": 7,
-      "predicted": 13.115
+      "isFreeDay": false,
+      "windMw": 3364,
+      "tempC": 0.4,
+      "predicted": 13.115,
+      "actual": 10.504,
+      "error": -2.611
     },
-    "1797573600000": {
+    {
       "epochMs": 1797573600000,
       "dateKey": "2026-12-18",
       "hour": 8,
-      "predicted": 14.252
+      "isFreeDay": false,
+      "windMw": 4029,
+      "tempC": 0.2,
+      "predicted": 14.252,
+      "actual": 11.677,
+      "error": -2.575
     },
-    "1797577200000": {
+    {
       "epochMs": 1797577200000,
       "dateKey": "2026-12-18",
       "hour": 9,
-      "predicted": 13.073
+      "isFreeDay": false,
+      "windMw": 4284,
+      "tempC": 0.3,
+      "predicted": 13.073,
+      "actual": 13.557,
+      "error": 0.484
     },
-    "1797580800000": {
+    {
       "epochMs": 1797580800000,
       "dateKey": "2026-12-18",
       "hour": 10,
-      "predicted": 11.35
+      "isFreeDay": false,
+      "windMw": 4268,
+      "tempC": 0.3,
+      "predicted": 11.35,
+      "actual": 11.426,
+      "error": 0.076
     },
-    "1797584400000": {
+    {
       "epochMs": 1797584400000,
       "dateKey": "2026-12-18",
       "hour": 11,
-      "predicted": 8.938
+      "isFreeDay": false,
+      "windMw": 4272,
+      "tempC": 0.3,
+      "predicted": 8.938,
+      "actual": 10.369,
+      "error": 1.431
     },
-    "1797588000000": {
+    {
       "epochMs": 1797588000000,
       "dateKey": "2026-12-18",
       "hour": 12,
-      "predicted": 6.806
+      "isFreeDay": false,
+      "windMw": 4324,
+      "tempC": 0.5,
+      "predicted": 6.806,
+      "actual": 9.6,
+      "error": 2.794
     },
-    "1797591600000": {
+    {
       "epochMs": 1797591600000,
       "dateKey": "2026-12-18",
       "hour": 13,
-      "predicted": 6.072
+      "isFreeDay": false,
+      "windMw": 4364,
+      "tempC": 0.8,
+      "predicted": 6.072,
+      "actual": 7.936,
+      "error": 1.864
     },
-    "1797595200000": {
+    {
       "epochMs": 1797595200000,
       "dateKey": "2026-12-18",
       "hour": 14,
-      "predicted": 5.82
+      "isFreeDay": false,
+      "windMw": 4519,
+      "tempC": 0.9,
+      "predicted": 5.82,
+      "actual": 7.614,
+      "error": 1.794
     },
-    "1797598800000": {
+    {
       "epochMs": 1797598800000,
       "dateKey": "2026-12-18",
       "hour": 15,
-      "predicted": 7.201
+      "isFreeDay": false,
+      "windMw": 4508,
+      "tempC": 1.2,
+      "predicted": 7.201,
+      "actual": 8.399,
+      "error": 1.198
     },
-    "1797602400000": {
+    {
       "epochMs": 1797602400000,
       "dateKey": "2026-12-18",
       "hour": 16,
-      "predicted": 7.516
+      "isFreeDay": false,
+      "windMw": 4324,
+      "tempC": 1.6,
+      "predicted": 7.516,
+      "actual": 8.728,
+      "error": 1.212
     },
-    "1797606000000": {
+    {
       "epochMs": 1797606000000,
       "dateKey": "2026-12-18",
       "hour": 17,
-      "predicted": 8.073
+      "isFreeDay": false,
+      "windMw": 4052,
+      "tempC": 1.7,
+      "predicted": 8.073,
+      "actual": 8.157,
+      "error": 0.084
     },
-    "1797609600000": {
+    {
       "epochMs": 1797609600000,
       "dateKey": "2026-12-18",
       "hour": 18,
-      "predicted": 8.255
+      "isFreeDay": false,
+      "windMw": 4597,
+      "tempC": 1.9,
+      "predicted": 8.255,
+      "actual": 7.369,
+      "error": -0.886
     },
-    "1797613200000": {
+    {
       "epochMs": 1797613200000,
       "dateKey": "2026-12-18",
       "hour": 19,
-      "predicted": 7.82
+      "isFreeDay": false,
+      "windMw": 5203,
+      "tempC": 2.2,
+      "predicted": 7.82,
+      "actual": 6.728,
+      "error": -1.092
     },
-    "1797616800000": {
+    {
       "epochMs": 1797616800000,
       "dateKey": "2026-12-18",
       "hour": 20,
-      "predicted": 7.044
+      "isFreeDay": false,
+      "windMw": 5437,
+      "tempC": 2.1,
+      "predicted": 7.044,
+      "actual": 5.503,
+      "error": -1.541
     },
-    "1797620400000": {
+    {
       "epochMs": 1797620400000,
       "dateKey": "2026-12-18",
       "hour": 21,
-      "predicted": 5.452
+      "isFreeDay": false,
+      "windMw": 5045,
+      "tempC": 2.1,
+      "predicted": 5.452,
+      "actual": 3.905,
+      "error": -1.547
     },
-    "1797624000000": {
+    {
       "epochMs": 1797624000000,
       "dateKey": "2026-12-18",
       "hour": 22,
-      "predicted": 5.473
+      "isFreeDay": false,
+      "windMw": 5045,
+      "tempC": 2.2,
+      "predicted": 5.473,
+      "actual": 3.973,
+      "error": -1.5
     },
-    "1797627600000": {
+    {
       "epochMs": 1797627600000,
       "dateKey": "2026-12-18",
       "hour": 23,
-      "predicted": 4.092
+      "isFreeDay": false,
+      "windMw": 5432,
+      "tempC": 2.3,
+      "predicted": 4.092,
+      "actual": 3.359,
+      "error": -0.733
     },
-    "1797631200000": {
+    {
       "epochMs": 1797631200000,
       "dateKey": "2026-12-19",
       "hour": 0,
-      "predicted": 2.611
-    },
+      "isFreeDay": true,
+      "windMw": 5106,
+      "tempC": 2.3,
+      "predicted": 2.611,
+      "actual": 2.7,
+      "error": 0.089
+    }
+  ],
+  "pendingPredictions": {
     "1797634800000": {
       "epochMs": 1797634800000,
       "dateKey": "2026-12-19",
       "hour": 1,
-      "predicted": 2.765
+      "predicted": 2.029
+    },
+    "1797638400000": {
+      "epochMs": 1797638400000,
+      "dateKey": "2026-12-19",
+      "hour": 2,
+      "predicted": 1.881
+    },
+    "1797642000000": {
+      "epochMs": 1797642000000,
+      "dateKey": "2026-12-19",
+      "hour": 3,
+      "predicted": 1.769
+    },
+    "1797645600000": {
+      "epochMs": 1797645600000,
+      "dateKey": "2026-12-19",
+      "hour": 4,
+      "predicted": 1.744
+    },
+    "1797649200000": {
+      "epochMs": 1797649200000,
+      "dateKey": "2026-12-19",
+      "hour": 5,
+      "predicted": 1.693
+    },
+    "1797652800000": {
+      "epochMs": 1797652800000,
+      "dateKey": "2026-12-19",
+      "hour": 6,
+      "predicted": 1.878
+    },
+    "1797656400000": {
+      "epochMs": 1797656400000,
+      "dateKey": "2026-12-19",
+      "hour": 7,
+      "predicted": 1.957
+    },
+    "1797660000000": {
+      "epochMs": 1797660000000,
+      "dateKey": "2026-12-19",
+      "hour": 8,
+      "predicted": 2.25
+    },
+    "1797663600000": {
+      "epochMs": 1797663600000,
+      "dateKey": "2026-12-19",
+      "hour": 9,
+      "predicted": 2.594
+    },
+    "1797667200000": {
+      "epochMs": 1797667200000,
+      "dateKey": "2026-12-19",
+      "hour": 10,
+      "predicted": 3.056
+    },
+    "1797670800000": {
+      "epochMs": 1797670800000,
+      "dateKey": "2026-12-19",
+      "hour": 11,
+      "predicted": 3.187
+    },
+    "1797674400000": {
+      "epochMs": 1797674400000,
+      "dateKey": "2026-12-19",
+      "hour": 12,
+      "predicted": 3.112
+    },
+    "1797678000000": {
+      "epochMs": 1797678000000,
+      "dateKey": "2026-12-19",
+      "hour": 13,
+      "predicted": 3.113
+    },
+    "1797681600000": {
+      "epochMs": 1797681600000,
+      "dateKey": "2026-12-19",
+      "hour": 14,
+      "predicted": 3.138
+    },
+    "1797685200000": {
+      "epochMs": 1797685200000,
+      "dateKey": "2026-12-19",
+      "hour": 15,
+      "predicted": 3.622
+    },
+    "1797688800000": {
+      "epochMs": 1797688800000,
+      "dateKey": "2026-12-19",
+      "hour": 16,
+      "predicted": 3.786
+    },
+    "1797692400000": {
+      "epochMs": 1797692400000,
+      "dateKey": "2026-12-19",
+      "hour": 17,
+      "predicted": 4.205
+    },
+    "1797696000000": {
+      "epochMs": 1797696000000,
+      "dateKey": "2026-12-19",
+      "hour": 18,
+      "predicted": 5.311
+    },
+    "1797699600000": {
+      "epochMs": 1797699600000,
+      "dateKey": "2026-12-19",
+      "hour": 19,
+      "predicted": 5.449
+    },
+    "1797703200000": {
+      "epochMs": 1797703200000,
+      "dateKey": "2026-12-19",
+      "hour": 20,
+      "predicted": 5.121
+    },
+    "1797706800000": {
+      "epochMs": 1797706800000,
+      "dateKey": "2026-12-19",
+      "hour": 21,
+      "predicted": 4.534
+    },
+    "1797710400000": {
+      "epochMs": 1797710400000,
+      "dateKey": "2026-12-19",
+      "hour": 22,
+      "predicted": 4.565
+    },
+    "1797714000000": {
+      "epochMs": 1797714000000,
+      "dateKey": "2026-12-19",
+      "hour": 23,
+      "predicted": 4.321
+    },
+    "1797717600000": {
+      "epochMs": 1797717600000,
+      "dateKey": "2026-12-20",
+      "hour": 0,
+      "predicted": 3.569
+    },
+    "1797721200000": {
+      "epochMs": 1797721200000,
+      "dateKey": "2026-12-20",
+      "hour": 1,
+      "predicted": 3.489
     }
   },
   "weekdayResidualEma": [
     0.824,
-    0.39,
-    0.577,
-    0.091,
-    -0.043,
-    0.44,
-    1.102,
-    0.146,
-    -0.202,
-    0.201,
-    1.03,
-    1.026,
-    1.535,
-    1.584,
-    2.207,
-    2.216,
-    2.148,
-    1.719,
-    0.812,
-    -0.065,
-    0.12,
-    -0.352,
-    -0.476,
-    -0.214
+    -0.159,
+    -0.206,
+    -0.663,
+    -0.576,
+    -0.004,
+    0.631,
+    -0.24,
+    -0.534,
+    0.241,
+    0.896,
+    1.083,
+    1.711,
+    1.623,
+    2.149,
+    2.073,
+    2.017,
+    1.49,
+    0.574,
+    -0.209,
+    -0.112,
+    -0.519,
+    -0.62,
+    -0.286
   ],
   "weekendResidualEma": [
-    0.769,
+    0.674,
     0.85,
     0.987,
     1.016,
@@ -14231,19 +14495,19 @@
     1.446
   ],
   "regimeResidualEma": {
-    "3_2": 0.833,
+    "3_2": 0.2,
     "4_2": 1.181,
     "2_3": -0.471,
     "1_3": 0.01,
     "3_3": 0.407,
     "4_3": 0.296,
-    "2_2": -0.977,
+    "2_2": -1.1,
     "1_2": -1.6,
     "0_2": -2.577,
     "0_3": -0.682,
-    "0_1": 0.784,
-    "1_1": 3.681,
-    "2_1": 0.335,
+    "0_1": 0.266,
+    "1_1": -0.11,
+    "2_1": 0.604,
     "3_1": -0.235,
     "4_1": 2.698,
     "0_0": -3.486,
